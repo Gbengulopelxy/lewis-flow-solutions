@@ -1,7 +1,21 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { SERVICES, BUSINESS, REAL_IMAGES } from "@/lib/business-data";
 import { Link } from "@tanstack/react-router";
-import { ShieldCheck, CheckCircle2, Phone, HelpCircle, ArrowRight, MapPin } from "lucide-react";
+import {
+  ShieldCheck,
+  CheckCircle2,
+  Phone,
+  HelpCircle,
+  ArrowRight,
+  MapPin,
+  Flame,
+} from "lucide-react";
+import {
+  Accordion,
+  AccordionItem,
+  AccordionTrigger,
+  AccordionContent,
+} from "@/components/ui/accordion";
 
 export const Route = createFileRoute("/services/$serviceSlug")({
   loader: ({ params }) => {
@@ -48,11 +62,11 @@ function ServiceDetailPage() {
   const { service } = Route.useLoaderData();
 
   return (
-    <div className="bg-background">
+    <div className="bg-navy-dark">
       {/* Service Header / Hero */}
       <section className="bg-navy-dark text-white py-14 sm:py-20 border-b border-navy">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-2 text-xs font-semibold text-amber-300 uppercase tracking-wider mb-3">
+          <div className="flex items-center gap-2 text-sm font-semibold text-amber-300 uppercase tracking-wider mb-4">
             <Link to="/" className="hover:underline text-slate-300">
               Home
             </Link>
@@ -63,22 +77,22 @@ function ServiceDetailPage() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-7 space-y-5">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-navy text-xs font-bold text-amber-300 border border-slate-700">
-                <ShieldCheck className="w-4 h-4 text-copper" />
+            <div className="lg:col-span-7 space-y-6">
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded bg-navy text-sm font-bold text-amber-300 border border-slate-700">
+                <ShieldCheck className="w-5 h-5 text-copper" />
                 <span>{BUSINESS.gasSafeNumber} • Local South Wales Engineers</span>
               </div>
 
-              <h1 className="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-white leading-tight">
+              <h1 className="font-display font-extrabold text-4xl sm:text-6xl tracking-tight text-white leading-tight">
                 {service.name}
               </h1>
 
-              <p className="text-base sm:text-lg text-slate-300 leading-relaxed font-normal">
+              <p className="text-lg sm:text-xl text-slate-200 leading-relaxed font-normal">
                 {service.shortDesc}
               </p>
 
               {service.pricingNote && (
-                <div className="p-4 bg-navy border-l-4 border-copper text-xs sm:text-sm text-slate-200 font-medium">
+                <div className="p-5 bg-navy border-l-4 border-copper text-base text-slate-100 font-medium">
                   <strong>Pricing Guidance:</strong> {service.pricingNote}
                 </div>
               )}
@@ -86,17 +100,17 @@ function ServiceDetailPage() {
               <div className="pt-2 flex flex-wrap gap-4 items-center">
                 <a
                   href={`tel:${BUSINESS.phone}`}
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded bg-primary text-primary-foreground font-bold text-xs uppercase tracking-wider hover:bg-primary/90 transition-all shadow-md"
+                  className="inline-flex items-center gap-2 px-7 py-4 rounded bg-primary text-primary-foreground font-bold text-base uppercase tracking-wider hover:bg-primary/90 transition-all shadow-md"
                 >
-                  <Phone className="w-4 h-4" />
+                  <Phone className="w-5 h-5" />
                   <span>Call {BUSINESS.phoneDisplay}</span>
                 </a>
                 <Link
                   to="/contact"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded bg-card text-foreground font-bold text-xs uppercase tracking-wider hover:bg-secondary transition-all"
+                  className="inline-flex items-center gap-2 px-7 py-4 rounded bg-card text-foreground font-bold text-base uppercase tracking-wider hover:bg-secondary transition-all"
                 >
                   <span>Request Written Quote</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="w-5 h-5" />
                 </Link>
               </div>
             </div>
@@ -108,7 +122,7 @@ function ServiceDetailPage() {
                   alt={`${service.name} showcase work`}
                   className="w-full h-80 sm:h-96 object-cover object-center"
                 />
-                <div className="absolute bottom-0 inset-x-0 bg-navy-dark/95 border-t border-slate-800 p-3 text-center text-xs font-semibold text-slate-300">
+                <div className="absolute bottom-0 inset-x-0 bg-navy-dark/95 border-t border-slate-800 p-3 text-center text-sm font-semibold text-slate-200">
                   Real project photograph from L H Plumbing & Heating
                 </div>
               </div>
@@ -117,33 +131,33 @@ function ServiceDetailPage() {
         </div>
       </section>
 
-      {/* Main Content & Scope */}
-      <section className="py-16 sm:py-20">
+      {/* Main Content & Scope — lighter background for readability */}
+      <section className="py-16 sm:py-24 bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
             {/* Left Content */}
-            <div className="lg:col-span-8 space-y-10">
-              <div className="space-y-4">
-                <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-foreground tracking-tight">
+            <div className="lg:col-span-8 space-y-12">
+              <div className="space-y-5">
+                <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-foreground tracking-tight">
                   Comprehensive Workmanship & What We Provide
                 </h2>
-                <p className="text-base text-muted-foreground leading-relaxed whitespace-pre-line">
+                <p className="text-lg text-muted-foreground leading-relaxed whitespace-pre-line">
                   {service.fullDesc}
                 </p>
               </div>
 
               {/* Scope Checklist */}
               <div className="bg-card border border-border p-6 sm:p-8 space-y-6">
-                <h3 className="font-display font-bold text-lg text-foreground uppercase tracking-wide">
+                <h3 className="font-display font-bold text-xl text-foreground uppercase tracking-wide">
                   What This Service Includes:
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {service.features.map((feature, idx) => (
                     <div
                       key={idx}
-                      className="flex items-start gap-3 p-3 bg-secondary/50 border border-border text-xs sm:text-sm font-semibold text-foreground"
+                      className="flex items-start gap-3 p-4 bg-secondary/50 border border-border text-base font-semibold text-foreground"
                     >
-                      <CheckCircle2 className="w-4 h-4 text-copper shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-5 h-5 text-copper shrink-0 mt-0.5" />
                       <span>{feature}</span>
                     </div>
                   ))}
@@ -151,11 +165,11 @@ function ServiceDetailPage() {
               </div>
 
               {/* Real Project Gallery / Proof */}
-              <div className="space-y-4">
-                <h3 className="font-display font-bold text-xl text-foreground">
+              <div className="space-y-5">
+                <h3 className="font-display font-bold text-2xl text-foreground">
                   Genuine Finished Installation Standards
                 </h3>
-                <p className="text-xs sm:text-sm text-muted-foreground">
+                <p className="text-base text-muted-foreground">
                   We take immense pride in straight grout lines, precision plumbing joints, and
                   respectful work in your home.
                 </p>
@@ -166,7 +180,7 @@ function ServiceDetailPage() {
                       alt="Full bathroom tiling installation"
                       className="w-full h-52 object-cover"
                     />
-                    <div className="text-[11px] font-bold text-foreground mt-2">
+                    <div className="text-sm font-bold text-foreground mt-2">
                       Full Height Stone Wall Tiling & Bath Fitting
                     </div>
                   </div>
@@ -176,7 +190,7 @@ function ServiceDetailPage() {
                       alt="Bathroom suite and WC installation"
                       className="w-full h-52 object-cover"
                     />
-                    <div className="text-[11px] font-bold text-foreground mt-2">
+                    <div className="text-sm font-bold text-foreground mt-2">
                       Precision Sanitaryware & Natural Stone Finish
                     </div>
                   </div>
@@ -186,41 +200,49 @@ function ServiceDetailPage() {
                       alt="Plumbing pipework prep under bath"
                       className="w-full h-52 object-cover"
                     />
-                    <div className="text-[11px] font-bold text-foreground mt-2">
+                    <div className="text-sm font-bold text-foreground mt-2">
                       Robust First-Fix Copper & Drainage Prep
                     </div>
                   </div>
                 </div>
               </div>
 
-              {/* Dedicated FAQs for this service */}
-              <div className="pt-6 space-y-6">
-                <div className="border-b border-border pb-4">
-                  <div className="inline-flex items-center gap-1.5 text-xs font-bold text-copper uppercase tracking-wider mb-1">
-                    <HelpCircle className="w-4 h-4" />
+              {/* Dedicated FAQs for this service — accordion dropdowns */}
+              <div className="pt-4 space-y-6">
+                <div className="border-b border-border pb-5">
+                  <div className="inline-flex items-center gap-2 text-sm font-bold text-copper uppercase tracking-wider mb-2">
+                    <HelpCircle className="w-5 h-5" />
                     <span>Frequently Asked Questions</span>
                   </div>
-                  <h3 className="font-display font-extrabold text-2xl text-foreground tracking-tight">
+                  <h3 className="font-display font-extrabold text-3xl text-foreground tracking-tight">
                     Questions About {service.name}
                   </h3>
+                  <p className="text-base text-muted-foreground mt-2">
+                    Click any question below to reveal the answer.
+                  </p>
                 </div>
 
-                <div className="space-y-4">
+                <Accordion type="single" collapsible className="space-y-3">
                   {service.faqs.map((faq, index) => (
-                    <div
+                    <AccordionItem
                       key={index}
-                      className="p-5 sm:p-6 bg-card border border-border shadow-xs space-y-2"
+                      value={`faq-${index}`}
+                      className="bg-card border border-border px-5 shadow-xs rounded-md border-b"
                     >
-                      <h4 className="font-display font-bold text-base text-foreground flex items-start gap-2">
-                        <span className="text-copper font-mono font-bold">Q{index + 1}.</span>
-                        <span>{faq.q}</span>
-                      </h4>
-                      <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed pl-6">
-                        {faq.a}
-                      </p>
-                    </div>
+                      <AccordionTrigger className="font-display font-bold text-lg text-foreground hover:no-underline hover:text-primary py-5">
+                        <span className="flex items-start gap-3 text-left">
+                          <span className="text-copper font-mono font-bold shrink-0">
+                            Q{index + 1}.
+                          </span>
+                          <span>{faq.q}</span>
+                        </span>
+                      </AccordionTrigger>
+                      <AccordionContent className="text-base text-muted-foreground leading-relaxed">
+                        <span className="pl-8 block">{faq.a}</span>
+                      </AccordionContent>
+                    </AccordionItem>
                   ))}
-                </div>
+                </Accordion>
               </div>
             </div>
 
@@ -228,31 +250,31 @@ function ServiceDetailPage() {
             <div className="lg:col-span-4 space-y-6">
               {/* Callout Box */}
               <div className="bg-navy text-white p-6 sm:p-7 border border-navy-dark space-y-4">
-                <div className="text-xs font-bold uppercase tracking-wider text-amber-300">
+                <div className="text-sm font-bold uppercase tracking-wider text-amber-300">
                   Ready to book or need urgent advice?
                 </div>
-                <h4 className="font-display font-bold text-xl text-white">
+                <h4 className="font-display font-bold text-2xl text-white">
                   Speak Directly With Huw Lewis
                 </h4>
-                <p className="text-xs text-slate-300 leading-relaxed">
+                <p className="text-base text-slate-300 leading-relaxed">
                   Call our local workshop line for fast quotes, emergency repairs, and scheduled
                   boiler or bathroom estimates.
                 </p>
                 <a
                   href={`tel:${BUSINESS.phone}`}
-                  className="w-full py-3.5 px-4 rounded bg-primary text-primary-foreground font-bold text-xs uppercase tracking-wider text-center flex items-center justify-center gap-2 hover:bg-primary/90 transition-colors shadow-sm"
+                  className="w-full py-3.5 px-4 rounded bg-primary text-primary-foreground font-bold text-base uppercase tracking-wider text-center flex items-center justify-center gap-2 hover:bg-primary/90 transition-colors shadow-sm"
                 >
-                  <Phone className="w-4 h-4" />
+                  <Phone className="w-5 h-5" />
                   <span>Call {BUSINESS.phoneDisplay}</span>
                 </a>
-                <div className="text-[11px] text-slate-400 text-center">
+                <div className="text-sm text-slate-400 text-center">
                   Based in Cwmllynfell • Covering South Wales
                 </div>
               </div>
 
               {/* Other Services Navigation */}
-              <div className="bg-card border border-border p-6 space-y-3">
-                <h4 className="font-display font-bold text-sm uppercase tracking-wider text-foreground">
+              <div className="bg-card border border-border p-6 space-y-4">
+                <h4 className="font-display font-bold text-base uppercase tracking-wider text-foreground">
                   Our Other Core Services
                 </h4>
                 <div className="space-y-2">
@@ -261,11 +283,11 @@ function ServiceDetailPage() {
                       key={other.slug}
                       to="/services/$serviceSlug"
                       params={{ serviceSlug: other.slug }}
-                      className="block p-3 rounded border border-border hover:bg-secondary hover:border-primary transition-all text-xs font-semibold text-foreground group"
+                      className="block p-3.5 rounded border border-border hover:bg-secondary hover:border-primary transition-all text-base font-semibold text-foreground group"
                     >
                       <div className="flex items-center justify-between">
                         <span>{other.name}</span>
-                        <ArrowRight className="w-3.5 h-3.5 text-muted-foreground group-hover:text-primary transition-colors" />
+                        <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
                       </div>
                     </Link>
                   ))}
@@ -273,36 +295,69 @@ function ServiceDetailPage() {
               </div>
 
               {/* Local Area Service List */}
-              <div className="bg-card border border-border p-6 space-y-3">
-                <h4 className="font-display font-bold text-sm uppercase tracking-wider text-foreground flex items-center gap-1.5">
-                  <MapPin className="w-4 h-4 text-copper" />
+              <div className="bg-card border border-border p-6 space-y-4">
+                <h4 className="font-display font-bold text-base uppercase tracking-wider text-foreground flex items-center gap-2">
+                  <MapPin className="w-5 h-5 text-copper" />
                   <span>Areas We Cover</span>
                 </h4>
-                <p className="text-xs text-muted-foreground">
+                <p className="text-base text-muted-foreground">
                   We provide {service.name.toLowerCase()} across:
                 </p>
-                <div className="flex flex-wrap gap-1.5 text-[11px]">
-                  <span className="px-2 py-1 bg-secondary text-foreground font-medium border border-border">
+                <div className="flex flex-wrap gap-2 text-sm">
+                  <span className="px-3 py-1.5 bg-secondary text-foreground font-medium border border-border">
                     Cwmllynfell (SA9)
                   </span>
-                  <span className="px-2 py-1 bg-secondary text-foreground font-medium border border-border">
+                  <span className="px-3 py-1.5 bg-secondary text-foreground font-medium border border-border">
                     Ystradgynlais
                   </span>
-                  <span className="px-2 py-1 bg-secondary text-foreground font-medium border border-border">
+                  <span className="px-3 py-1.5 bg-secondary text-foreground font-medium border border-border">
                     Swansea (SA1-SA7)
                   </span>
-                  <span className="px-2 py-1 bg-secondary text-foreground font-medium border border-border">
+                  <span className="px-3 py-1.5 bg-secondary text-foreground font-medium border border-border">
                     Neath (SA10-SA11)
                   </span>
-                  <span className="px-2 py-1 bg-secondary text-foreground font-medium border border-border">
+                  <span className="px-3 py-1.5 bg-secondary text-foreground font-medium border border-border">
                     Port Talbot
                   </span>
-                  <span className="px-2 py-1 bg-secondary text-foreground font-medium border border-border">
+                  <span className="px-3 py-1.5 bg-secondary text-foreground font-medium border border-border">
                     Ammanford (SA18)
                   </span>
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Final CTA band */}
+      <section className="bg-navy-dark text-white py-16 sm:py-20 border-t border-navy">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-navy text-sm font-bold text-amber-300 border border-slate-700">
+            <Flame className="w-4 h-4 text-copper" />
+            <span>Gas Safe Registered • Free Written Quotes</span>
+          </div>
+          <h2 className="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-white max-w-3xl mx-auto leading-tight">
+            Ready to book {service.name.toLowerCase()}?
+          </h2>
+          <p className="text-lg text-slate-300 max-w-2xl mx-auto">
+            Contact Huw Lewis at L H Plumbing & Heating today for prompt local service and
+            transparent pricing.
+          </p>
+          <div className="pt-2 flex flex-wrap justify-center gap-4">
+            <a
+              href={`tel:${BUSINESS.phone}`}
+              className="inline-flex items-center gap-2 px-8 py-4 bg-primary text-primary-foreground font-display font-bold text-base uppercase tracking-wider hover:bg-copper-dark transition-all shadow-lg"
+            >
+              <Phone className="w-5 h-5" />
+              <span>Call Huw on {BUSINESS.phoneDisplay}</span>
+            </a>
+            <Link
+              to="/contact"
+              className="inline-flex items-center gap-2 px-8 py-4 bg-card text-foreground font-display font-bold text-base uppercase tracking-wider hover:bg-secondary transition-all"
+            >
+              <span>Get Free Estimate</span>
+              <ArrowRight className="w-5 h-5" />
+            </Link>
           </div>
         </div>
       </section>

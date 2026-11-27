@@ -49,7 +49,7 @@ function LocationDetailPage() {
       {/* Location Hero */}
       <section className="bg-navy-dark text-white py-14 sm:py-20 border-b border-navy">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-2 text-xs font-semibold text-amber-300 uppercase tracking-wider mb-3">
+          <div className="flex items-center gap-2 text-sm font-semibold text-amber-300 uppercase tracking-wider mb-4">
             <Link to="/" className="hover:underline text-slate-300">
               Home
             </Link>
@@ -60,40 +60,38 @@ function LocationDetailPage() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-8 space-y-5">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-navy text-xs font-bold text-amber-300 border border-slate-700">
-                <MapPin className="w-4 h-4 text-copper" />
+            <div className="lg:col-span-8 space-y-6">
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded bg-navy text-sm font-bold text-amber-300 border border-slate-700">
+                <MapPin className="w-5 h-5 text-copper" />
                 <span>
                   Coverage: {location.postcodes.join(", ")} • {location.county}
                 </span>
               </div>
 
-              <h1 className="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-white leading-tight">
+              <h1 className="font-display font-extrabold text-4xl sm:text-6xl tracking-tight text-white leading-tight">
                 Plumber & Heating Engineer in {location.name}
               </h1>
 
-              <p className="text-xl sm:text-2xl font-bold text-amber-300/90 font-display">
+              <p className="text-2xl sm:text-3xl font-bold text-amber-300/90 font-display">
                 {location.headline}
               </p>
 
-              <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
-                {location.intro}
-              </p>
+              <p className="text-lg sm:text-xl text-slate-300 leading-relaxed">{location.intro}</p>
 
               <div className="pt-2 flex flex-wrap gap-4 items-center">
                 <a
                   href={`tel:${BUSINESS.phone}`}
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded bg-primary text-primary-foreground font-bold text-xs uppercase tracking-wider hover:bg-primary/90 transition-all shadow-md"
+                  className="inline-flex items-center gap-2 px-7 py-4 rounded bg-primary text-primary-foreground font-bold text-base uppercase tracking-wider hover:bg-primary/90 transition-all shadow-md"
                 >
-                  <Phone className="w-4 h-4" />
+                  <Phone className="w-5 h-5" />
                   <span>Call {BUSINESS.phoneDisplay}</span>
                 </a>
                 <Link
                   to="/contact"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded bg-card text-foreground font-bold text-xs uppercase tracking-wider hover:bg-secondary transition-all"
+                  className="inline-flex items-center gap-2 px-7 py-4 rounded bg-card text-foreground font-bold text-base uppercase tracking-wider hover:bg-secondary transition-all"
                 >
                   <span>Request Local Estimate</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="w-5 h-5" />
                 </Link>
               </div>
             </div>
@@ -147,15 +145,15 @@ function LocationDetailPage() {
       </section>
 
       {/* Local Services Detailed Section */}
-      <section className="py-16 sm:py-20">
+      <section className="py-16 sm:py-24 bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
             <div className="lg:col-span-8 space-y-10">
-              <div className="space-y-4">
-                <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-foreground tracking-tight">
+              <div className="space-y-5">
+                <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-foreground tracking-tight">
                   Regular Plumbing & Heating Work in {location.name}
                 </h2>
-                <p className="text-base text-muted-foreground leading-relaxed">
+                <p className="text-lg text-muted-foreground leading-relaxed">
                   Whether you are a homeowner experiencing low shower pressure, a landlord requiring
                   an annual Gas Safe certificate (CP12), or planning a luxury bathroom overhaul, L H
                   Plumbing & Heating provides honest, punctual, and skilled service without inflated
@@ -164,17 +162,17 @@ function LocationDetailPage() {
               </div>
 
               {/* Common Services in Area */}
-              <div className="bg-card border border-border p-6 sm:p-8 space-y-5">
-                <h3 className="font-display font-bold text-lg text-foreground uppercase tracking-wide">
+              <div className="bg-card border border-border p-6 sm:p-8 space-y-6">
+                <h3 className="font-display font-bold text-xl text-foreground uppercase tracking-wide">
                   Top Requested Services in {location.name}:
                 </h3>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {location.commonServices.map((serviceName, idx) => (
                     <div
                       key={idx}
-                      className="flex items-center gap-3 p-3 bg-secondary/50 border border-border text-xs sm:text-sm font-semibold text-foreground"
+                      className="flex items-center gap-3 p-4 bg-secondary/50 border border-border text-base font-semibold text-foreground"
                     >
-                      <CheckCircle2 className="w-4 h-4 text-copper shrink-0" />
+                      <CheckCircle2 className="w-5 h-5 text-copper shrink-0" />
                       <span>{serviceName}</span>
                     </div>
                   ))}
@@ -182,12 +180,12 @@ function LocationDetailPage() {
               </div>
 
               {/* Local Landmarks / Proximity Note */}
-              <div className="p-6 bg-secondary border border-border space-y-3">
-                <h3 className="font-display font-bold text-base text-foreground flex items-center gap-2">
-                  <MapPin className="w-4 h-4 text-copper" />
+              <div className="p-6 sm:p-8 bg-secondary border border-border space-y-4">
+                <h3 className="font-display font-bold text-lg text-foreground flex items-center gap-2">
+                  <MapPin className="w-5 h-5 text-copper" />
                   <span>Key Landmarks & Neighbourhoods We Frequent Around {location.name}</span>
                 </h3>
-                <p className="text-xs sm:text-sm text-muted-foreground">
+                <p className="text-base text-muted-foreground">
                   Our vans are regularly spotted carrying out boiler replacements and bathroom
                   tiling across:
                 </p>
@@ -195,7 +193,7 @@ function LocationDetailPage() {
                   {location.localLandmarks.map((landmark, idx) => (
                     <span
                       key={idx}
-                      className="px-3 py-1 bg-card text-foreground border border-border text-xs font-semibold"
+                      className="px-4 py-2 bg-card text-foreground border border-border text-sm font-semibold"
                     >
                       {landmark}
                     </span>
@@ -203,9 +201,9 @@ function LocationDetailPage() {
                 </div>
               </div>
 
-              {/* Our 3 Service Links */}
-              <div className="space-y-4 pt-4">
-                <h3 className="font-display font-extrabold text-2xl text-foreground tracking-tight">
+              {/* Our Service Links */}
+              <div className="space-y-5 pt-4">
+                <h3 className="font-display font-extrabold text-3xl text-foreground tracking-tight">
                   Available Services in {location.name}
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -215,24 +213,22 @@ function LocationDetailPage() {
                       className="bg-card border border-border p-5 space-y-3 flex flex-col justify-between"
                     >
                       <div>
-                        <div className="flex items-center gap-1.5 text-copper text-xs font-bold uppercase mb-1">
-                          <Flame className="w-3.5 h-3.5" />
+                        <div className="flex items-center gap-1.5 text-copper text-sm font-bold uppercase mb-1">
+                          <Flame className="w-4 h-4" />
                           <span>Certified Work</span>
                         </div>
-                        <h4 className="font-display font-bold text-base text-foreground">
-                          {s.name}
-                        </h4>
-                        <p className="text-xs text-muted-foreground mt-2 line-clamp-3">
+                        <h4 className="font-display font-bold text-lg text-foreground">{s.name}</h4>
+                        <p className="text-sm text-muted-foreground mt-2 line-clamp-3">
                           {s.shortDesc}
                         </p>
                       </div>
                       <Link
                         to="/services/$serviceSlug"
                         params={{ serviceSlug: s.slug }}
-                        className="inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:underline pt-2"
+                        className="inline-flex items-center gap-2 text-sm font-bold text-primary hover:underline pt-2"
                       >
                         <span>View {s.name}</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
+                        <ArrowRight className="w-4 h-4" />
                       </Link>
                     </div>
                   ))}
@@ -242,29 +238,29 @@ function LocationDetailPage() {
 
             {/* Sidebar */}
             <div className="lg:col-span-4 space-y-6">
-              <div className="bg-navy text-white p-6 sm:p-7 border border-navy-dark space-y-4">
-                <div className="text-xs font-bold uppercase tracking-wider text-amber-300">
+              <div className="bg-navy text-white p-6 sm:p-7 border border-navy-dark space-y-5">
+                <div className="text-sm font-bold uppercase tracking-wider text-amber-300">
                   Direct South Wales Helpline
                 </div>
-                <h4 className="font-display font-bold text-xl text-white">
+                <h4 className="font-display font-bold text-2xl text-white">
                   Need a Plumber in {location.name}?
                 </h4>
-                <p className="text-xs text-slate-300 leading-relaxed">
+                <p className="text-base text-slate-300 leading-relaxed">
                   Call Huw Lewis now on 01639 830810 for prompt answers, booking dates, and
                   emergency assistance.
                 </p>
                 <a
                   href={`tel:${BUSINESS.phone}`}
-                  className="w-full py-3.5 px-4 rounded bg-primary text-primary-foreground font-bold text-xs uppercase tracking-wider text-center flex items-center justify-center gap-2 hover:bg-primary/90 transition-colors shadow-sm"
+                  className="w-full py-3.5 px-4 rounded bg-primary text-primary-foreground font-bold text-base uppercase tracking-wider text-center flex items-center justify-center gap-2 hover:bg-primary/90 transition-colors shadow-sm"
                 >
-                  <Phone className="w-4 h-4" />
+                  <Phone className="w-5 h-5" />
                   <span>Call {BUSINESS.phoneDisplay}</span>
                 </a>
               </div>
 
               {/* Other Locations */}
-              <div className="bg-card border border-border p-6 space-y-3">
-                <h4 className="font-display font-bold text-sm uppercase tracking-wider text-foreground">
+              <div className="bg-card border border-border p-6 space-y-4">
+                <h4 className="font-display font-bold text-base uppercase tracking-wider text-foreground">
                   Explore Other Service Areas
                 </h4>
                 <div className="space-y-2">
@@ -273,11 +269,11 @@ function LocationDetailPage() {
                       key={other.slug}
                       to="/locations/$locationSlug"
                       params={{ locationSlug: other.slug }}
-                      className="block p-3 rounded border border-border hover:bg-secondary hover:border-primary transition-all text-xs font-semibold text-foreground group"
+                      className="block p-3.5 rounded border border-border hover:bg-secondary hover:border-primary transition-all text-base font-semibold text-foreground group"
                     >
                       <div className="flex items-center justify-between">
                         <span>{other.name}</span>
-                        <ArrowRight className="w-3.5 h-3.5 text-muted-foreground group-hover:text-primary transition-colors" />
+                        <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
                       </div>
                     </Link>
                   ))}

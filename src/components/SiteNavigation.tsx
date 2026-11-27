@@ -278,12 +278,12 @@ export function SiteFooter() {
               </div>
             </div>
 
-            <p className="text-xs text-slate-300 leading-relaxed">
+            <p className="text-sm text-slate-300 leading-relaxed">
               Family-run Gas Safe plumbing and heating specialist based in Cwmllynfell. Fully
               insured, transparent pricing, and quality craftsmanship with real customer pride.
             </p>
 
-            <div className="pt-1 text-xs text-slate-400">
+            <div className="pt-1 text-sm text-slate-400">
               <div className="font-semibold text-slate-200">Registered Trading Address:</div>
               <div>
                 {BUSINESS.address.street}, {BUSINESS.address.village}
@@ -295,11 +295,11 @@ export function SiteFooter() {
           </div>
 
           {/* Col 2: Services */}
-          <div className="space-y-3">
-            <h3 className="font-display font-bold text-sm tracking-wider uppercase text-amber-300">
+          <div className="space-y-4">
+            <h3 className="font-display font-bold text-base tracking-wider uppercase text-amber-300">
               Our Core Services
             </h3>
-            <ul className="space-y-2 text-xs">
+            <ul className="space-y-2.5 text-sm">
               {SERVICES.map((s) => (
                 <li key={s.slug}>
                   <Link
@@ -323,11 +323,11 @@ export function SiteFooter() {
           </div>
 
           {/* Col 3: Areas Covered */}
-          <div className="space-y-3">
-            <h3 className="font-display font-bold text-sm tracking-wider uppercase text-amber-300">
+          <div className="space-y-4">
+            <h3 className="font-display font-bold text-base tracking-wider uppercase text-amber-300">
               Areas Covered
             </h3>
-            <ul className="space-y-2 text-xs">
+            <ul className="space-y-2.5 text-sm">
               {LOCATIONS.map((loc) => (
                 <li key={loc.slug}>
                   <Link
@@ -343,23 +343,23 @@ export function SiteFooter() {
           </div>
 
           {/* Col 4: Contact & Verification */}
-          <div className="space-y-3">
-            <h3 className="font-display font-bold text-sm tracking-wider uppercase text-amber-300">
+          <div className="space-y-4">
+            <h3 className="font-display font-bold text-base tracking-wider uppercase text-amber-300">
               Direct Contact
             </h3>
-            <div className="space-y-2 text-xs text-slate-300">
+            <div className="space-y-3 text-sm text-slate-300">
               <div>
-                <span className="block text-slate-400 text-[11px]">Call Huw Direct:</span>
+                <span className="block text-slate-400 text-sm">Call Huw Direct:</span>
                 <a
                   href={`tel:${BUSINESS.phone}`}
-                  className="text-base font-bold text-white hover:text-amber-300 transition-colors inline-flex items-center gap-1.5 mt-0.5"
+                  className="text-lg font-bold text-white hover:text-amber-300 transition-colors inline-flex items-center gap-1.5 mt-1"
                 >
-                  <Phone className="w-4 h-4 text-copper" />
+                  <Phone className="w-5 h-5 text-copper" />
                   <span>{BUSINESS.phoneDisplay}</span>
                 </a>
               </div>
               <div className="pt-1">
-                <span className="block text-slate-400 text-[11px]">Operating Hours:</span>
+                <span className="block text-slate-400 text-sm">Operating Hours:</span>
                 <span className="text-slate-200">{BUSINESS.hours}</span>
               </div>
               <div className="pt-2 flex flex-col gap-2">
@@ -367,7 +367,7 @@ export function SiteFooter() {
                   href={BUSINESS.facebookUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-3 py-2 rounded bg-navy text-xs font-semibold text-white hover:bg-navy-dark border border-slate-700 transition-colors"
+                  className="inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded bg-navy text-sm font-semibold text-white hover:bg-navy-dark border border-slate-700 transition-colors"
                 >
                   <span>View Our Facebook Work</span>
                 </a>
@@ -375,7 +375,7 @@ export function SiteFooter() {
                   href={BUSINESS.googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-3 py-2 rounded bg-slate-800 text-xs font-semibold text-white hover:bg-slate-700 transition-colors"
+                  className="inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded bg-slate-800 text-sm font-semibold text-white hover:bg-slate-700 transition-colors"
                 >
                   <span>Google Business Profile (SA9 2GT)</span>
                 </a>
@@ -385,7 +385,7 @@ export function SiteFooter() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-12 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-4">
+        <div className="mt-12 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between text-sm text-slate-400 gap-4">
           <div>
             © {new Date().getFullYear()} {BUSINESS.name} (Trading as {BUSINESS.tradingName}). All
             rights reserved.

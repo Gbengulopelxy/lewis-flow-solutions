@@ -53,17 +53,17 @@ function ContactPage() {
       {/* Hero */}
       <section className="bg-navy-dark text-white py-14 sm:py-20 border-b border-navy">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-navy text-xs font-bold text-amber-300 border border-slate-700">
-              <ShieldCheck className="w-4 h-4 text-copper" />
+          <div className="max-w-3xl space-y-5">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded bg-navy text-sm font-bold text-amber-300 border border-slate-700">
+              <ShieldCheck className="w-5 h-5 text-copper" />
               <span>Fast Response • Free Written Quotes • No Obligation</span>
             </div>
 
-            <h1 className="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-white leading-tight">
+            <h1 className="font-display font-extrabold text-4xl sm:text-6xl tracking-tight text-white leading-tight">
               Get in Touch or Request a Free Estimate
             </h1>
 
-            <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
+            <p className="text-lg sm:text-xl text-slate-300 leading-relaxed">
               Whether you need an urgent boiler repair, are planning a complete stone bathroom
               refurbishment, or require an annual Gas Safety inspection, contact Huw Lewis today.
             </p>
@@ -78,26 +78,26 @@ function ContactPage() {
             {/* Left: Direct Contact Information */}
             <div className="lg:col-span-5 space-y-8">
               <div className="bg-navy text-white p-7 sm:p-8 space-y-6 border border-navy-dark">
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-300">
-                  <Flame className="w-4 h-4 text-copper" />
+                <div className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-amber-300">
+                  <Flame className="w-5 h-5 text-copper" />
                   <span>Immediate Assistance</span>
                 </div>
 
                 <div className="space-y-1">
-                  <div className="text-xs text-slate-400">Direct Telephone Line</div>
+                  <div className="text-sm text-slate-400">Direct Telephone Line</div>
                   <a
                     href={`tel:${BUSINESS.phone}`}
-                    className="text-2xl sm:text-3xl font-extrabold text-white hover:text-amber-300 transition-colors inline-flex items-center gap-2"
+                    className="text-3xl sm:text-4xl font-extrabold text-white hover:text-amber-300 transition-colors inline-flex items-center gap-2"
                   >
-                    <Phone className="w-6 h-6 text-copper" />
+                    <Phone className="w-7 h-7 text-copper" />
                     <span>{BUSINESS.phoneDisplay}</span>
                   </a>
-                  <p className="text-xs text-slate-300 pt-1">
+                  <p className="text-sm text-slate-300 pt-1">
                     Call Huw directly for prompt answers and emergency callouts.
                   </p>
                 </div>
 
-                <div className="space-y-4 pt-4 border-t border-slate-800 text-xs sm:text-sm">
+                <div className="space-y-4 pt-4 border-t border-slate-800 text-sm sm:text-base">
                   <div className="flex items-start gap-3">
                     <MapPin className="w-5 h-5 text-copper shrink-0 mt-0.5" />
                     <div>
@@ -108,7 +108,7 @@ function ContactPage() {
                       <div className="text-slate-300">
                         {BUSINESS.address.city}, {BUSINESS.address.postcode}
                       </div>
-                      <div className="text-slate-400 text-xs mt-1">
+                      <div className="text-slate-400 text-sm mt-1">
                         (Cwmllynfell base serving Swansea Valley, Neath, Port Talbot, Ammanford)
                       </div>
                     </div>
@@ -138,7 +138,7 @@ function ContactPage() {
                     href={BUSINESS.facebookUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full text-center py-2.5 px-4 rounded bg-slate-800 text-xs font-semibold text-white hover:bg-slate-700 transition-colors"
+                    className="w-full text-center py-3 px-4 rounded bg-slate-800 text-sm font-semibold text-white hover:bg-slate-700 transition-colors"
                   >
                     Message Us on Facebook (@LHPlumbingandHeating1980)
                   </a>
@@ -146,7 +146,7 @@ function ContactPage() {
                     href={BUSINESS.googleMapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full text-center py-2.5 px-4 rounded bg-slate-800/60 text-xs font-semibold text-slate-300 hover:text-white transition-colors"
+                    className="w-full text-center py-3 px-4 rounded bg-slate-800/60 text-sm font-semibold text-slate-300 hover:text-white transition-colors"
                   >
                     Open Google Maps Location (SA9 2GT)
                   </a>
@@ -154,14 +154,14 @@ function ContactPage() {
               </div>
 
               {/* Coverage summary */}
-              <div className="bg-card border border-border p-6 space-y-3">
-                <h3 className="font-display font-bold text-base text-foreground uppercase tracking-wide">
+              <div className="bg-card border border-border p-6 space-y-4">
+                <h3 className="font-display font-bold text-lg text-foreground uppercase tracking-wide">
                   Locations We Service Promptly:
                 </h3>
-                <div className="grid grid-cols-2 gap-2 text-xs font-medium text-foreground">
+                <div className="grid grid-cols-2 gap-2 text-sm font-medium text-foreground">
                   {LOCATIONS.map((loc) => (
-                    <div key={loc.slug} className="flex items-center gap-1.5 p-2 bg-secondary/60">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-copper shrink-0" />
+                    <div key={loc.slug} className="flex items-center gap-2 p-2.5 bg-secondary/60">
+                      <CheckCircle2 className="w-4 h-4 text-copper shrink-0" />
                       <span>{loc.name}</span>
                     </div>
                   ))}
@@ -173,10 +173,10 @@ function ContactPage() {
             <div className="lg:col-span-7">
               <div className="bg-card border border-border p-7 sm:p-10 shadow-sm">
                 <div className="border-b border-border pb-5 mb-6">
-                  <h2 className="font-display font-extrabold text-2xl text-foreground tracking-tight">
+                  <h2 className="font-display font-extrabold text-3xl text-foreground tracking-tight">
                     Request a Free, No-Obligation Quote
                   </h2>
-                  <p className="text-xs sm:text-sm text-muted-foreground mt-1">
+                  <p className="text-base text-muted-foreground mt-2">
                     Fill in your details below and Huw Lewis will review your request and get back
                     to you promptly with pricing advice.
                   </p>
@@ -215,10 +215,10 @@ function ContactPage() {
                     </div>
                   </div>
                 ) : (
-                  <form onSubmit={handleSubmit} className="space-y-5">
+                  <form onSubmit={handleSubmit} className="space-y-6">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                      <div className="space-y-1.5">
-                        <label className="text-xs font-bold uppercase tracking-wider text-foreground">
+                      <div className="space-y-2">
+                        <label className="text-sm font-bold uppercase tracking-wider text-foreground">
                           Full Name *
                         </label>
                         <input
@@ -227,12 +227,12 @@ function ContactPage() {
                           value={formData.name}
                           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                           placeholder="e.g. David Thomas"
-                          className="w-full px-3.5 py-2.5 bg-background border border-input rounded text-sm text-foreground focus:outline-hidden focus:ring-2 focus:ring-primary"
+                          className="w-full px-4 py-3 bg-background border border-input rounded text-base text-foreground focus:outline-hidden focus:ring-2 focus:ring-primary"
                         />
                       </div>
 
-                      <div className="space-y-1.5">
-                        <label className="text-xs font-bold uppercase tracking-wider text-foreground">
+                      <div className="space-y-2">
+                        <label className="text-sm font-bold uppercase tracking-wider text-foreground">
                           Phone Number *
                         </label>
                         <input
@@ -241,14 +241,14 @@ function ContactPage() {
                           value={formData.phone}
                           onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                           placeholder="e.g. 07..."
-                          className="w-full px-3.5 py-2.5 bg-background border border-input rounded text-sm text-foreground focus:outline-hidden focus:ring-2 focus:ring-primary"
+                          className="w-full px-4 py-3 bg-background border border-input rounded text-base text-foreground focus:outline-hidden focus:ring-2 focus:ring-primary"
                         />
                       </div>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                      <div className="space-y-1.5">
-                        <label className="text-xs font-bold uppercase tracking-wider text-foreground">
+                      <div className="space-y-2">
+                        <label className="text-sm font-bold uppercase tracking-wider text-foreground">
                           Email Address
                         </label>
                         <input
@@ -256,12 +256,12 @@ function ContactPage() {
                           value={formData.email}
                           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                           placeholder="e.g. name@example.com"
-                          className="w-full px-3.5 py-2.5 bg-background border border-input rounded text-sm text-foreground focus:outline-hidden focus:ring-2 focus:ring-primary"
+                          className="w-full px-4 py-3 bg-background border border-input rounded text-base text-foreground focus:outline-hidden focus:ring-2 focus:ring-primary"
                         />
                       </div>
 
-                      <div className="space-y-1.5">
-                        <label className="text-xs font-bold uppercase tracking-wider text-foreground">
+                      <div className="space-y-2">
+                        <label className="text-sm font-bold uppercase tracking-wider text-foreground">
                           Postcode / Area *
                         </label>
                         <input
@@ -270,20 +270,20 @@ function ContactPage() {
                           value={formData.postcode}
                           onChange={(e) => setFormData({ ...formData, postcode: e.target.value })}
                           placeholder="e.g. SA9 2GT or Swansea SA1"
-                          className="w-full px-3.5 py-2.5 bg-background border border-input rounded text-sm text-foreground focus:outline-hidden focus:ring-2 focus:ring-primary"
+                          className="w-full px-4 py-3 bg-background border border-input rounded text-base text-foreground focus:outline-hidden focus:ring-2 focus:ring-primary"
                         />
                       </div>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                      <div className="space-y-1.5">
-                        <label className="text-xs font-bold uppercase tracking-wider text-foreground">
+                      <div className="space-y-2">
+                        <label className="text-sm font-bold uppercase tracking-wider text-foreground">
                           Service Required
                         </label>
                         <select
                           value={formData.service}
                           onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-                          className="w-full px-3.5 py-2.5 bg-background border border-input rounded text-sm text-foreground focus:outline-hidden focus:ring-2 focus:ring-primary"
+                          className="w-full px-4 py-3 bg-background border border-input rounded text-base text-foreground focus:outline-hidden focus:ring-2 focus:ring-primary"
                         >
                           <option value="Gas Safe Boiler Installation">
                             Gas Safe Boiler Installation
@@ -317,14 +317,14 @@ function ContactPage() {
                         </select>
                       </div>
 
-                      <div className="space-y-1.5">
-                        <label className="text-xs font-bold uppercase tracking-wider text-foreground">
+                      <div className="space-y-2">
+                        <label className="text-sm font-bold uppercase tracking-wider text-foreground">
                           Timeframe / Urgency
                         </label>
                         <select
                           value={formData.urgency}
                           onChange={(e) => setFormData({ ...formData, urgency: e.target.value })}
-                          className="w-full px-3.5 py-2.5 bg-background border border-input rounded text-sm text-foreground focus:outline-hidden focus:ring-2 focus:ring-primary"
+                          className="w-full px-4 py-3 bg-background border border-input rounded text-base text-foreground focus:outline-hidden focus:ring-2 focus:ring-primary"
                         >
                           <option value="Urgent / Emergency">
                             Urgent / Emergency (Call if immediate)
@@ -339,8 +339,8 @@ function ContactPage() {
                       </div>
                     </div>
 
-                    <div className="space-y-1.5">
-                      <label className="text-xs font-bold uppercase tracking-wider text-foreground">
+                    <div className="space-y-2">
+                      <label className="text-sm font-bold uppercase tracking-wider text-foreground">
                         Project Details / Fault Description
                       </label>
                       <textarea
@@ -349,7 +349,7 @@ function ContactPage() {
                         value={formData.message}
                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                         placeholder="Tell us about the issue or what you have in mind (e.g., current boiler brand, bathroom dimensions, or leaking radiator)..."
-                        className="w-full px-3.5 py-2.5 bg-background border border-input rounded text-sm text-foreground focus:outline-hidden focus:ring-2 focus:ring-primary"
+                        className="w-full px-4 py-3 bg-background border border-input rounded text-base text-foreground focus:outline-hidden focus:ring-2 focus:ring-primary"
                       />
                     </div>
 
@@ -357,20 +357,20 @@ function ContactPage() {
                       <button
                         type="submit"
                         disabled={isSubmitting}
-                        className="w-full py-4 px-6 rounded bg-primary text-primary-foreground font-display font-bold text-sm uppercase tracking-wider flex items-center justify-center gap-2 hover:bg-primary/90 transition-all shadow-md disabled:opacity-50"
+                        className="w-full py-4 px-6 rounded bg-primary text-primary-foreground font-display font-bold text-base uppercase tracking-wider flex items-center justify-center gap-2 hover:bg-primary/90 transition-all shadow-md disabled:opacity-50"
                       >
                         {isSubmitting ? (
                           <span>Sending Enquiry...</span>
                         ) : (
                           <>
-                            <Send className="w-4 h-4" />
+                            <Send className="w-5 h-5" />
                             <span>Submit Free Quote Request</span>
                           </>
                         )}
                       </button>
                     </div>
 
-                    <div className="text-center text-[11px] text-muted-foreground pt-1">
+                    <div className="text-center text-sm text-muted-foreground pt-1">
                       No spam guarantee. We only use your contact information to reply to your
                       plumbing or heating request.
                     </div>

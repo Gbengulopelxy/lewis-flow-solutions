@@ -33,16 +33,16 @@ function AboutPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-8 space-y-5">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-navy text-xs font-bold text-amber-300 border border-slate-700">
-                <ShieldCheck className="w-4 h-4 text-copper" />
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded bg-navy text-sm font-bold text-amber-300 border border-slate-700">
+                <ShieldCheck className="w-5 h-5 text-copper" />
                 <span>Established Welsh Craftsmanship • Based in Cwmllynfell (SA9 2GT)</span>
               </div>
 
-              <h1 className="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-white leading-tight">
+              <h1 className="font-display font-extrabold text-4xl sm:text-6xl tracking-tight text-white leading-tight">
                 About Huw Lewis &amp; L H Plumbing &amp; Heating
               </h1>
 
-              <p className="text-lg text-slate-300 leading-relaxed font-normal">
+              <p className="text-xl text-slate-300 leading-relaxed font-normal">
                 Known locally across the Swansea Valley as Huw Lewis (H Lewis Plumbing & Heating), L
                 H Plumbing & Heating has built an enduring reputation on straightforward honesty,
                 Gas Safe engineering excellence, and immaculate bathroom tiling.
@@ -51,14 +51,14 @@ function AboutPage() {
               <div className="pt-2 flex flex-wrap gap-4 items-center">
                 <a
                   href={`tel:${BUSINESS.phone}`}
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded bg-primary text-primary-foreground font-bold text-xs uppercase tracking-wider hover:bg-primary/90 transition-all shadow-md"
+                  className="inline-flex items-center gap-2 px-7 py-4 rounded bg-primary text-primary-foreground font-bold text-base uppercase tracking-wider hover:bg-primary/90 transition-all shadow-md"
                 >
-                  <Phone className="w-4 h-4" />
+                  <Phone className="w-5 h-5" />
                   <span>Call Huw Directly: {BUSINESS.phoneDisplay}</span>
                 </a>
                 <Link
                   to="/contact"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded bg-card text-foreground font-bold text-xs uppercase tracking-wider hover:bg-secondary transition-all"
+                  className="inline-flex items-center gap-2 px-7 py-4 rounded bg-card text-foreground font-bold text-base uppercase tracking-wider hover:bg-secondary transition-all"
                 >
                   <span>Request a Free Quote</span>
                 </Link>
@@ -90,16 +90,16 @@ function AboutPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
             <div className="lg:col-span-8 space-y-8">
               <div className="space-y-4">
-                <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-foreground tracking-tight">
+                <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-foreground tracking-tight">
                   Traditional Pride Meets Modern Energy Standards
                 </h2>
-                <p className="text-base text-muted-foreground leading-relaxed">
+                <p className="text-lg text-muted-foreground leading-relaxed">
                   Too often in the trades, homeowners experience unreturned calls, vague quotes, and
                   rushed jobs. At L H Plumbing & Heating, we operate with a different standard: turn
                   up on time, treat every customer’s home with total respect, and deliver pipework
                   and tilework that will stand for decades.
                 </p>
-                <p className="text-base text-muted-foreground leading-relaxed">
+                <p className="text-lg text-muted-foreground leading-relaxed">
                   Headquartered at 17 Samuels Road in Cwmllynfell, we proudly cover Swansea, Neath,
                   Port Talbot, Ammanford, and the Swansea Valley. Our services range from new Baxi
                   and Worcester combi boiler replacements (starting at £1,600) to full turnkey
@@ -108,50 +108,50 @@ function AboutPage() {
               </div>
 
               {/* Guarantees */}
-              <div className="bg-card border border-border p-6 sm:p-8 space-y-5">
-                <h3 className="font-display font-bold text-lg text-foreground uppercase tracking-wide">
+              <div className="bg-card border border-border p-6 sm:p-8 space-y-6">
+                <h3 className="font-display font-bold text-xl text-foreground uppercase tracking-wide">
                   Our Service Commitments:
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="p-4 bg-secondary/50 border border-border space-y-1.5">
-                    <div className="flex items-center gap-2 font-display font-bold text-sm text-foreground">
-                      <ShieldCheck className="w-4 h-4 text-copper" />
+                  <div className="p-5 bg-secondary/50 border border-border space-y-2">
+                    <div className="flex items-center gap-2 font-display font-bold text-lg text-foreground">
+                      <ShieldCheck className="w-5 h-5 text-copper" />
                       <span>100% Gas Safe Certified</span>
                     </div>
-                    <p className="text-xs text-muted-foreground">
+                    <p className="text-sm text-muted-foreground">
                       All gas work is conducted strictly to UK statutory codes and registered with
                       building control.
                     </p>
                   </div>
 
-                  <div className="p-4 bg-secondary/50 border border-border space-y-1.5">
-                    <div className="flex items-center gap-2 font-display font-bold text-sm text-foreground">
-                      <Award className="w-4 h-4 text-copper" />
+                  <div className="p-5 bg-secondary/50 border border-border space-y-2">
+                    <div className="flex items-center gap-2 font-display font-bold text-lg text-foreground">
+                      <Award className="w-5 h-5 text-copper" />
                       <span>Transparent Pricing</span>
                     </div>
-                    <p className="text-xs text-muted-foreground">
+                    <p className="text-sm text-muted-foreground">
                       No surprise charges. Free surveys and written fixed quotes before work
                       commences.
                     </p>
                   </div>
 
-                  <div className="p-4 bg-secondary/50 border border-border space-y-1.5">
-                    <div className="flex items-center gap-2 font-display font-bold text-sm text-foreground">
-                      <Wrench className="w-4 h-4 text-copper" />
+                  <div className="p-5 bg-secondary/50 border border-border space-y-2">
+                    <div className="flex items-center gap-2 font-display font-bold text-lg text-foreground">
+                      <Wrench className="w-5 h-5 text-copper" />
                       <span>End-to-End Craftsmanship</span>
                     </div>
-                    <p className="text-xs text-muted-foreground">
+                    <p className="text-sm text-muted-foreground">
                       We handle plumbing, tiling, carpentry, and electrics in-house. No subbing out
                       to random contractors.
                     </p>
                   </div>
 
-                  <div className="p-4 bg-secondary/50 border border-border space-y-1.5">
-                    <div className="flex items-center gap-2 font-display font-bold text-sm text-foreground">
-                      <Clock className="w-4 h-4 text-copper" />
+                  <div className="p-5 bg-secondary/50 border border-border space-y-2">
+                    <div className="flex items-center gap-2 font-display font-bold text-lg text-foreground">
+                      <Clock className="w-5 h-5 text-copper" />
                       <span>Punctual &amp; Reliable</span>
                     </div>
-                    <p className="text-xs text-muted-foreground">
+                    <p className="text-sm text-muted-foreground">
                       When we say we will be there, we turn up. Communication is kept clear at every
                       stage.
                     </p>

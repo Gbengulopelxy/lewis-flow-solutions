@@ -128,8 +128,8 @@ function HomePage() {
         {/* Hero content */}
         <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full">
           <div className="max-w-3xl space-y-7">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-navy-dark/90 border border-slate-600 text-xs font-bold text-amber-300">
-              <ShieldCheck className="w-4 h-4 text-copper" />
+            <div className="inline-flex items-center gap-2 px-4 py-2 bg-navy-dark/90 border border-slate-600 text-sm font-bold text-amber-300">
+              <ShieldCheck className="w-5 h-5 text-copper" />
               <span>{BUSINESS.gasSafeNumber} • South Wales Specialist</span>
             </div>
 
@@ -137,7 +137,7 @@ function HomePage() {
               PLUMBING & HEATING DONE RIGHT.
             </h1>
 
-            <p className="text-lg sm:text-2xl text-slate-100 leading-relaxed font-normal max-w-2xl">
+            <p className="text-xl sm:text-3xl text-slate-100 leading-relaxed font-normal max-w-2xl">
               Gas Safe heating installations from £1,600, immaculate stone bathrooms, and dependable
               general plumbing across Cwmllynfell, Swansea, Neath & Ammanford.
             </p>
@@ -146,33 +146,33 @@ function HomePage() {
             <div className="pt-2 flex flex-wrap gap-4 items-center">
               <a
                 href={`tel:${BUSINESS.phone}`}
-                className="inline-flex items-center gap-2 px-8 py-4 bg-primary text-primary-foreground font-display font-bold text-sm uppercase tracking-wider hover:bg-copper-dark transition-all shadow-xl"
+                className="inline-flex items-center gap-2 px-8 py-4 bg-primary text-primary-foreground font-display font-bold text-base uppercase tracking-wider hover:bg-copper-dark transition-all shadow-xl"
               >
                 <Phone className="w-5 h-5" />
                 <span>Call Huw: {BUSINESS.phoneDisplay}</span>
               </a>
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 px-8 py-4 bg-card text-foreground font-display font-bold text-sm uppercase tracking-wider hover:bg-secondary transition-all shadow-xl"
+                className="inline-flex items-center gap-2 px-8 py-4 bg-card text-foreground font-display font-bold text-base uppercase tracking-wider hover:bg-secondary transition-all shadow-xl"
               >
                 <span>Request Free Quote</span>
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-5 h-5" />
               </Link>
             </div>
 
             {/* Verified Trust Strip */}
-            <div className="pt-6 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl border-t border-white/20">
-              <div className="space-y-0.5 pt-4">
-                <div className="font-bold text-amber-300 text-sm">Gas Safe Registered</div>
-                <div className="text-slate-300 text-xs">Domestic Gas Certified</div>
+            <div className="pt-8 grid grid-cols-1 sm:grid-cols-3 gap-5 max-w-2xl border-t border-white/20">
+              <div className="space-y-1 pt-4">
+                <div className="font-bold text-amber-300 text-base">Gas Safe Registered</div>
+                <div className="text-slate-300 text-sm">Domestic Gas Certified</div>
               </div>
-              <div className="space-y-0.5 pt-4">
-                <div className="font-bold text-amber-300 text-sm">Boilers From £1,600</div>
-                <div className="text-slate-300 text-xs">Baxi & Worcester Bosch</div>
+              <div className="space-y-1 pt-4">
+                <div className="font-bold text-amber-300 text-base">Boilers From £1,600</div>
+                <div className="text-slate-300 text-sm">Baxi & Worcester Bosch</div>
               </div>
-              <div className="space-y-0.5 pt-4">
-                <div className="font-bold text-amber-300 text-sm">Cwmllynfell Base</div>
-                <div className="text-slate-300 text-xs">Serving South Wales</div>
+              <div className="space-y-1 pt-4">
+                <div className="font-bold text-amber-300 text-base">Cwmllynfell Base</div>
+                <div className="text-slate-300 text-sm">Serving South Wales</div>
               </div>
             </div>
           </div>
@@ -209,24 +209,24 @@ function HomePage() {
       <section className="py-16 sm:py-24 border-b border-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-            <div className="max-w-2xl space-y-2">
-              <div className="text-xs font-bold uppercase tracking-wider text-copper">
+            <div className="max-w-2xl space-y-3">
+              <div className="text-sm font-bold uppercase tracking-wider text-copper">
                 Dedicated Service Expertise
               </div>
               <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-foreground tracking-tight">
                 Our Services
               </h2>
-              <p className="text-sm sm:text-base text-muted-foreground">
+              <p className="text-base sm:text-lg text-muted-foreground">
                 Each service is backed by accredited Gas Safe training, decades of practical Welsh
                 trade experience, and its own dedicated page with FAQs.
               </p>
             </div>
             <Link
               to="/services"
-              className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary hover:underline"
+              className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-primary hover:underline"
             >
               <span>View all services</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-5 h-5" />
             </Link>
           </div>
 
@@ -243,7 +243,7 @@ function HomePage() {
                       {category}
                     </h3>
                     <div className="flex-1 h-px bg-border" />
-                    <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
+                    <span className="text-sm font-bold text-muted-foreground uppercase tracking-wider">
                       {catServices.length} {catServices.length === 1 ? "service" : "services"}
                     </span>
                   </div>
@@ -256,28 +256,28 @@ function HomePage() {
                         params={{ serviceSlug: service.slug }}
                         className="group bg-card border-2 border-border overflow-hidden flex flex-col hover:border-copper transition-colors"
                       >
-                        <div className="relative h-48 overflow-hidden bg-slate-100">
+                        <div className="relative h-56 overflow-hidden bg-slate-100">
                           <img
                             src={service.primaryImage}
                             alt={service.name}
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                           />
                         </div>
-                        <div className="p-5 space-y-3 flex-1 flex flex-col">
-                          <h4 className="font-display font-extrabold text-lg text-foreground tracking-tight">
+                        <div className="p-6 space-y-3 flex-1 flex flex-col">
+                          <h4 className="font-display font-extrabold text-xl text-foreground tracking-tight">
                             {service.name}
                           </h4>
-                          <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed line-clamp-3 flex-1">
+                          <p className="text-sm text-muted-foreground leading-relaxed line-clamp-3 flex-1">
                             {service.shortDesc}
                           </p>
                           {service.pricingNote && (
-                            <div className="text-[11px] font-semibold text-copper">
+                            <div className="text-sm font-semibold text-copper">
                               {service.pricingNote}
                             </div>
                           )}
-                          <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary pt-1">
+                          <div className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-primary pt-1">
                             <span>Explore & FAQs</span>
-                            <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                           </div>
                         </div>
                       </Link>
@@ -296,21 +296,21 @@ function HomePage() {
       */}
       <section className="py-16 sm:py-24 bg-secondary/50 border-b border-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mb-12 space-y-3">
-            <div className="text-xs font-bold uppercase tracking-wider text-copper">
+          <div className="max-w-3xl mb-12 space-y-4">
+            <div className="text-sm font-bold uppercase tracking-wider text-copper">
               Real Craftsmanship • No Stock Photography
             </div>
             <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-foreground tracking-tight">
               Real Work Completed Across South Wales
             </h2>
-            <p className="text-sm sm:text-base text-muted-foreground">
+            <p className="text-base sm:text-lg text-muted-foreground">
               Take a look at actual projects completed by Huw Lewis, from high-specification natural
               stone bathroom tiling to first-fix copper plumbing preparations.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-card border-2 border-border p-4 space-y-3">
+            <div className="bg-card border-2 border-border p-4 space-y-4">
               <div className="overflow-hidden border border-border h-72">
                 <img
                   src={REAL_IMAGES.bathroomTiled1}
@@ -318,21 +318,21 @@ function HomePage() {
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
                 />
               </div>
-              <div className="space-y-1">
-                <div className="text-xs font-bold uppercase text-copper">
+              <div className="space-y-2">
+                <div className="text-sm font-bold uppercase text-copper">
                   Cwmllynfell Installation
                 </div>
-                <h4 className="font-display font-bold text-base text-foreground">
+                <h4 className="font-display font-bold text-lg text-foreground">
                   Master Bath Stone Tiling & Concealed Valve
                 </h4>
-                <p className="text-xs text-muted-foreground">
+                <p className="text-sm text-muted-foreground">
                   Complete strip-out, tanking system, floor-to-ceiling tiling with integrated mosaic
                   focal feature and chrome shower mixer.
                 </p>
               </div>
             </div>
 
-            <div className="bg-card border-2 border-border p-4 space-y-3">
+            <div className="bg-card border-2 border-border p-4 space-y-4">
               <div className="overflow-hidden border border-border h-72">
                 <img
                   src={REAL_IMAGES.bathroomTiled2}
@@ -340,21 +340,21 @@ function HomePage() {
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
                 />
               </div>
-              <div className="space-y-1">
-                <div className="text-xs font-bold uppercase text-copper">
+              <div className="space-y-2">
+                <div className="text-sm font-bold uppercase text-copper">
                   Swansea Valley Project
                 </div>
-                <h4 className="font-display font-bold text-base text-foreground">
+                <h4 className="font-display font-bold text-lg text-foreground">
                   Complete Bathroom Suite & Neutral Stone Tiling
                 </h4>
-                <p className="text-xs text-muted-foreground">
+                <p className="text-sm text-muted-foreground">
                   Close-coupled dual-flush toilet, fitted bath surround, and precision cut stone
                   tiles around all window reveals and architraves.
                 </p>
               </div>
             </div>
 
-            <div className="bg-card border-2 border-border p-4 space-y-3">
+            <div className="bg-card border-2 border-border p-4 space-y-4">
               <div className="overflow-hidden border border-border h-72">
                 <img
                   src={REAL_IMAGES.bathroomProgress}
@@ -362,12 +362,12 @@ function HomePage() {
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
                 />
               </div>
-              <div className="space-y-1">
-                <div className="text-xs font-bold uppercase text-copper">First-Fix Engineering</div>
-                <h4 className="font-display font-bold text-base text-foreground">
+              <div className="space-y-2">
+                <div className="text-sm font-bold uppercase text-copper">First-Fix Engineering</div>
+                <h4 className="font-display font-bold text-lg text-foreground">
                   Behind the Walls: Solid Pipework & Waste
                 </h4>
-                <p className="text-xs text-muted-foreground">
+                <p className="text-sm text-muted-foreground">
                   We don’t cut corners where you can’t see. High-spec copper lines, pressure-tested
                   joints, and secure waste routing prevent future leaks.
                 </p>
@@ -375,12 +375,12 @@ function HomePage() {
             </div>
           </div>
 
-          <div className="mt-10 p-6 bg-card border border-border flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="mt-10 p-6 bg-card border border-border flex flex-col sm:flex-row items-center justify-between gap-5">
             <div className="space-y-1 text-center sm:text-left">
-              <div className="font-display font-bold text-base text-foreground">
+              <div className="font-display font-bold text-lg text-foreground">
                 Want to see more of our regular updates and customer posts?
               </div>
-              <p className="text-xs text-muted-foreground">
+              <p className="text-sm text-muted-foreground">
                 Follow our official Facebook page for job updates, boiler installations, and
                 bathroom before-and-afters.
               </p>
@@ -389,10 +389,10 @@ function HomePage() {
               href={BUSINESS.facebookUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-navy text-white text-xs font-bold uppercase tracking-wider hover:bg-navy-dark transition-colors shrink-0"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-navy text-white text-sm font-bold uppercase tracking-wider hover:bg-navy-dark transition-colors shrink-0"
             >
               <span>Visit Facebook Page</span>
-              <ArrowRight className="w-3.5 h-3.5 text-copper" />
+              <ArrowRight className="w-4 h-4 text-copper" />
             </a>
           </div>
         </div>
@@ -404,14 +404,14 @@ function HomePage() {
       */}
       <section className="py-16 sm:py-24 border-b border-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mb-12 space-y-3">
-            <div className="text-xs font-bold uppercase tracking-wider text-copper">
+          <div className="max-w-3xl mb-12 space-y-4">
+            <div className="text-sm font-bold uppercase tracking-wider text-copper">
               Local South Wales Service
             </div>
             <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-foreground tracking-tight">
               Dedicated Coverage Across Five Major Locations
             </h2>
-            <p className="text-sm sm:text-base text-muted-foreground">
+            <p className="text-base sm:text-lg text-muted-foreground">
               Based at 17 Samuels Road in Cwmllynfell (SA9 2GT), we offer fast local dispatch with
               zero inflated travel surcharges. Click any location below to view local service
               details.
@@ -424,34 +424,34 @@ function HomePage() {
                 key={loc.slug}
                 className="bg-card border-2 border-border p-6 flex flex-col justify-between space-y-4 hover:border-slate-500 transition-colors"
               >
-                <div className="space-y-2">
+                <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-bold uppercase text-copper flex items-center gap-1">
-                      <MapPin className="w-3.5 h-3.5" />
+                    <span className="text-sm font-bold uppercase text-copper flex items-center gap-1.5">
+                      <MapPin className="w-4 h-4" />
                       <span>{loc.county}</span>
                     </span>
-                    <span className="text-[11px] font-mono font-semibold px-2 py-0.5 bg-secondary text-foreground">
+                    <span className="text-sm font-mono font-semibold px-2 py-1 bg-secondary text-foreground">
                       {loc.postcodes[0]}
                     </span>
                   </div>
 
-                  <h3 className="font-display font-extrabold text-xl text-foreground">
+                  <h3 className="font-display font-extrabold text-2xl text-foreground">
                     {loc.name}
                   </h3>
 
-                  <p className="text-xs text-muted-foreground line-clamp-3 leading-relaxed">
+                  <p className="text-sm text-muted-foreground line-clamp-3 leading-relaxed">
                     {loc.intro}
                   </p>
                 </div>
 
-                <div className="pt-2 border-t border-border">
+                <div className="pt-3 border-t border-border">
                   <Link
                     to="/locations/$locationSlug"
                     params={{ locationSlug: loc.slug }}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary hover:underline"
+                    className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-primary hover:underline"
                   >
                     <span>View {loc.name} Page</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
+                    <ArrowRight className="w-4 h-4" />
                   </Link>
                 </div>
               </div>
@@ -459,12 +459,14 @@ function HomePage() {
 
             {/* Quick Contact Card in Grid */}
             <div className="bg-navy text-white p-6 flex flex-col justify-between border-2 border-navy-dark">
-              <div className="space-y-3">
-                <div className="text-xs font-bold uppercase tracking-wider text-amber-300">
+              <div className="space-y-4">
+                <div className="text-sm font-bold uppercase tracking-wider text-amber-300">
                   Not sure if we cover you?
                 </div>
-                <h3 className="font-display font-bold text-xl text-white">Give Huw a Quick Call</h3>
-                <p className="text-xs text-slate-300 leading-relaxed">
+                <h3 className="font-display font-bold text-2xl text-white">
+                  Give Huw a Quick Call
+                </h3>
+                <p className="text-sm text-slate-300 leading-relaxed">
                   We regularly accommodate jobs across the valleys and surrounding communities. Call
                   01639 830810 for quick availability.
                 </p>
@@ -473,9 +475,9 @@ function HomePage() {
               <div className="pt-4">
                 <a
                   href={`tel:${BUSINESS.phone}`}
-                  className="w-full text-center py-3 px-4 bg-primary text-primary-foreground font-display font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 hover:bg-primary/90 transition-colors"
+                  className="w-full text-center py-3.5 px-4 bg-primary text-primary-foreground font-display font-bold text-sm uppercase tracking-wider flex items-center justify-center gap-2 hover:bg-primary/90 transition-colors"
                 >
-                  <Phone className="w-4 h-4" />
+                  <Phone className="w-5 h-5" />
                   <span>Call {BUSINESS.phoneDisplay}</span>
                 </a>
               </div>
@@ -489,8 +491,8 @@ function HomePage() {
       */}
       <section className="bg-navy-dark text-white py-16 sm:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-navy text-xs font-bold text-amber-300 border border-slate-700 mx-auto">
-            <ShieldCheck className="w-4 h-4 text-copper" />
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-navy text-sm font-bold text-amber-300 border border-slate-700 mx-auto">
+            <ShieldCheck className="w-5 h-5 text-copper" />
             <span>Gas Safe Registered • Free Written Quotes • Established Trade</span>
           </div>
 
@@ -498,7 +500,7 @@ function HomePage() {
             Ready to replace your boiler, transform your bathroom, or fix a leak?
           </h2>
 
-          <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto">
+          <p className="text-lg sm:text-xl text-slate-300 max-w-2xl mx-auto">
             Contact Huw Lewis at L H Plumbing & Heating today. Prompt local service, transparent
             pricing, and guaranteed work.
           </p>
@@ -506,17 +508,17 @@ function HomePage() {
           <div className="pt-2 flex flex-wrap justify-center gap-4">
             <a
               href={`tel:${BUSINESS.phone}`}
-              className="inline-flex items-center gap-2 px-8 py-4 bg-primary text-primary-foreground font-display font-bold text-sm uppercase tracking-wider hover:bg-copper-dark transition-all shadow-lg"
+              className="inline-flex items-center gap-2 px-8 py-4 bg-primary text-primary-foreground font-display font-bold text-base uppercase tracking-wider hover:bg-copper-dark transition-all shadow-lg"
             >
               <Phone className="w-5 h-5" />
               <span>Call Huw on {BUSINESS.phoneDisplay}</span>
             </a>
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 px-8 py-4 bg-card text-foreground font-display font-bold text-sm uppercase tracking-wider hover:bg-secondary transition-all"
+              className="inline-flex items-center gap-2 px-8 py-4 bg-card text-foreground font-display font-bold text-base uppercase tracking-wider hover:bg-secondary transition-all"
             >
               <span>Get Free Estimate</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-5 h-5" />
             </Link>
           </div>
         </div>

@@ -58,6 +58,15 @@ export const REAL_IMAGES = {
     "https://vibe.filesafe.space/1795802515574152404/attachments/4169e089-99e8-4fe0-8e95-e14228f4c441.png",
   bathroomProgress:
     "https://vibe.filesafe.space/1795802515574152404/attachments/b6243188-c74d-40b5-98f7-3129b1135270.png",
+  boilerInstall:
+    "https://vibe.filesafe.space/1795802515574152404/assets/45ee87ea-f616-4b7d-be59-ff73fafa5fe7.png",
+  boilerService:
+    "https://vibe.filesafe.space/1795802515574152404/assets/8ed2fe30-2274-4b0e-bb23-f6cffd19c3a2.png",
+  centralHeating:
+    "https://vibe.filesafe.space/1795802515574152404/assets/b0046994-14ae-4d63-a9a0-ac157a596a82.png",
+  cp12: "https://vibe.filesafe.space/1795802515574152404/assets/92470159-992a-44dc-acc6-6b8eeab0fc9b.png",
+  hotWaterCylinder:
+    "https://vibe.filesafe.space/1795802515574152404/assets/960bf066-ebdc-4409-9314-e2a0609d9464.png",
 };
 
 export const HERO_SLIDES = [
@@ -128,7 +137,7 @@ export const SERVICES: ServiceDetail[] = [
       "Accredited combi, system and regular boiler installations from £1,600 with manufacturer warranties up to 10 years.",
     fullDesc:
       "As registered Gas Safe engineers, L H Plumbing & Heating delivers compliant, safe, and ultra-efficient gas boiler installations for domestic properties throughout Swansea, Neath, and the Amman Valley. Whether you require a modern A-rated Baxi or Worcester Bosch combi replacement to lower winter energy bills, a full system upgrade, or a like-for-like swap, every job is signed off with official documentation and backed by manufacturer warranties up to 10 years.",
-    primaryImage: REAL_IMAGES.bathroomProgress,
+    primaryImage: REAL_IMAGES.boilerInstall,
     pricingNote:
       "Boiler installations from £1,600 including boiler, flue, magnetic filter, chemical flush, and benchmark registration.",
     features: [
@@ -166,7 +175,7 @@ export const SERVICES: ServiceDetail[] = [
       "Annual boiler services, breakdown diagnostics, and fast repairs to keep your heating running safely and efficiently.",
     fullDesc:
       "An unserviced boiler wastes money and can be dangerous. L H Plumbing & Heating provides thorough annual boiler servicing and rapid breakdown repairs across Swansea, Neath, Port Talbot, and Ammanford. We diagnose faults honestly, carry common spare parts in our van, and only recommend a replacement when a repair is genuinely uneconomical. Regular servicing also keeps your manufacturer warranty valid.",
-    primaryImage: REAL_IMAGES.bathroomProgress,
+    primaryImage: REAL_IMAGES.boilerService,
     pricingNote: "Fixed-price boiler servicing with no call-out fee in our core local area.",
     features: [
       "Annual Boiler Servicing to Maintain Warranties",
@@ -203,7 +212,7 @@ export const SERVICES: ServiceDetail[] = [
       "Full central heating system design, radiator upgrades, smart controls, and powerflushing for warmer, cheaper homes.",
     fullDesc:
       "A well-designed central heating system keeps every room comfortable while keeping bills down. L H Plumbing & Heating installs and upgrades complete central heating systems across South Wales, from new radiator circuits and thermostatic radiator valves (TRVs) to smart controls like Hive, Nest, and EPH wireless thermostats. We also powerflush sludge-filled systems to restore heat output and efficiency.",
-    primaryImage: REAL_IMAGES.bathroomProgress,
+    primaryImage: REAL_IMAGES.centralHeating,
     pricingNote: "Free system surveys and fixed-price quotes on all central heating work.",
     features: [
       "Full Central Heating System Design & Installation",
@@ -240,7 +249,7 @@ export const SERVICES: ServiceDetail[] = [
       "Annual Landlord Gas Safety Record (CP12) inspections and certification for rental properties and holiday lets.",
     fullDesc:
       "Landlords in the UK are legally required to hold a valid Gas Safety Record (CP12) for every rental property with gas appliances. L H Plumbing & Heating carries out thorough annual gas safety inspections for landlords, holiday lets, and letting agents across Swansea, Neath, Carmarthenshire, and the Amman Valley, issuing digital CP12 certificates promptly and flagging any remedial work needed to keep tenants safe and compliant.",
-    primaryImage: REAL_IMAGES.bathroomProgress,
+    primaryImage: REAL_IMAGES.cp12,
     pricingNote: "Competitive CP12 pricing with discounts for multi-property portfolios.",
     features: [
       "Annual Landlord Gas Safety Record (CP12)",
@@ -503,7 +512,7 @@ export const SERVICES: ServiceDetail[] = [
       "Shower installations, electric and mixer showers, hot water cylinders, immersion heaters, and unvented systems.",
     fullDesc:
       "Reliable hot water and a decent shower are essentials. L H Plumbing & Heating installs and repairs electric showers, thermostatic mixer showers, and pumped power showers across South Wales. We also replace and service hot water cylinders, immersion heaters, and unvented (megaflo-style) systems, ensuring safe, compliant, and efficient hot water for your home.",
-    primaryImage: REAL_IMAGES.bathroomTiled2,
+    primaryImage: REAL_IMAGES.hotWaterCylinder,
     pricingNote: "Free assessment of your hot water system with upgrade recommendations.",
     features: [
       "Electric, Mixer & Power Shower Installations",
