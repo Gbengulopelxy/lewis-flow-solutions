@@ -70,10 +70,14 @@ export function SiteHeader() {
 
           {/* Services dropdown/links */}
           <div className="relative group py-2">
-            <span className="cursor-pointer hover:text-primary transition-colors inline-flex items-center gap-1">
+            <Link
+              to="/services"
+              activeProps={{ className: "text-primary font-bold" }}
+              className="cursor-pointer hover:text-primary transition-colors inline-flex items-center gap-1"
+            >
               Services
               <span className="text-[10px] opacity-70">▼</span>
-            </span>
+            </Link>
             <div className="absolute left-0 top-full pt-1 hidden group-hover:block w-72 z-50">
               <div className="bg-card border border-border shadow-xl rounded-md p-2 space-y-1">
                 {SERVICES.map((s) => (
@@ -170,6 +174,13 @@ export function SiteHeader() {
               className="block px-3 py-2 text-sm font-semibold text-foreground rounded hover:bg-secondary"
             >
               About Huw Lewis
+            </Link>
+            <Link
+              to="/services"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block px-3 py-2 text-sm font-semibold text-foreground rounded hover:bg-secondary"
+            >
+              All Services
             </Link>
             <Link
               to="/contact"
@@ -295,17 +306,11 @@ export function SiteFooter() {
                 </li>
               ))}
               <li>
-                <span className="text-slate-400 text-[11px]">
-                  Boiler installations from {BUSINESS.startingPriceBoilers}
-                </span>
-              </li>
-              <li>
                 <Link
-                  to="/services/$serviceSlug"
-                  params={{ serviceSlug: "bathrooms" }}
+                  to="/services"
                   className="text-slate-300 hover:text-white hover:underline transition-colors block"
                 >
-                  Full Bathroom Stone Tiling & Fitting
+                  View all services →
                 </Link>
               </li>
             </ul>

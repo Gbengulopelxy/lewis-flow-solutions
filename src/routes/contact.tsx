@@ -32,7 +32,7 @@ function ContactPage() {
     phone: "",
     email: "",
     postcode: "",
-    service: "Gas Safe services and installations",
+    service: "Gas Safe Boiler Installation",
     urgency: "Normal enquiry / Quote needed",
     message: "",
   });
@@ -198,13 +198,12 @@ function ContactPage() {
                       <button
                         type="button"
                         onClick={() => {
-                          setSubmitted(false);
                           setFormData({
                             name: "",
                             phone: "",
                             email: "",
                             postcode: "",
-                            service: "Gas Safe services and installations",
+                            service: "Gas Safe Boiler Installation",
                             urgency: "Normal enquiry / Quote needed",
                             message: "",
                           });
@@ -286,18 +285,34 @@ function ContactPage() {
                           onChange={(e) => setFormData({ ...formData, service: e.target.value })}
                           className="w-full px-3.5 py-2.5 bg-background border border-input rounded text-sm text-foreground focus:outline-hidden focus:ring-2 focus:ring-primary"
                         >
-                          <option value="Gas Safe services and installations">
-                            Gas Safe Boiler & Heating Installation
+                          <option value="Gas Safe Boiler Installation">
+                            Gas Safe Boiler Installation
                           </option>
-                          <option value="Bathrooms">Bathrooms & Luxury Stone Tiling</option>
-                          <option value="All general Plumbing services">
-                            General Plumbing / Leak Repair
+                          <option value="Boiler Servicing & Repairs">
+                            Boiler Servicing & Repairs
                           </option>
-                          <option value="Boiler Replacement from £1,600">
-                            New Boiler Replacement (£1,600+)
+                          <option value="Central Heating Installation">
+                            Central Heating Installation
                           </option>
-                          <option value="Landlord Gas Certificate (CP12)">
-                            Landlord Gas Safety Inspection (CP12)
+                          <option value="Landlord Gas Safety Certificate (CP12)">
+                            Landlord Gas Safety Certificate (CP12)
+                          </option>
+                          <option value="Bathroom Installation">Bathroom Installation</option>
+                          <option value="Wetroom / Walk-in Shower">Wetroom / Walk-in Shower</option>
+                          <option value="Leak Detection / Burst Pipe">
+                            Leak Detection / Burst Pipe Repair
+                          </option>
+                          <option value="Emergency Plumbing Callout">
+                            Emergency Plumbing Callout
+                          </option>
+                          <option value="Taps / Toilets / Sinks">
+                            Taps, Toilets & Sinks Repairs
+                          </option>
+                          <option value="Radiators / Powerflushing">
+                            Radiators & Powerflushing
+                          </option>
+                          <option value="Showers / Hot Water Cylinder">
+                            Showers & Hot Water Cylinders
                           </option>
                         </select>
                       </div>

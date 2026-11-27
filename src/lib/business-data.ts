@@ -69,13 +69,6 @@ export const HERO_SLIDES = [
     tag: "Real Client Project • Cwmllynfell",
   },
   {
-    image: REAL_IMAGES.logo,
-    title: "Certified Gas Safe Heating Specialists",
-    subtitle:
-      "Full central heating, energy-efficient combi boilers from £1,600, and annual safety certifications.",
-    tag: "Established & Trusted Local Gas Engineer",
-  },
-  {
     image: REAL_IMAGES.bathroomTiled2,
     title: "Full Bathroom Suites & Modern Cloakrooms",
     subtitle:
@@ -91,6 +84,13 @@ export const HERO_SLIDES = [
   },
   {
     image: REAL_IMAGES.bathroomTiled1,
+    title: "Certified Gas Safe Heating Specialists",
+    subtitle:
+      "Full central heating, energy-efficient combi boilers from £1,600, and annual safety certifications.",
+    tag: "Established & Trusted Local Gas Engineer",
+  },
+  {
+    image: REAL_IMAGES.bathroomTiled2,
     title: "Local Excellence Across South Wales",
     subtitle:
       "Prompt, honest, local plumbing and heating services with clear pricing and no surprises.",
@@ -98,9 +98,18 @@ export const HERO_SLIDES = [
   },
 ];
 
+export type ServiceCategory = "Gas & Heating" | "Bathrooms" | "General Plumbing";
+
+export const SERVICE_CATEGORIES: ServiceCategory[] = [
+  "Gas & Heating",
+  "Bathrooms",
+  "General Plumbing",
+];
+
 export interface ServiceDetail {
   slug: string;
   name: string;
+  category: ServiceCategory;
   shortDesc: string;
   fullDesc: string;
   primaryImage: string;
@@ -110,23 +119,25 @@ export interface ServiceDetail {
 }
 
 export const SERVICES: ServiceDetail[] = [
+  // ===================== GAS & HEATING =====================
   {
-    slug: "gas-safe-services-installations",
-    name: "Gas Safe Services & Installations",
+    slug: "gas-safe-boiler-installations",
+    name: "Gas Safe Boiler Installations",
+    category: "Gas & Heating",
     shortDesc:
-      "Accredited boiler installations from £1,600, annual safety inspections, combi replacements, and emergency gas repairs.",
+      "Accredited combi, system and regular boiler installations from £1,600 with manufacturer warranties up to 10 years.",
     fullDesc:
-      "As registered Gas Safe engineers, L H Plumbing & Heating delivers compliant, safe, and ultra-efficient gas and heating installations for domestic properties throughout Swansea, Neath, and the Amman Valley. Whether you require an urgent boiler breakdown repair, a modern A-rated Baxi/Worcester combi replacement to lower winter energy bills, or a Landlord Gas Safety Certificate (CP12), every job is signed off with official documentation and backed by manufacturer warranties up to 10 years.",
-    primaryImage: REAL_IMAGES.logo,
+      "As registered Gas Safe engineers, L H Plumbing & Heating delivers compliant, safe, and ultra-efficient gas boiler installations for domestic properties throughout Swansea, Neath, and the Amman Valley. Whether you require a modern A-rated Baxi or Worcester Bosch combi replacement to lower winter energy bills, a full system upgrade, or a like-for-like swap, every job is signed off with official documentation and backed by manufacturer warranties up to 10 years.",
+    primaryImage: REAL_IMAGES.bathroomProgress,
     pricingNote:
-      "Boiler installations from £1,600 with top brands like Baxi, Worcester Bosch, and Ideal.",
+      "Boiler installations from £1,600 including boiler, flue, magnetic filter, chemical flush, and benchmark registration.",
     features: [
-      "New Boiler Installations (Combi, System, Regular) from £1,600",
-      "Gas Safe Landlord Certificates (CP12) & Annual Servicing",
-      "Central Heating Radiator Upgrades & Thermostatic Valves (TRVs)",
-      "Smart Heating Controls (Hive, Nest, EPH wireless thermostats)",
-      "Powerflushing & System Cleansing to clear sludge and restore hot flow",
-      "Emergency Gas Leak Detection & Boiler Breakdown Diagnostics",
+      "New Combi Boiler Installations from £1,600",
+      "System & Regular Boiler Replacements",
+      "Top Brands: Baxi, Worcester Bosch, Ideal, Vaillant",
+      "Magnetic Filter & Scale Reducer Fitted as Standard",
+      "Chemical Flush & Benchmark Registration Included",
+      "Manufacturer Warranties up to 10 Years",
     ],
     faqs: [
       {
@@ -138,20 +149,134 @@ export const SERVICES: ServiceDetail[] = [
         a: "Our quality boiler installations start from £1,600 for standard combi replacements including boiler, flue, magnetic filter, chemical flush, and benchmark registration. We provide fixed-price quotes after a free survey so there are no unexpected extras.",
       },
       {
-        q: "How quickly can you replace a broken boiler in an emergency?",
-        a: "We prioritize households without heating or hot water, particularly in winter months. We can typically survey and replace standard combi boilers within 24 to 48 hours.",
+        q: "How long does a boiler installation take?",
+        a: "A straightforward like-for-like combi swap is typically completed in a single day. More complex system changes that involve repositioning pipework or upgrading radiators may take two days. We always restore your heating and hot water safely before we leave.",
       },
       {
-        q: "Do you supply landlord gas safety certificates (CP12)?",
-        a: "Yes. We carry out thorough annual gas safety inspections for landlords, holiday lets, and homeowners across Swansea, Neath, and Carmarthenshire, issuing digital CP12 certificates promptly.",
+        q: "Do you offer warranties on new boilers?",
+        a: "Yes. We install leading brands that carry manufacturer warranties of between 5 and 10 years. We register the warranty on your behalf and explain how annual servicing keeps the warranty valid.",
       },
     ],
   },
   {
-    slug: "bathrooms",
-    name: "Bathrooms & Wetrooms",
+    slug: "boiler-servicing-repairs",
+    name: "Boiler Servicing & Repairs",
+    category: "Gas & Heating",
     shortDesc:
-      "Complete bathroom design, supply, luxury stone tiling, walk-in showers, and under-stairs cloakroom conversions.",
+      "Annual boiler services, breakdown diagnostics, and fast repairs to keep your heating running safely and efficiently.",
+    fullDesc:
+      "An unserviced boiler wastes money and can be dangerous. L H Plumbing & Heating provides thorough annual boiler servicing and rapid breakdown repairs across Swansea, Neath, Port Talbot, and Ammanford. We diagnose faults honestly, carry common spare parts in our van, and only recommend a replacement when a repair is genuinely uneconomical. Regular servicing also keeps your manufacturer warranty valid.",
+    primaryImage: REAL_IMAGES.bathroomProgress,
+    pricingNote: "Fixed-price boiler servicing with no call-out fee in our core local area.",
+    features: [
+      "Annual Boiler Servicing to Maintain Warranties",
+      "Breakdown Diagnostics & Fault Finding",
+      "Pressure Loss, Ignition & Pilot Fault Repairs",
+      "Diverter Valve, Heat Exchanger & Pump Replacements",
+      "Gas Pressure & Combustion Analysis Checks",
+      "Honest Advice: Repair vs Replace",
+    ],
+    faqs: [
+      {
+        q: "How often should I service my boiler?",
+        a: "Boiler manufacturers and Gas Safe guidance recommend an annual service. Regular servicing keeps your boiler running efficiently, catches small faults before they become expensive breakdowns, and is usually a condition of your manufacturer warranty.",
+      },
+      {
+        q: "My boiler keeps losing pressure — can you fix it?",
+        a: "Yes. Pressure loss is one of the most common boiler faults and is usually caused by a leak in the system, a faulty pressure relief valve, or an expansion vessel issue. We diagnose the cause and carry out a lasting repair rather than just topping up the pressure.",
+      },
+      {
+        q: "Do you charge a call-out fee for boiler repairs?",
+        a: "We offer transparent, upfront rates with no hidden travel costs for customers in our core local coverage area. We will explain pricing clearly before carrying out any work.",
+      },
+      {
+        q: "Can you repair all boiler brands?",
+        a: "We service and repair all major domestic boiler brands including Worcester Bosch, Baxi, Ideal, Vaillant, Glow-worm, and Potterton. For older or obsolete parts we will advise honestly on the most cost-effective path.",
+      },
+    ],
+  },
+  {
+    slug: "central-heating-installation",
+    name: "Central Heating Installation",
+    category: "Gas & Heating",
+    shortDesc:
+      "Full central heating system design, radiator upgrades, smart controls, and powerflushing for warmer, cheaper homes.",
+    fullDesc:
+      "A well-designed central heating system keeps every room comfortable while keeping bills down. L H Plumbing & Heating installs and upgrades complete central heating systems across South Wales, from new radiator circuits and thermostatic radiator valves (TRVs) to smart controls like Hive, Nest, and EPH wireless thermostats. We also powerflush sludge-filled systems to restore heat output and efficiency.",
+    primaryImage: REAL_IMAGES.bathroomProgress,
+    pricingNote: "Free system surveys and fixed-price quotes on all central heating work.",
+    features: [
+      "Full Central Heating System Design & Installation",
+      "Radiator Upgrades & Repositioning",
+      "Thermostatic Radiator Valves (TRVs) Fitted",
+      "Smart Heating Controls (Hive, Nest, EPH)",
+      "Powerflushing & System Cleansing",
+      "Underfloor Heating Advice & Connections",
+    ],
+    faqs: [
+      {
+        q: "How do I know if my radiators need powerflushing?",
+        a: "Common signs are cold spots at the bottom of radiators, noisy boilers, discoloured water when you bleed a radiator, and some radiators taking much longer to heat than others. A powerflush clears sludge and magnetite, restoring heat output and efficiency.",
+      },
+      {
+        q: "Can you add smart controls to my existing system?",
+        a: "Yes. We fit Hive, Nest, and EPH wireless thermostats to most existing boilers and central heating systems, letting you control your heating from your phone and save on energy bills.",
+      },
+      {
+        q: "Will adding TRVs really save me money?",
+        a: "Thermostatic radiator valves let you set different temperatures in different rooms, so you are not heating unused spaces to full temperature. Most households see a noticeable reduction in gas usage after a TRV upgrade.",
+      },
+      {
+        q: "Do you install underfloor heating?",
+        a: "We advise on and connect wet underfloor heating systems, particularly in bathroom and extension projects. We will assess whether your existing boiler and pipework can support it during a free survey.",
+      },
+    ],
+  },
+  {
+    slug: "landlord-gas-safety-certificate",
+    name: "Landlord Gas Safety Certificates (CP12)",
+    category: "Gas & Heating",
+    shortDesc:
+      "Annual Landlord Gas Safety Record (CP12) inspections and certification for rental properties and holiday lets.",
+    fullDesc:
+      "Landlords in the UK are legally required to hold a valid Gas Safety Record (CP12) for every rental property with gas appliances. L H Plumbing & Heating carries out thorough annual gas safety inspections for landlords, holiday lets, and letting agents across Swansea, Neath, Carmarthenshire, and the Amman Valley, issuing digital CP12 certificates promptly and flagging any remedial work needed to keep tenants safe and compliant.",
+    primaryImage: REAL_IMAGES.bathroomProgress,
+    pricingNote: "Competitive CP12 pricing with discounts for multi-property portfolios.",
+    features: [
+      "Annual Landlord Gas Safety Record (CP12)",
+      "Gas Appliance & Flue Safety Checks",
+      "Digital Certificate Issued Promptly",
+      "Holiday Let & HMO Certifications",
+      "Remedial Work Quoted Transparently",
+      "Multi-Property Portfolio Discounts",
+    ],
+    faqs: [
+      {
+        q: "What is a CP12 and do I legally need one?",
+        a: "A CP12 (now officially the Landlord Gas Safety Record) is a certificate confirming all gas appliances, pipework, and flues in a rental property have been safety-checked by a Gas Safe engineer. UK law requires landlords to have one renewed every 12 months and to provide a copy to tenants.",
+      },
+      {
+        q: "How quickly can you issue a CP12 certificate?",
+        a: "We typically complete the inspection and issue the digital certificate within 24 to 48 hours of the visit, often the same day. For multi-property portfolios we can schedule block bookings to keep all your certificates in sync.",
+      },
+      {
+        q: "What happens if an appliance fails the safety check?",
+        a: "If an appliance is unsafe we will disconnect it and clearly document the reason on the record. We then provide a transparent quote for any remedial work needed to bring it back to a safe, compliant standard.",
+      },
+      {
+        q: "Do you cover holiday lets and Airbnb properties?",
+        a: "Yes. Short-term lets and holiday homes with gas appliances require the same annual gas safety certification. We regularly certify holiday let properties across the Swansea Valley and Carmarthenshire.",
+      },
+    ],
+  },
+
+  // ===================== BATHROOMS =====================
+  {
+    slug: "bathroom-installations",
+    name: "Bathroom Installations & Refurbishments",
+    category: "Bathrooms",
+    shortDesc:
+      "Complete bathroom design, supply, luxury stone tiling, suite fitting, and full strip-out to final polish.",
     fullDesc:
       "A bathroom should be a sanctuary of comfort and pristine craftsmanship. L H Plumbing & Heating handles full turnkey bathroom refurbishments from strip-out to final polish. We manage all first-fix plumbing, concealed thermostatic mixer valves, low-profile shower trays, vanity cabinetry, and meticulous full-height stone tiling as featured in our real project photography. You deal with one reliable team from start to finish.",
     primaryImage: REAL_IMAGES.bathroomTiled1,
@@ -159,19 +284,15 @@ export const SERVICES: ServiceDetail[] = [
     features: [
       "Complete Bathroom Renovations & Suite Replacements",
       "Luxury Natural Stone, Porcelain & Feature Mosaic Tiling",
-      "Walk-In Showers & Low-Threshold Wetrooms with Frameless Glass",
-      "Under-Stairs Cloakroom & En-Suite Conversions",
       "Concealed Cisterns, Floating Vanities & Chrome/Black Hardware",
       "Full Strip-Out, Structural Prep, Waste Re-Routing & Disposal",
+      "Thermostatic Mixer Showers & Bath Fittings",
+      "Electrical Ventilation & Lighting Co-ordination",
     ],
     faqs: [
       {
         q: "Do you handle the entire bathroom project or just the plumbing?",
         a: "We manage the entire project from start to finish. This includes ripping out the old suite, subfloor preparation, pipework re-routing, tiling, sanitaryware installation, electrical ventilation, and silicone sealing. You do not have to chase multiple trades.",
-      },
-      {
-        q: "Can you convert an under-stairs cupboard into a downstairs toilet?",
-        a: "Yes! We specialize in clever cloakroom conversions under stairs, utilizing compact wall-hung sanitaryware and slimline basins with neat waste plumbing.",
       },
       {
         q: "How long does a full bathroom renovation usually take?",
@@ -181,34 +302,144 @@ export const SERVICES: ServiceDetail[] = [
         q: "Can I choose my own tiles and bathroom suite?",
         a: "Absolutely. You can supply your own preferred tiles and fixtures from any retailer, or we can advise and supply high-durability trade suites at competitive discounts.",
       },
+      {
+        q: "Do you tank wet areas before tiling?",
+        a: "Yes. We apply a tanking system to shower areas and wetroom floors before tiling to prevent water ingress behind the tiles — a step many cut corners on, but essential for a leak-free bathroom.",
+      },
     ],
   },
   {
-    slug: "general-plumbing-services",
-    name: "All General Plumbing Services",
+    slug: "wetrooms-walk-in-showers",
+    name: "Wetrooms & Walk-in Showers",
+    category: "Bathrooms",
     shortDesc:
-      "From leaking taps and blocked wastes to hot water cylinders, burst pipe repairs, and radiator replacements.",
+      "Low-threshold wetrooms and frameless walk-in showers with full tanking, drainage, and slip-safe tiling.",
     fullDesc:
-      "No job is too big or too small. Whether you are dealing with a persistent dripping tap, a sudden burst pipe under floorboards, noisy radiators, or low water pressure, Huw Lewis and the team provide fast, tidy, and honest plumbing repairs. We pride ourselves on turning up on time, respecting your home, and fixing faults right the first time.",
+      "Wetrooms and walk-in showers add space, accessibility, and a premium feel to any home. L H Plumbing & Heating designs and installs low-threshold wetrooms with proper falls, linear or central drains, full tanking systems, and slip-rated porcelain or stone tiling. From accessible walk-in showers for older properties to sleek frameless glass enclosures, we build wetrooms that are beautiful and genuinely watertight.",
     primaryImage: REAL_IMAGES.bathroomTiled2,
-    pricingNote: "Transparent local hourly rates and fixed quotes on larger repairs.",
+    pricingNote: "Free wetroom surveys with drainage and tanking advice included.",
     features: [
-      "Leak Detection & Emergency Burst Pipe Repairs",
-      "Tap Replacements, Mixer Installations & Valve Servicing",
-      "Toilet Repairs (Faulty Siphons, Overflowing Cisterns, Running Pans)",
-      "Hot Water Cylinders, Immersion Heaters & Unvented Systems",
-      "Kitchen Sink Plumbing, Washing Machine & Dishwasher Connections",
-      "Outside Garden Tap Installations & Frost-Proof Isolations",
+      "Low-Threshold & Level-Access Wetrooms",
+      "Frameless Glass Walk-In Shower Enclosures",
+      "Linear & Central Drainage Installation",
+      "Full Tanking & Waterproofing Systems",
+      "Slip-Rated Porcelain & Stone Floor Tiling",
+      "Accessible & Mobility-Friendly Shower Designs",
     ],
     faqs: [
       {
-        q: "Do you charge a call-out fee for local plumbing jobs?",
-        a: "We offer transparent, upfront rates with no hidden travel costs for customers in our core local coverage area (Swansea Valley, Neath, Ammanford). Give us a call on 01639 830810 and we will explain pricing clearly before arriving.",
+        q: "Can any bathroom be converted into a wetroom?",
+        a: "Most bathrooms can be converted, including upstairs rooms, provided the floor structure is suitable for tanking and drainage. We assess joist direction, floor strength, and waste pipe runs during a free survey before confirming feasibility.",
       },
       {
-        q: "What should I do if a pipe bursts in my house?",
-        a: "First, turn off your main internal stopcock immediately (usually under the kitchen sink). Open cold taps to drain excess water from the system, turn off your boiler or immersion heater, and call us right away.",
+        q: "Are wetrooms suitable for older or less mobile users?",
+        a: "Yes. Level-access wetrooms remove the step over a bath or tray, making them safer and easier to use. We can incorporate grab rails, seated shower areas, and thermostatic controls as part of an accessible design.",
       },
+      {
+        q: "Will a wetroom leak into the floor below?",
+        a: "A properly tanked wetroom will not leak. We install a full waterproof membrane beneath the tiles and correctly form the falls to the drain. This is core to our installation process and is what separates a lasting wetroom from a failing one.",
+      },
+      {
+        q: "What flooring is best for a wetroom?",
+        a: "Slip-rated porcelain or natural stone tiles with the correct anti-slip rating are ideal. We advise on the safest, most practical options for your space and budget during the survey.",
+      },
+    ],
+  },
+
+  // ===================== GENERAL PLUMBING =====================
+  {
+    slug: "leak-detection-burst-pipe-repair",
+    name: "Leak Detection & Burst Pipe Repair",
+    category: "General Plumbing",
+    shortDesc:
+      "Fast leak detection, burst pipe repairs, and hidden leak tracing to stop water damage before it spreads.",
+    fullDesc:
+      "A leak, visible or hidden, can cause serious damage to floors, ceilings, and walls if left. L H Plumbing & Heating provides fast leak detection and burst pipe repairs across Swansea, Neath, and the Amman Valley. We trace hidden leaks under floors and behind walls, repair or replace damaged pipework, and advise on preventing future problems. Turn off your stopcock and call us straight away if you spot a burst.",
+    primaryImage: REAL_IMAGES.bathroomProgress,
+    pricingNote: "Transparent local rates and fixed quotes on larger repairs.",
+    features: [
+      "Emergency Burst Pipe Repairs",
+      "Hidden Leak Tracing Under Floors & Behind Walls",
+      "Joint, Compression & Soldered Pipe Repairs",
+      "Stopcock & Isolation Valve Replacement",
+      "Ceiling & Water Damage Prevention Advice",
+      "Pressure Testing to Confirm Repairs",
+    ],
+    faqs: [
+      {
+        q: "What should I do if a pipe bursts in my house?",
+        a: "First, turn off your main internal stopcock immediately (usually under the kitchen sink). Open cold taps to drain excess water from the system, turn off your boiler or immersion heater, and call us right away on 01639 830810.",
+      },
+      {
+        q: "I can hear running water but can't see a leak — can you help?",
+        a: "Yes. Hidden leaks behind walls or under floors are a common callout. We trace the source using pressure testing and systematic inspection, then carry out a targeted repair with minimal disruption to your home.",
+      },
+      {
+        q: "Will you repair the pipework or just isolate the leak?",
+        a: "We do both. We first isolate the leak to stop further damage, then repair or replace the affected pipework so the system is fully restored and pressure-tested before we leave.",
+      },
+      {
+        q: "Are burst pipe repairs covered by insurance?",
+        a: "Many home insurance policies cover the cost of trace and access and the resulting damage, though the pipe repair itself is sometimes excluded. We provide a clear written report of the cause and repair to support any insurance claim.",
+      },
+    ],
+  },
+  {
+    slug: "emergency-plumbing-callouts",
+    name: "Emergency Plumbing Callouts",
+    category: "General Plumbing",
+    shortDesc:
+      "Rapid-response emergency plumbing for no heating, no hot water, floods, and dangerous gas faults.",
+    fullDesc:
+      "Plumbing emergencies do not keep office hours. L H Plumbing & Heating offers rapid-response emergency callouts across Cwmllynfell, Swansea, Neath, Port Talbot, and Ammanford for no heating or hot water, major leaks, blocked and overflowing toilets, and dangerous gas faults. We prioritise vulnerable households and those without heating or hot water, particularly through the winter months.",
+    primaryImage: REAL_IMAGES.bathroomProgress,
+    pricingNote: "Emergency callouts available — call 01639 830810 for fastest response.",
+    features: [
+      "Rapid-Response Emergency Callouts",
+      "No Heating or Hot Water Diagnostics",
+      "Major Leak & Flood Isolation",
+      "Overflowing Toilet & Blocked Waste Clearance",
+      "Gas Leak Investigation & Isolation",
+      "Vulnerable Household Priority Response",
+    ],
+    faqs: [
+      {
+        q: "What counts as a plumbing emergency?",
+        a: "A plumbing emergency is anything causing damage or a safety risk that cannot wait — a burst pipe, a major leak, an overflowing toilet, no heating or hot water in cold weather, or a suspected gas leak. If in doubt, call us and we will advise whether it needs an emergency visit.",
+      },
+      {
+        q: "How quickly can you get to an emergency callout?",
+        a: "We prioritise emergencies and aim to reach customers across our core coverage area (Cwmllynfell, Swansea Valley, Neath, Ammanford) as quickly as possible. Calling us directly on 01639 830810 is the fastest route to an engineer.",
+      },
+      {
+        q: "I think I can smell gas — what should I do?",
+        a: "Turn off the gas at the meter, open windows, do not use any switches or flames, and leave the property. Call the National Gas Emergency Service on 0800 111 999 immediately, then call us to repair the fault once the area is made safe.",
+      },
+      {
+        q: "Do you charge more for out-of-hours emergencies?",
+        a: "Emergency rates are explained clearly before we attend. We always quote the callout cost up front so there are no surprises, and we will tell you honestly if a repair can safely wait until normal hours.",
+      },
+    ],
+  },
+  {
+    slug: "taps-toilets-sinks-repairs",
+    name: "Taps, Toilets & Sinks Repairs",
+    category: "General Plumbing",
+    shortDesc:
+      "Tap replacements, leaking toilets, blocked sinks, and faulty flush mechanisms fixed promptly and tidily.",
+    fullDesc:
+      "No plumbing job is too small. Whether you have a persistent dripping tap, an overflowing toilet cistern, a blocked kitchen sink, or a shower that will not run hot, L H Plumbing & Heating fixes everyday plumbing faults promptly and tidily across South Wales. We carry common spare parts in our van to resolve issues on the spot wherever possible, and we respect your home throughout.",
+    primaryImage: REAL_IMAGES.bathroomTiled2,
+    pricingNote: "Transparent local hourly rates and fixed quotes on larger repairs.",
+    features: [
+      "Tap Replacements & Mixer Installations",
+      "Leaking & Overflowing Toilet Cistern Repairs",
+      "Faulty Flush Mechanism & Siphon Replacements",
+      "Blocked Sink & Basin Waste Clearance",
+      "Kitchen Sink Plumbing & Waste Fittings",
+      "Isolation Valve & Flexible Connector Replacements",
+    ],
+    faqs: [
       {
         q: "Do you fix slow or overflowing toilets and faulty flush buttons?",
         a: "Yes, toilet cistern repairs and float valve replacements are routine daily repairs for us. We carry common spare parts in our van to fix issues on the spot.",
@@ -216,6 +447,88 @@ export const SERVICES: ServiceDetail[] = [
       {
         q: "Are small plumbing jobs like changing taps welcome?",
         a: "Yes! Small jobs keep homes running smoothly. We regularly change kitchen and bathroom taps, replace shower hoses, fit outside taps, and replace faulty isolation valves.",
+      },
+      {
+        q: "My tap keeps dripping — can it be repaired or does it need replacing?",
+        a: "Most dripping taps simply need a new ceramic cartridge or washer, which is a quick, inexpensive repair. If the tap body is corroded or obsolete we will advise on a suitable replacement and fit it for you.",
+      },
+      {
+        q: "Can you unblock a sink without damaging the pipes?",
+        a: "Yes. We clear basin and sink blockages using appropriate plungers, rods, and where needed a manual auger, taking care not to damage plastic or chrome waste fittings. We also advise on preventing repeat blockages.",
+      },
+    ],
+  },
+  {
+    slug: "radiators-powerflushing",
+    name: "Radiators & Powerflushing",
+    category: "General Plumbing",
+    shortDesc:
+      "Radiator replacements, cold-spot fixes, balancing, and powerflushing to restore full heat and efficiency.",
+    fullDesc:
+      "Cold radiators, noisy systems, and uneven heating are usually signs of sludge build-up or trapped air. L H Plumbing & Heating replaces, repositions, and upgrades radiators across Swansea, Neath, and the Amman Valley, and carries out powerflushing to clear magnetite sludge from older systems. The result is warmer rooms, lower bills, and a heating system that lasts longer.",
+    primaryImage: REAL_IMAGES.bathroomProgress,
+    pricingNote: "Free system assessment and fixed quotes on radiator and powerflush work.",
+    features: [
+      "Radiator Replacement & Repositioning",
+      "Thermostatic Radiator Valves (TRVs) Fitted",
+      "Cold Radiator Diagnosis & Balancing",
+      "Powerflushing to Clear Sludge & Magnetite",
+      "Radiator Leak Repairs & Valve Replacements",
+      "Towel Rail & Designer Radiator Installation",
+    ],
+    faqs: [
+      {
+        q: "Why is my radiator cold at the top but hot at the bottom?",
+        a: "A cold top usually means trapped air. Bleeding the radiator releases the air and restores full heat. If radiators are cold at the bottom, that is typically sludge build-up, which may need a powerflush.",
+      },
+      {
+        q: "What does powerflushing actually do?",
+        a: "Powerflushing pumps a cleaning solution through your radiators and pipework at high velocity to dislodge and flush out black magnetite sludge. It restores heat output, improves efficiency, and protects your boiler and pump from damage.",
+      },
+      {
+        q: "Can you replace a single radiator without changing the whole system?",
+        a: "Yes. We regularly replace individual radiators, upgrade to larger or more efficient models, and fit designer or towel radiators. We drain down the relevant section, swap the radiator, refill, and rebalance the system.",
+      },
+      {
+        q: "How do I know if I need new radiators or just a powerflush?",
+        a: "If radiators are cold, noisy, or have pinhole leaks they may need replacing. If they are simply sludge-filled and structurally sound, a powerflush is usually the cost-effective answer. We assess this honestly during a free survey.",
+      },
+    ],
+  },
+  {
+    slug: "showers-hot-water-cylinders",
+    name: "Showers & Hot Water Cylinders",
+    category: "General Plumbing",
+    shortDesc:
+      "Shower installations, electric and mixer showers, hot water cylinders, immersion heaters, and unvented systems.",
+    fullDesc:
+      "Reliable hot water and a decent shower are essentials. L H Plumbing & Heating installs and repairs electric showers, thermostatic mixer showers, and pumped power showers across South Wales. We also replace and service hot water cylinders, immersion heaters, and unvented (megaflo-style) systems, ensuring safe, compliant, and efficient hot water for your home.",
+    primaryImage: REAL_IMAGES.bathroomTiled2,
+    pricingNote: "Free assessment of your hot water system with upgrade recommendations.",
+    features: [
+      "Electric, Mixer & Power Shower Installations",
+      "Shower Pump & Pressure Boosting",
+      "Hot Water Cylinder Replacement",
+      "Immersion Heater Replacement & Repair",
+      "Unvented Cylinder (Megaflo) Installation & Servicing",
+      "Low Hot Water Pressure Diagnosis",
+    ],
+    faqs: [
+      {
+        q: "Why has my shower lost pressure?",
+        a: "Shower pressure drops can be caused by a scaled showerhead, a failing pump, a partially closed isolation valve, or low mains pressure. We diagnose the cause and recommend the right fix, from descaling to a booster pump.",
+      },
+      {
+        q: "Can you replace an electric shower with a mixer shower?",
+        a: "Often yes, provided your system can supply adequate hot water pressure. We assess your boiler or cylinder setup and advise on the best shower type for your home, then install it to a safe, compliant standard.",
+      },
+      {
+        q: "What is an unvented hot water cylinder and do I need one?",
+        a: "An unvented cylinder (such as a Megaflo) heats and stores hot water at mains pressure, giving strong showers without a pump. They are ideal for homes with multiple bathrooms but must be installed and serviced by a suitably qualified engineer — which we are.",
+      },
+      {
+        q: "My immersion heater isn't working — can you fix it?",
+        a: "Yes. We replace faulty immersion heater elements and thermostats, and diagnose whether the fault is the element, the wiring, or the cylinder itself. We carry common spares to get your hot water back quickly.",
       },
     ],
   },

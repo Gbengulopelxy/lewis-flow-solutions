@@ -3,17 +3,21 @@ import { useState, useEffect } from "react";
 import {
   ShieldCheck,
   Phone,
-  Flame,
   ArrowRight,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
   MapPin,
-  Clock,
-  Sparkles,
-  Award,
+  Flame,
 } from "lucide-react";
-import { BUSINESS, SERVICES, LOCATIONS, REAL_IMAGES, HERO_SLIDES } from "@/lib/business-data";
+import {
+  BUSINESS,
+  SERVICES,
+  LOCATIONS,
+  REAL_IMAGES,
+  HERO_SLIDES,
+  SERVICE_CATEGORIES,
+} from "@/lib/business-data";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -63,135 +67,143 @@ function HomePage() {
 
   return (
     <div className="bg-background">
-      {/* 
+      {/*
         HERO SECTION:
-        Bold typography, 5-picture carousel changing every 4 seconds,
-        NO gradient text, NO glass card, confident real photography.
+        Full-bleed background carousel of real photography changing every 4 seconds.
+        Big confident type overlaid. NO gradient text, NO glass card.
       */}
-      <section className="relative bg-navy-dark text-white border-b-4 border-copper overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            {/* Left Hero Statement */}
-            <div className="lg:col-span-7 space-y-6 z-10">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-navy text-xs font-bold text-amber-300 border border-slate-700">
-                <ShieldCheck className="w-4 h-4 text-copper" />
-                <span>{BUSINESS.gasSafeNumber} • South Wales Specialist</span>
+      <section className="relative min-h-[88vh] flex items-center overflow-hidden bg-navy-dark">
+        {/* Background carousel images */}
+        <div className="absolute inset-0">
+          {HERO_SLIDES.map((slide, index) => (
+            <div
+              key={index}
+              className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
+                index === currentSlide ? "opacity-100" : "opacity-0"
+              }`}
+            >
+              <img
+                src={slide.image}
+                alt={slide.title}
+                className="w-full h-full object-cover object-center"
+              />
+              {/* Dark overlay for legibility (solid, no glass) */}
+              <div className="absolute inset-0 bg-navy-dark/80" />
+              <div className="absolute inset-0 bg-gradient-to-r from-navy-dark/90 via-navy-dark/60 to-transparent" />
+            </div>
+          ))}
+        </div>
+
+        {/* Slide progress ticks at top */}
+        <div className="absolute top-0 inset-x-0 z-30 flex h-1.5">
+          {HERO_SLIDES.map((_, idx) => (
+            <button
+              key={idx}
+              type="button"
+              onClick={() => setCurrentSlide(idx)}
+              aria-label={`Go to slide ${idx + 1}`}
+              className={`flex-1 transition-all duration-300 ${
+                idx === currentSlide ? "bg-copper" : "bg-white/20 hover:bg-white/40"
+              }`}
+            />
+          ))}
+        </div>
+
+        {/* Carousel arrows */}
+        <button
+          onClick={prevSlide}
+          aria-label="Previous slide"
+          className="hidden sm:flex absolute left-4 top-1/2 -translate-y-1/2 z-30 w-11 h-11 items-center justify-center bg-navy-dark/70 border border-slate-600 text-white hover:bg-copper hover:border-copper transition-colors"
+        >
+          <ChevronLeft className="w-6 h-6" />
+        </button>
+        <button
+          onClick={nextSlide}
+          aria-label="Next slide"
+          className="hidden sm:flex absolute right-4 top-1/2 -translate-y-1/2 z-30 w-11 h-11 items-center justify-center bg-navy-dark/70 border border-slate-600 text-white hover:bg-copper hover:border-copper transition-colors"
+        >
+          <ChevronRight className="w-6 h-6" />
+        </button>
+
+        {/* Hero content */}
+        <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full">
+          <div className="max-w-3xl space-y-7">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-navy-dark/90 border border-slate-600 text-xs font-bold text-amber-300">
+              <ShieldCheck className="w-4 h-4 text-copper" />
+              <span>{BUSINESS.gasSafeNumber} • South Wales Specialist</span>
+            </div>
+
+            <h1 className="font-display font-extrabold text-5xl sm:text-7xl lg:text-8xl tracking-tight text-white leading-[0.95]">
+              PLUMBING & HEATING DONE RIGHT.
+            </h1>
+
+            <p className="text-lg sm:text-2xl text-slate-100 leading-relaxed font-normal max-w-2xl">
+              Gas Safe heating installations from £1,600, immaculate stone bathrooms, and dependable
+              general plumbing across Cwmllynfell, Swansea, Neath & Ammanford.
+            </p>
+
+            {/* Direct Actions */}
+            <div className="pt-2 flex flex-wrap gap-4 items-center">
+              <a
+                href={`tel:${BUSINESS.phone}`}
+                className="inline-flex items-center gap-2 px-8 py-4 bg-primary text-primary-foreground font-display font-bold text-sm uppercase tracking-wider hover:bg-copper-dark transition-all shadow-xl"
+              >
+                <Phone className="w-5 h-5" />
+                <span>Call Huw: {BUSINESS.phoneDisplay}</span>
+              </a>
+              <Link
+                to="/contact"
+                className="inline-flex items-center gap-2 px-8 py-4 bg-card text-foreground font-display font-bold text-sm uppercase tracking-wider hover:bg-secondary transition-all shadow-xl"
+              >
+                <span>Request Free Quote</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+
+            {/* Verified Trust Strip */}
+            <div className="pt-6 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl border-t border-white/20">
+              <div className="space-y-0.5 pt-4">
+                <div className="font-bold text-amber-300 text-sm">Gas Safe Registered</div>
+                <div className="text-slate-300 text-xs">Domestic Gas Certified</div>
               </div>
-
-              <h1 className="font-display font-extrabold text-4xl sm:text-6xl tracking-tight text-white leading-none">
-                PLUMBING &amp; HEATING DONE RIGHT.
-              </h1>
-
-              <p className="text-lg sm:text-xl text-slate-200 leading-relaxed font-normal max-w-2xl">
-                Gas Safe heating installations from £1,600, immaculate stone bathrooms, and
-                dependable general plumbing across Cwmllynfell, Swansea, Neath &amp; Ammanford.
-              </p>
-
-              {/* Direct Actions */}
-              <div className="pt-2 flex flex-wrap gap-4 items-center">
-                <a
-                  href={`tel:${BUSINESS.phone}`}
-                  className="inline-flex items-center gap-2 px-7 py-4 rounded bg-primary text-primary-foreground font-display font-bold text-sm uppercase tracking-wider hover:bg-primary/90 transition-all shadow-lg"
-                >
-                  <Phone className="w-5 h-5" />
-                  <span>Call Huw: {BUSINESS.phoneDisplay}</span>
-                </a>
-                <Link
-                  to="/contact"
-                  className="inline-flex items-center gap-2 px-7 py-4 rounded bg-card text-foreground font-display font-bold text-sm uppercase tracking-wider hover:bg-secondary transition-all"
-                >
-                  <span>Request Free Quote</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
+              <div className="space-y-0.5 pt-4">
+                <div className="font-bold text-amber-300 text-sm">Boilers From £1,600</div>
+                <div className="text-slate-300 text-xs">Baxi & Worcester Bosch</div>
               </div>
+              <div className="space-y-0.5 pt-4">
+                <div className="font-bold text-amber-300 text-sm">Cwmllynfell Base</div>
+                <div className="text-slate-300 text-xs">Serving South Wales</div>
+              </div>
+            </div>
+          </div>
+        </div>
 
-              {/* Verified Trust Strip */}
-              <div className="pt-4 grid grid-cols-2 sm:grid-cols-3 gap-3 border-t border-slate-800 text-xs">
-                <div className="space-y-0.5">
-                  <div className="font-bold text-amber-300">Gas Safe Registered</div>
-                  <div className="text-slate-400">Domestic Gas Certified</div>
+        {/* Active slide caption (bottom) */}
+        <div className="absolute bottom-0 inset-x-0 z-20 bg-navy-dark/90 border-t border-slate-700">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="inline-block px-2 py-0.5 bg-copper text-white text-[10px] font-bold uppercase tracking-wider shrink-0">
+                {HERO_SLIDES[currentSlide]?.tag}
+              </div>
+              <div className="min-w-0">
+                <div className="font-display font-bold text-sm text-white truncate">
+                  {HERO_SLIDES[currentSlide]?.title}
                 </div>
-                <div className="space-y-0.5">
-                  <div className="font-bold text-amber-300">Boilers From £1,600</div>
-                  <div className="text-slate-400">Baxi &amp; Worcester Bosch</div>
-                </div>
-                <div className="space-y-0.5 col-span-2 sm:col-span-1">
-                  <div className="font-bold text-amber-300">Cwmllynfell Base</div>
-                  <div className="text-slate-400">Serving South Wales</div>
+                <div className="text-xs text-slate-300 truncate hidden sm:block">
+                  {HERO_SLIDES[currentSlide]?.subtitle}
                 </div>
               </div>
             </div>
-
-            {/* Right Hero: Real Photography Carousel (Every 4 seconds) */}
-            <div className="lg:col-span-5 relative">
-              <div className="border-4 border-slate-800 bg-black shadow-2xl relative overflow-hidden h-[420px] sm:h-[480px]">
-                {HERO_SLIDES.map((slide, index) => (
-                  <div
-                    key={index}
-                    className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
-                      index === currentSlide
-                        ? "opacity-100 z-10"
-                        : "opacity-0 pointer-events-none z-0"
-                    }`}
-                  >
-                    <img
-                      src={slide.image}
-                      alt={slide.title}
-                      className="w-full h-full object-cover object-center"
-                    />
-
-                    {/* Confident Caption Panel (Solid opaque styling, NO glass card) */}
-                    <div className="absolute bottom-0 inset-x-0 bg-navy-dark/95 border-t border-slate-800 p-4 space-y-1">
-                      <div className="inline-block px-2 py-0.5 bg-copper text-white text-[10px] font-bold uppercase tracking-wider">
-                        {slide.tag}
-                      </div>
-                      <div className="font-display font-bold text-sm text-white">{slide.title}</div>
-                      <div className="text-xs text-slate-300 line-clamp-2">{slide.subtitle}</div>
-                    </div>
-                  </div>
-                ))}
-
-                {/* Carousel Controls */}
-                <div className="absolute top-3 right-3 z-20 flex items-center gap-1.5 bg-navy-dark/90 px-2 py-1 border border-slate-700">
-                  <button
-                    onClick={prevSlide}
-                    aria-label="Previous Slide"
-                    className="p-1 hover:text-amber-300 text-white transition-colors"
-                  >
-                    <ChevronLeft className="w-4 h-4" />
-                  </button>
-                  <span className="text-[11px] font-mono font-bold text-slate-300 px-1">
-                    {currentSlide + 1} / {HERO_SLIDES.length}
-                  </span>
-                  <button
-                    onClick={nextSlide}
-                    aria-label="Next Slide"
-                    className="p-1 hover:text-amber-300 text-white transition-colors"
-                  >
-                    <ChevronRight className="w-4 h-4" />
-                  </button>
-                </div>
-
-                {/* Auto slide indicator progress ticks */}
-                <div className="absolute top-0 inset-x-0 z-20 flex h-1 bg-slate-900">
-                  {HERO_SLIDES.map((_, idx) => (
-                    <div
-                      key={idx}
-                      className={`flex-1 transition-all duration-300 ${
-                        idx === currentSlide ? "bg-copper" : "bg-transparent"
-                      }`}
-                    />
-                  ))}
-                </div>
-              </div>
+            <div className="text-[11px] font-mono font-bold text-slate-300 shrink-0">
+              {currentSlide + 1} / {HERO_SLIDES.length}
             </div>
           </div>
         </div>
       </section>
 
-      {/* 
+      {/*
         SERVICES SECTION:
-        Clean, confident editorial layout.
+        Clean, confident editorial layout grouped by category.
         NO rows of 3 icon cards!
       */}
       <section className="py-16 sm:py-24 border-b border-border">
@@ -201,103 +213,75 @@ function HomePage() {
               <div className="text-xs font-bold uppercase tracking-wider text-copper">
                 Dedicated Service Expertise
               </div>
-              <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-foreground tracking-tight">
-                Our Three Core Specialisms
+              <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-foreground tracking-tight">
+                Our Services
               </h2>
               <p className="text-sm sm:text-base text-muted-foreground">
                 Each service is backed by accredited Gas Safe training, decades of practical Welsh
-                trade experience, and our dedicated individual service pages with FAQs.
+                trade experience, and its own dedicated page with FAQs.
               </p>
             </div>
             <Link
-              to="/contact"
+              to="/services"
               className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary hover:underline"
             >
-              <span>Get advice on your property</span>
+              <span>View all services</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
 
-          {/* Asymmetric alternating editorial layout (NOT icon cards) */}
-          <div className="space-y-12">
-            {SERVICES.map((service, index) => {
-              const isEven = index % 2 === 1;
+          {/* Grouped by category */}
+          <div className="space-y-14">
+            {SERVICE_CATEGORIES.map((category) => {
+              const catServices = SERVICES.filter((s) => s.category === category);
+              if (catServices.length === 0) return null;
               return (
-                <div
-                  key={service.slug}
-                  className="bg-card border-2 border-border p-6 sm:p-10 shadow-xs hover:border-slate-400 transition-colors"
-                >
-                  <div
-                    className={`grid grid-cols-1 lg:grid-cols-12 gap-8 items-center ${
-                      isEven ? "lg:flex-row-reverse" : ""
-                    }`}
-                  >
-                    {/* Visual Preview */}
-                    <div className={`lg:col-span-5 ${isEven ? "lg:order-2" : ""}`}>
-                      <div className="border-2 border-border bg-slate-100 overflow-hidden relative">
-                        <img
-                          src={service.primaryImage}
-                          alt={service.name}
-                          className="w-full h-72 sm:h-80 object-cover"
-                        />
-                        <div className="absolute top-3 left-3 bg-navy-dark text-white px-2.5 py-1 text-xs font-bold uppercase tracking-wider">
-                          Service 0{index + 1}
+                <div key={category} className="space-y-6">
+                  <div className="flex items-center gap-3">
+                    <Flame className="w-5 h-5 text-copper" />
+                    <h3 className="font-display font-extrabold text-xl sm:text-2xl text-foreground tracking-tight">
+                      {category}
+                    </h3>
+                    <div className="flex-1 h-px bg-border" />
+                    <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
+                      {catServices.length} {catServices.length === 1 ? "service" : "services"}
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    {catServices.map((service) => (
+                      <Link
+                        key={service.slug}
+                        to="/services/$serviceSlug"
+                        params={{ serviceSlug: service.slug }}
+                        className="group bg-card border-2 border-border overflow-hidden flex flex-col hover:border-copper transition-colors"
+                      >
+                        <div className="relative h-48 overflow-hidden bg-slate-100">
+                          <img
+                            src={service.primaryImage}
+                            alt={service.name}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          />
                         </div>
-                      </div>
-                    </div>
-
-                    {/* Textual & Scope Content */}
-                    <div className={`lg:col-span-7 space-y-4 ${isEven ? "lg:order-1" : ""}`}>
-                      <div className="text-xs font-bold text-copper uppercase tracking-wider flex items-center gap-1.5">
-                        <Flame className="w-3.5 h-3.5" />
-                        <span>Professional South Wales Trade</span>
-                      </div>
-
-                      <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-foreground tracking-tight">
-                        {service.name}
-                      </h3>
-
-                      <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-                        {service.fullDesc}
-                      </p>
-
-                      {/* Bullet Highlights */}
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
-                        {service.features.slice(0, 4).map((f, fIdx) => (
-                          <div
-                            key={fIdx}
-                            className="flex items-center gap-2 text-xs font-semibold text-foreground"
-                          >
-                            <CheckCircle2 className="w-4 h-4 text-copper shrink-0" />
-                            <span>{f}</span>
+                        <div className="p-5 space-y-3 flex-1 flex flex-col">
+                          <h4 className="font-display font-extrabold text-lg text-foreground tracking-tight">
+                            {service.name}
+                          </h4>
+                          <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed line-clamp-3 flex-1">
+                            {service.shortDesc}
+                          </p>
+                          {service.pricingNote && (
+                            <div className="text-[11px] font-semibold text-copper">
+                              {service.pricingNote}
+                            </div>
+                          )}
+                          <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary pt-1">
+                            <span>Explore & FAQs</span>
+                            <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                           </div>
-                        ))}
-                      </div>
-
-                      {service.pricingNote && (
-                        <div className="p-3 bg-secondary border border-border text-xs font-medium text-foreground">
-                          {service.pricingNote}
                         </div>
-                      )}
-
-                      <div className="pt-2 flex flex-wrap gap-4 items-center">
-                        <Link
-                          to="/services/$serviceSlug"
-                          params={{ serviceSlug: service.slug }}
-                          className="inline-flex items-center gap-2 px-5 py-3 rounded bg-primary text-primary-foreground font-display font-bold text-xs uppercase tracking-wider hover:bg-primary/90 transition-all"
-                        >
-                          <span>Explore {service.name} &amp; FAQs</span>
-                          <ArrowRight className="w-4 h-4" />
-                        </Link>
-                        <a
-                          href={`tel:${BUSINESS.phone}`}
-                          className="inline-flex items-center gap-1.5 text-xs font-bold text-foreground hover:text-primary transition-colors py-2"
-                        >
-                          <Phone className="w-3.5 h-3.5 text-copper" />
-                          <span>Call Huw: {BUSINESS.phoneDisplay}</span>
-                        </a>
-                      </div>
-                    </div>
+                      </Link>
+                    ))}
                   </div>
                 </div>
               );
@@ -306,7 +290,7 @@ function HomePage() {
         </div>
       </section>
 
-      {/* 
+      {/*
         WORK GALLERY / PROOF SECTION:
         Bold real photography showcasing authentic customer installations
       */}
@@ -316,7 +300,7 @@ function HomePage() {
             <div className="text-xs font-bold uppercase tracking-wider text-copper">
               Real Craftsmanship • No Stock Photography
             </div>
-            <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-foreground tracking-tight">
+            <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-foreground tracking-tight">
               Real Work Completed Across South Wales
             </h2>
             <p className="text-sm sm:text-base text-muted-foreground">
@@ -339,7 +323,7 @@ function HomePage() {
                   Cwmllynfell Installation
                 </div>
                 <h4 className="font-display font-bold text-base text-foreground">
-                  Master Bath Stone Tiling &amp; Concealed Valve
+                  Master Bath Stone Tiling & Concealed Valve
                 </h4>
                 <p className="text-xs text-muted-foreground">
                   Complete strip-out, tanking system, floor-to-ceiling tiling with integrated mosaic
@@ -361,7 +345,7 @@ function HomePage() {
                   Swansea Valley Project
                 </div>
                 <h4 className="font-display font-bold text-base text-foreground">
-                  Complete Bathroom Suite &amp; Neutral Stone Tiling
+                  Complete Bathroom Suite & Neutral Stone Tiling
                 </h4>
                 <p className="text-xs text-muted-foreground">
                   Close-coupled dual-flush toilet, fitted bath surround, and precision cut stone
@@ -381,7 +365,7 @@ function HomePage() {
               <div className="space-y-1">
                 <div className="text-xs font-bold uppercase text-copper">First-Fix Engineering</div>
                 <h4 className="font-display font-bold text-base text-foreground">
-                  Behind the Walls: Solid Pipework &amp; Waste
+                  Behind the Walls: Solid Pipework & Waste
                 </h4>
                 <p className="text-xs text-muted-foreground">
                   We don’t cut corners where you can’t see. High-spec copper lines, pressure-tested
@@ -405,7 +389,7 @@ function HomePage() {
               href={BUSINESS.facebookUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-navy text-white text-xs font-bold uppercase tracking-wider hover:bg-navy-dark transition-colors shrink-0"
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-navy text-white text-xs font-bold uppercase tracking-wider hover:bg-navy-dark transition-colors shrink-0"
             >
               <span>Visit Facebook Page</span>
               <ArrowRight className="w-3.5 h-3.5 text-copper" />
@@ -414,7 +398,7 @@ function HomePage() {
         </div>
       </section>
 
-      {/* 
+      {/*
         AREAS COVERED SECTION:
         Dedicated page for each location
       */}
@@ -424,7 +408,7 @@ function HomePage() {
             <div className="text-xs font-bold uppercase tracking-wider text-copper">
               Local South Wales Service
             </div>
-            <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-foreground tracking-tight">
+            <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-foreground tracking-tight">
               Dedicated Coverage Across Five Major Locations
             </h2>
             <p className="text-sm sm:text-base text-muted-foreground">
@@ -489,7 +473,7 @@ function HomePage() {
               <div className="pt-4">
                 <a
                   href={`tel:${BUSINESS.phone}`}
-                  className="w-full text-center py-3 px-4 rounded bg-primary text-primary-foreground font-display font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 hover:bg-primary/90 transition-colors"
+                  className="w-full text-center py-3 px-4 bg-primary text-primary-foreground font-display font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 hover:bg-primary/90 transition-colors"
                 >
                   <Phone className="w-4 h-4" />
                   <span>Call {BUSINESS.phoneDisplay}</span>
@@ -500,12 +484,12 @@ function HomePage() {
         </div>
       </section>
 
-      {/* 
+      {/*
         FINAL CTA BANNER
       */}
       <section className="bg-navy-dark text-white py-16 sm:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-navy text-xs font-bold text-amber-300 border border-slate-700 mx-auto">
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-navy text-xs font-bold text-amber-300 border border-slate-700 mx-auto">
             <ShieldCheck className="w-4 h-4 text-copper" />
             <span>Gas Safe Registered • Free Written Quotes • Established Trade</span>
           </div>
@@ -515,21 +499,21 @@ function HomePage() {
           </h2>
 
           <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto">
-            Contact Huw Lewis at L H Plumbing &amp; Heating today. Prompt local service, transparent
+            Contact Huw Lewis at L H Plumbing & Heating today. Prompt local service, transparent
             pricing, and guaranteed work.
           </p>
 
           <div className="pt-2 flex flex-wrap justify-center gap-4">
             <a
               href={`tel:${BUSINESS.phone}`}
-              className="inline-flex items-center gap-2 px-8 py-4 rounded bg-primary text-primary-foreground font-display font-bold text-sm uppercase tracking-wider hover:bg-primary/90 transition-all shadow-lg"
+              className="inline-flex items-center gap-2 px-8 py-4 bg-primary text-primary-foreground font-display font-bold text-sm uppercase tracking-wider hover:bg-copper-dark transition-all shadow-lg"
             >
               <Phone className="w-5 h-5" />
               <span>Call Huw on {BUSINESS.phoneDisplay}</span>
             </a>
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 px-8 py-4 rounded bg-card text-foreground font-display font-bold text-sm uppercase tracking-wider hover:bg-secondary transition-all"
+              className="inline-flex items-center gap-2 px-8 py-4 bg-card text-foreground font-display font-bold text-sm uppercase tracking-wider hover:bg-secondary transition-all"
             >
               <span>Get Free Estimate</span>
               <ArrowRight className="w-4 h-4" />
