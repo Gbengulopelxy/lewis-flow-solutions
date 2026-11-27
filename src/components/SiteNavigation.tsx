@@ -40,19 +40,21 @@ export function SiteHeader() {
       </div>
 
       {/* Main navigation */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
-        <Link to="/" className="flex items-center gap-3 group">
-          <img
-            src={REAL_IMAGES.logo}
-            alt="L H Plumbing & Heating Logo"
-            className="w-12 h-12 object-contain rounded-md border border-border/80 shadow-sm group-hover:border-primary transition-colors"
-          />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
+        <Link to="/" className="flex items-center gap-3.5 sm:gap-4 group">
+          <div className="relative p-1 rounded-lg bg-black border-2 border-copper/50 shadow-md group-hover:border-copper transition-colors shrink-0">
+            <img
+              src={REAL_IMAGES.logo}
+              alt="L H Plumbing & Heating Logo"
+              className="w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 object-contain rounded"
+            />
+          </div>
           <div>
-            <div className="font-display font-extrabold text-lg sm:text-xl tracking-tight text-foreground flex items-center gap-1.5 leading-none">
+            <div className="font-display font-extrabold text-xl sm:text-2xl lg:text-3xl tracking-tight text-foreground flex items-center gap-2 leading-none">
               <span>LH Plumbing & Heating</span>
-              <Flame className="w-4 h-4 text-copper shrink-0" />
+              <Flame className="w-5 h-5 text-copper shrink-0 hidden sm:inline-block" />
             </div>
-            <div className="text-xs text-muted-foreground mt-0.5 tracking-wide font-medium">
+            <div className="text-xs sm:text-sm text-muted-foreground mt-1 tracking-wide font-medium">
               H Lewis • Gas Safe & Bathroom Specialists
             </div>
           </div>
@@ -258,17 +260,21 @@ export function SiteFooter() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* Col 1: Identity */}
           <div className="space-y-4">
-            <div className="flex items-center gap-3">
-              <img
-                src={REAL_IMAGES.logo}
-                alt="L H Plumbing & Heating Emblem"
-                className="w-12 h-12 object-contain bg-card/10 rounded p-1"
-              />
+            <div className="flex items-center gap-4">
+              <div className="p-1.5 rounded-lg bg-black border-2 border-copper/50 shadow-md shrink-0">
+                <img
+                  src={REAL_IMAGES.logo}
+                  alt="L H Plumbing & Heating Emblem"
+                  className="w-16 h-16 sm:w-20 sm:h-20 object-contain rounded"
+                />
+              </div>
               <div>
-                <div className="font-display font-bold text-lg text-white">
+                <div className="font-display font-bold text-lg sm:text-xl text-white">
                   L H Plumbing & Heating
                 </div>
-                <div className="text-xs text-amber-300 font-medium">{BUSINESS.gasSafeNumber}</div>
+                <div className="text-xs text-amber-300 font-semibold mt-0.5">
+                  {BUSINESS.gasSafeNumber}
+                </div>
               </div>
             </div>
 

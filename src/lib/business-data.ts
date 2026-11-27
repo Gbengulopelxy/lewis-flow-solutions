@@ -51,7 +51,7 @@ export const BUSINESS: BusinessInfo = {
 };
 
 export const REAL_IMAGES = {
-  logo: "https://vibe.filesafe.space/1795802515574152404/attachments/0ad73451-54c3-45da-ae1f-2a6699627b10.png",
+  logo: "https://vibe.filesafe.space/1795802515574152404/attachments/8038c3e6-99bb-48b7-af3a-bac1c2703678.png",
   bathroomTiled1:
     "https://vibe.filesafe.space/1795802515574152404/attachments/57a4c104-a710-423b-bd78-c14d78fbdbb3.png",
   bathroomTiled2:

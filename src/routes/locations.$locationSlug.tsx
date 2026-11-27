@@ -100,17 +100,21 @@ function LocationDetailPage() {
 
             <div className="lg:col-span-4">
               <div className="p-6 bg-navy border border-slate-800 space-y-4">
-                <div className="flex items-center gap-3">
-                  <img
-                    src={REAL_IMAGES.logo}
-                    alt="LH Plumbing"
-                    className="w-12 h-12 object-contain bg-black/30 p-1"
-                  />
+                <div className="flex items-center gap-3.5">
+                  <div className="p-1 rounded bg-black border border-copper/50 shrink-0">
+                    <img
+                      src={REAL_IMAGES.logo}
+                      alt="LH Plumbing & Heating"
+                      className="w-14 h-14 sm:w-16 sm:h-16 object-contain"
+                    />
+                  </div>
                   <div>
-                    <div className="font-display font-bold text-base text-white">
+                    <div className="font-display font-bold text-base sm:text-lg text-white">
                       Fast Local Dispatch
                     </div>
-                    <div className="text-xs text-amber-300">Cwmllynfell Base (SA9 2GT)</div>
+                    <div className="text-xs text-amber-300 font-medium">
+                      Cwmllynfell Base (SA9 2GT)
+                    </div>
                   </div>
                 </div>
 

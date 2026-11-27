@@ -65,18 +65,18 @@ function AboutPage() {
               </div>
             </div>
 
-            <div className="lg:col-span-4 flex justify-center">
-              <div className="p-4 bg-navy border-2 border-slate-800 shadow-2xl text-center space-y-3">
+            <div className="lg:col-span-5 flex justify-center">
+              <div className="p-6 bg-black border-2 border-copper/60 shadow-2xl text-center space-y-4 rounded-lg">
                 <img
                   src={REAL_IMAGES.logo}
                   alt="LH Plumbing & Heating Emblem"
-                  className="w-48 h-48 object-contain mx-auto"
+                  className="w-64 h-64 sm:w-72 sm:h-72 object-contain mx-auto"
                 />
-                <div className="font-display font-bold text-base text-white">
+                <div className="font-display font-extrabold text-xl text-white">
                   L H Plumbing &amp; Heating
                 </div>
-                <div className="text-xs text-amber-300 font-semibold">
-                  Gas Safe Registered Engineer
+                <div className="text-xs text-amber-300 font-bold uppercase tracking-wider">
+                  Gas Safe Registered Engineer • South Wales
                 </div>
               </div>
             </div>
