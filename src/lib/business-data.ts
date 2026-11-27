@@ -1,3 +1,5 @@
+import { LOCATION_IMAGES as LOCATION_IMAGES_MAP } from "@/lib/location-images";
+
 export interface BusinessInfo {
   name: string;
   tradingName: string;
@@ -552,7 +554,10 @@ export interface LocationDetail {
   intro: string;
   localLandmarks: string[];
   commonServices: string[];
+  images: string[];
 }
+
+export const LOCATION_IMAGES = LOCATION_IMAGES_MAP;
 
 export const LOCATIONS: LocationDetail[] = [
   {
@@ -575,6 +580,7 @@ export const LOCATIONS: LocationDetail[] = [
       "Complete bathroom tiling and renovations",
       "Cold water storage tank & radiator valve upgrades",
     ],
+    images: LOCATION_IMAGES["cwmllynfell-upper-swansea-valley"],
   },
   {
     slug: "swansea",
@@ -596,6 +602,7 @@ export const LOCATIONS: LocationDetail[] = [
       "Luxury walk-in wetroom and master bathroom remodels",
       "Shower pump installations & water pressure rectifications",
     ],
+    images: LOCATION_IMAGES["swansea"],
   },
   {
     slug: "neath",
@@ -617,6 +624,7 @@ export const LOCATIONS: LocationDetail[] = [
       "Central heating powerflushing & sludge clearance",
       "Radiator replacements with thermostatic valves",
     ],
+    images: LOCATION_IMAGES["neath"],
   },
   {
     slug: "port-talbot",
@@ -638,6 +646,7 @@ export const LOCATIONS: LocationDetail[] = [
       "Kitchen and bathroom tap repairs and modern mixer fitting",
       "Gas hob, cooker, and fire connections",
     ],
+    images: LOCATION_IMAGES["port-talbot"],
   },
   {
     slug: "ammanford",
@@ -659,5 +668,6 @@ export const LOCATIONS: LocationDetail[] = [
       "Outside tap fitting and frost-proof garden pipework",
       "Unvented cylinder and hot water tank upgrades",
     ],
+    images: LOCATION_IMAGES["ammanford"],
   },
 ];

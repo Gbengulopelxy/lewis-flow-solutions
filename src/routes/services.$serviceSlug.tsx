@@ -63,69 +63,69 @@ function ServiceDetailPage() {
 
   return (
     <div className="bg-navy-dark">
-      {/* Service Header / Hero */}
-      <section className="bg-navy-dark text-white py-14 sm:py-20 border-b border-navy">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-2 text-sm font-semibold text-amber-300 uppercase tracking-wider mb-4">
+      {/* Service Header / Hero — full-bleed background image */}
+      <section className="relative min-h-[68vh] flex items-center overflow-hidden bg-navy-dark">
+        {/* Full-bleed background image */}
+        <div className="absolute inset-0">
+          <img
+            src={service.primaryImage}
+            alt={`${service.name} showcase work by L H Plumbing & Heating`}
+            className="w-full h-full object-cover object-center"
+          />
+          {/* Solid dark overlays for legibility — no glass */}
+          <div className="absolute inset-0 bg-navy-dark/85" />
+          <div className="absolute inset-0 bg-gradient-to-r from-navy-dark via-navy-dark/80 to-navy-dark/40" />
+        </div>
+
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 w-full">
+          {/* Breadcrumb */}
+          <div className="flex items-center gap-2 text-sm font-semibold text-amber-300 uppercase tracking-wider mb-6">
             <Link to="/" className="hover:underline text-slate-300">
               Home
             </Link>
             <span>/</span>
-            <span>Services</span>
+            <Link to="/services" className="hover:underline text-slate-300">
+              Services
+            </Link>
             <span>/</span>
             <span className="text-amber-300">{service.name}</span>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded bg-navy text-sm font-bold text-amber-300 border border-slate-700">
-                <ShieldCheck className="w-5 h-5 text-copper" />
-                <span>{BUSINESS.gasSafeNumber} • Local South Wales Engineers</span>
-              </div>
-
-              <h1 className="font-display font-extrabold text-4xl sm:text-6xl tracking-tight text-white leading-tight">
-                {service.name}
-              </h1>
-
-              <p className="text-lg sm:text-xl text-slate-200 leading-relaxed font-normal">
-                {service.shortDesc}
-              </p>
-
-              {service.pricingNote && (
-                <div className="p-5 bg-navy border-l-4 border-copper text-base text-slate-100 font-medium">
-                  <strong>Pricing Guidance:</strong> {service.pricingNote}
-                </div>
-              )}
-
-              <div className="pt-2 flex flex-wrap gap-4 items-center">
-                <a
-                  href={`tel:${BUSINESS.phone}`}
-                  className="inline-flex items-center gap-2 px-7 py-4 rounded bg-primary text-primary-foreground font-bold text-base uppercase tracking-wider hover:bg-primary/90 transition-all shadow-md"
-                >
-                  <Phone className="w-5 h-5" />
-                  <span>Call {BUSINESS.phoneDisplay}</span>
-                </a>
-                <Link
-                  to="/contact"
-                  className="inline-flex items-center gap-2 px-7 py-4 rounded bg-card text-foreground font-bold text-base uppercase tracking-wider hover:bg-secondary transition-all"
-                >
-                  <span>Request Written Quote</span>
-                  <ArrowRight className="w-5 h-5" />
-                </Link>
-              </div>
+          <div className="max-w-3xl space-y-6">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded bg-navy text-sm font-bold text-amber-300 border border-slate-700">
+              <ShieldCheck className="w-5 h-5 text-copper" />
+              <span>{BUSINESS.gasSafeNumber} • Local South Wales Engineers</span>
             </div>
 
-            <div className="lg:col-span-5">
-              <div className="relative border-4 border-slate-800 bg-black/40 overflow-hidden shadow-2xl">
-                <img
-                  src={service.primaryImage}
-                  alt={`${service.name} showcase work`}
-                  className="w-full h-80 sm:h-96 object-cover object-center"
-                />
-                <div className="absolute bottom-0 inset-x-0 bg-navy-dark/95 border-t border-slate-800 p-3 text-center text-sm font-semibold text-slate-200">
-                  Real project photograph from L H Plumbing & Heating
-                </div>
+            <h1 className="font-display font-extrabold text-4xl sm:text-6xl lg:text-7xl tracking-tight text-white leading-[0.95]">
+              {service.name}
+            </h1>
+
+            <p className="text-xl sm:text-2xl text-slate-100 leading-relaxed font-normal max-w-2xl">
+              {service.shortDesc}
+            </p>
+
+            {service.pricingNote && (
+              <div className="p-5 bg-navy/90 border-l-4 border-copper text-base text-slate-100 font-medium max-w-xl">
+                <strong>Pricing Guidance:</strong> {service.pricingNote}
               </div>
+            )}
+
+            <div className="pt-2 flex flex-wrap gap-4 items-center">
+              <a
+                href={`tel:${BUSINESS.phone}`}
+                className="inline-flex items-center gap-2 px-7 py-4 rounded bg-primary text-primary-foreground font-bold text-base uppercase tracking-wider hover:bg-copper-dark transition-all shadow-xl"
+              >
+                <Phone className="w-5 h-5" />
+                <span>Call {BUSINESS.phoneDisplay}</span>
+              </a>
+              <Link
+                to="/contact"
+                className="inline-flex items-center gap-2 px-7 py-4 rounded bg-card text-foreground font-bold text-base uppercase tracking-wider hover:bg-secondary transition-all shadow-xl"
+              >
+                <span>Request Written Quote</span>
+                <ArrowRight className="w-5 h-5" />
+              </Link>
             </div>
           </div>
         </div>
