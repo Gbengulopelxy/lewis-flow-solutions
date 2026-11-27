@@ -87,9 +87,9 @@ function HomePage() {
                 alt={slide.title}
                 className="w-full h-full object-cover object-center"
               />
-              {/* Dark overlay for legibility (solid, no glass) */}
-              <div className="absolute inset-0 bg-navy-dark/80" />
-              <div className="absolute inset-0 bg-gradient-to-r from-navy-dark/90 via-navy-dark/60 to-transparent" />
+              {/* Lighter overlay for brightness while keeping text legible (solid, no glass) */}
+              <div className="absolute inset-0 bg-navy-dark/45" />
+              <div className="absolute inset-0 bg-gradient-to-r from-navy-dark/70 via-navy-dark/30 to-transparent" />
             </div>
           ))}
         </div>

@@ -85,9 +85,9 @@ function LocationDetailPage() {
                 alt={`${location.name} local scenery`}
                 className="w-full h-full object-cover object-center"
               />
-              {/* Solid dark overlays for legibility — no glass */}
-              <div className="absolute inset-0 bg-navy-dark/82" />
-              <div className="absolute inset-0 bg-gradient-to-r from-navy-dark via-navy-dark/75 to-navy-dark/40" />
+              {/* Lighter overlays for brightness while keeping text legible — no glass */}
+              <div className="absolute inset-0 bg-navy-dark/45" />
+              <div className="absolute inset-0 bg-gradient-to-r from-navy-dark/70 via-navy-dark/40 to-navy-dark/15" />
             </div>
           ))}
         </div>
