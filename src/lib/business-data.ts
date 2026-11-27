@@ -43,47 +43,57 @@ export const BUSINESS: BusinessInfo = {
   gasSafeNumber: "Gas Safe Registered Engineer",
   startingPriceBoilers: "£1,600",
   hours: "Monday – Saturday: 7:30am – 7:00pm (Emergency Callouts Available)",
-  tagline: "Gas Safe services, luxury bathrooms, and reliable heating engineers across Swansea, Neath, Ammanford & South Wales.",
+  tagline:
+    "Gas Safe services, luxury bathrooms, and reliable heating engineers across Swansea, Neath, Ammanford & South Wales.",
   facebookUrl: "https://www.facebook.com/LHPlumbingandHeating1980/",
-  googleMapsUrl: "https://www.google.com/maps/place/H+Lewis+Plumbing+%26+Heating/@51.8003972,-3.8233426,599m/data=!3m2!1e3!4b1!4m6!3m5!1s0x486e50a4b307cf3d:0xafece27456df0496!8m2!3d51.8003972!4d-3.8233426!16s%2Fg%2F1hc180krm",
+  googleMapsUrl:
+    "https://www.google.com/maps/place/H+Lewis+Plumbing+%26+Heating/@51.8003972,-3.8233426,599m/data=!3m2!1e3!4b1!4m6!3m5!1s0x486e50a4b307cf3d:0xafece27456df0496!8m2!3d51.8003972!4d-3.8233426!16s%2Fg%2F1hc180krm",
 };
 
 export const REAL_IMAGES = {
   logo: "https://vibe.filesafe.space/1795802515574152404/attachments/0ad73451-54c3-45da-ae1f-2a6699627b10.png",
-  bathroomTiled1: "https://vibe.filesafe.space/1795802515574152404/attachments/57a4c104-a710-423b-bd78-c14d78fbdbb3.png",
-  bathroomTiled2: "https://vibe.filesafe.space/1795802515574152404/attachments/4169e089-99e8-4fe0-8e95-e14228f4c441.png",
-  bathroomProgress: "https://vibe.filesafe.space/1795802515574152404/attachments/b6243188-c74d-40b5-98f7-3129b1135270.png",
+  bathroomTiled1:
+    "https://vibe.filesafe.space/1795802515574152404/attachments/57a4c104-a710-423b-bd78-c14d78fbdbb3.png",
+  bathroomTiled2:
+    "https://vibe.filesafe.space/1795802515574152404/attachments/4169e089-99e8-4fe0-8e95-e14228f4c441.png",
+  bathroomProgress:
+    "https://vibe.filesafe.space/1795802515574152404/attachments/b6243188-c74d-40b5-98f7-3129b1135270.png",
 };
 
 export const HERO_SLIDES = [
   {
     image: REAL_IMAGES.bathroomTiled1,
     title: "Master-Crafted Bathrooms & Wetrooms",
-    subtitle: "Turnkey luxury bathroom renovations with bespoke stone tilework and precision plumbing.",
+    subtitle:
+      "Turnkey luxury bathroom renovations with bespoke stone tilework and precision plumbing.",
     tag: "Real Client Project • Cwmllynfell",
   },
   {
     image: REAL_IMAGES.logo,
     title: "Certified Gas Safe Heating Specialists",
-    subtitle: "Full central heating, energy-efficient combi boilers from £1,600, and annual safety certifications.",
+    subtitle:
+      "Full central heating, energy-efficient combi boilers from £1,600, and annual safety certifications.",
     tag: "Established & Trusted Local Gas Engineer",
   },
   {
     image: REAL_IMAGES.bathroomTiled2,
     title: "Full Bathroom Suites & Modern Cloakrooms",
-    subtitle: "From compact cloakrooms to complete family bathrooms, fitted without mess or shortcuts.",
+    subtitle:
+      "From compact cloakrooms to complete family bathrooms, fitted without mess or shortcuts.",
     tag: "Real Client Project • Swansea Valley",
   },
   {
     image: REAL_IMAGES.bathroomProgress,
     title: "Rigorous Pipework & First-Fix Precision",
-    subtitle: "Behind the pristine tiles lies robust copper piping, waste alignment, and zero-leak guarantees.",
+    subtitle:
+      "Behind the pristine tiles lies robust copper piping, waste alignment, and zero-leak guarantees.",
     tag: "Behind-The-Scenes Craftsmanship",
   },
   {
     image: REAL_IMAGES.bathroomTiled1,
     title: "Local Excellence Across South Wales",
-    subtitle: "Prompt, honest, local plumbing and heating services with clear pricing and no surprises.",
+    subtitle:
+      "Prompt, honest, local plumbing and heating services with clear pricing and no surprises.",
     tag: "Swansea • Neath • Port Talbot • Ammanford",
   },
 ];
@@ -103,10 +113,13 @@ export const SERVICES: ServiceDetail[] = [
   {
     slug: "gas-safe-services-installations",
     name: "Gas Safe Services & Installations",
-    shortDesc: "Accredited boiler installations from £1,600, annual safety inspections, combi replacements, and emergency gas repairs.",
-    fullDesc: "As registered Gas Safe engineers, L H Plumbing & Heating delivers compliant, safe, and ultra-efficient gas and heating installations for domestic properties throughout Swansea, Neath, and the Amman Valley. Whether you require an urgent boiler breakdown repair, a modern A-rated Baxi/Worcester combi replacement to lower winter energy bills, or a Landlord Gas Safety Certificate (CP12), every job is signed off with official documentation and backed by manufacturer warranties up to 10 years.",
+    shortDesc:
+      "Accredited boiler installations from £1,600, annual safety inspections, combi replacements, and emergency gas repairs.",
+    fullDesc:
+      "As registered Gas Safe engineers, L H Plumbing & Heating delivers compliant, safe, and ultra-efficient gas and heating installations for domestic properties throughout Swansea, Neath, and the Amman Valley. Whether you require an urgent boiler breakdown repair, a modern A-rated Baxi/Worcester combi replacement to lower winter energy bills, or a Landlord Gas Safety Certificate (CP12), every job is signed off with official documentation and backed by manufacturer warranties up to 10 years.",
     primaryImage: REAL_IMAGES.logo,
-    pricingNote: "Boiler installations from £1,600 with top brands like Baxi, Worcester Bosch, and Ideal.",
+    pricingNote:
+      "Boiler installations from £1,600 with top brands like Baxi, Worcester Bosch, and Ideal.",
     features: [
       "New Boiler Installations (Combi, System, Regular) from £1,600",
       "Gas Safe Landlord Certificates (CP12) & Annual Servicing",
@@ -137,8 +150,10 @@ export const SERVICES: ServiceDetail[] = [
   {
     slug: "bathrooms",
     name: "Bathrooms & Wetrooms",
-    shortDesc: "Complete bathroom design, supply, luxury stone tiling, walk-in showers, and under-stairs cloakroom conversions.",
-    fullDesc: "A bathroom should be a sanctuary of comfort and pristine craftsmanship. L H Plumbing & Heating handles full turnkey bathroom refurbishments from strip-out to final polish. We manage all first-fix plumbing, concealed thermostatic mixer valves, low-profile shower trays, vanity cabinetry, and meticulous full-height stone tiling as featured in our real project photography. You deal with one reliable team from start to finish.",
+    shortDesc:
+      "Complete bathroom design, supply, luxury stone tiling, walk-in showers, and under-stairs cloakroom conversions.",
+    fullDesc:
+      "A bathroom should be a sanctuary of comfort and pristine craftsmanship. L H Plumbing & Heating handles full turnkey bathroom refurbishments from strip-out to final polish. We manage all first-fix plumbing, concealed thermostatic mixer valves, low-profile shower trays, vanity cabinetry, and meticulous full-height stone tiling as featured in our real project photography. You deal with one reliable team from start to finish.",
     primaryImage: REAL_IMAGES.bathroomTiled1,
     pricingNote: "Free home measurements and detailed itemised estimates provided.",
     features: [
@@ -171,8 +186,10 @@ export const SERVICES: ServiceDetail[] = [
   {
     slug: "general-plumbing-services",
     name: "All General Plumbing Services",
-    shortDesc: "From leaking taps and blocked wastes to hot water cylinders, burst pipe repairs, and radiator replacements.",
-    fullDesc: "No job is too big or too small. Whether you are dealing with a persistent dripping tap, a sudden burst pipe under floorboards, noisy radiators, or low water pressure, Huw Lewis and the team provide fast, tidy, and honest plumbing repairs. We pride ourselves on turning up on time, respecting your home, and fixing faults right the first time.",
+    shortDesc:
+      "From leaking taps and blocked wastes to hot water cylinders, burst pipe repairs, and radiator replacements.",
+    fullDesc:
+      "No job is too big or too small. Whether you are dealing with a persistent dripping tap, a sudden burst pipe under floorboards, noisy radiators, or low water pressure, Huw Lewis and the team provide fast, tidy, and honest plumbing repairs. We pride ourselves on turning up on time, respecting your home, and fixing faults right the first time.",
     primaryImage: REAL_IMAGES.bathroomTiled2,
     pricingNote: "Transparent local hourly rates and fixed quotes on larger repairs.",
     features: [
@@ -222,8 +239,14 @@ export const LOCATIONS: LocationDetail[] = [
     county: "Swansea / Neath Port Talbot",
     postcodes: ["SA9", "SA9 2GT", "SA9 2"],
     headline: "Our Home Town Plumber & Heating Engineer",
-    intro: "Based directly on Samuels Road in Cwmllynfell, H Lewis Plumbing & Heating is your immediate local plumber. We serve Cwmllynfell, Ystradgynlais, Ystalyfera, Pontardawe, and surrounding valley communities with fast response times and zero travel premiums.",
-    localLandmarks: ["Cwmllynfell RFC", "Ystradgynlais Town", "Swansea Canal Trail", "Ystalyfera High Street"],
+    intro:
+      "Based directly on Samuels Road in Cwmllynfell, H Lewis Plumbing & Heating is your immediate local plumber. We serve Cwmllynfell, Ystradgynlais, Ystalyfera, Pontardawe, and surrounding valley communities with fast response times and zero travel premiums.",
+    localLandmarks: [
+      "Cwmllynfell RFC",
+      "Ystradgynlais Town",
+      "Swansea Canal Trail",
+      "Ystalyfera High Street",
+    ],
     commonServices: [
       "Immediate local emergency plumbing callouts",
       "Gas Safe boiler installations & safety checks",
@@ -237,8 +260,14 @@ export const LOCATIONS: LocationDetail[] = [
     county: "City & County of Swansea",
     postcodes: ["SA1", "SA2", "SA5", "SA6", "SA7"],
     headline: "Reliable Gas Safe Plumbers for Swansea Homes",
-    intro: "Serving Swansea city centre, Morriston, Fforestfach, Sketty, Mumbles, and the Enterprise Zone. We regularly undertake full boiler swaps, bathroom overhauls, and landlord safety checks across modern developments and Victorian terraces alike.",
-    localLandmarks: ["Morriston Hospital area", "Swansea Marina", "Swansea Enterprise Park", "Uplands & Sketty"],
+    intro:
+      "Serving Swansea city centre, Morriston, Fforestfach, Sketty, Mumbles, and the Enterprise Zone. We regularly undertake full boiler swaps, bathroom overhauls, and landlord safety checks across modern developments and Victorian terraces alike.",
+    localLandmarks: [
+      "Morriston Hospital area",
+      "Swansea Marina",
+      "Swansea Enterprise Park",
+      "Uplands & Sketty",
+    ],
     commonServices: [
       "A-rated energy-saving combi boiler installations",
       "Landlord Gas Safety Certificates (CP12)",
@@ -252,8 +281,14 @@ export const LOCATIONS: LocationDetail[] = [
     county: "Neath Port Talbot",
     postcodes: ["SA10", "SA11"],
     headline: "Experienced Heating & Bathroom Fitters in Neath",
-    intro: "Covering Neath town centre, Briton Ferry, Cimla, Skewen, Resolven, and Glynneath. Trusted by local families for honest advice, punctual arrivals, and spotless cleanups.",
-    localLandmarks: ["Neath Castle", "Victoria Gardens", "Glynneath & Vale of Neath", "Skewen Park"],
+    intro:
+      "Covering Neath town centre, Briton Ferry, Cimla, Skewen, Resolven, and Glynneath. Trusted by local families for honest advice, punctual arrivals, and spotless cleanups.",
+    localLandmarks: [
+      "Neath Castle",
+      "Victoria Gardens",
+      "Glynneath & Vale of Neath",
+      "Skewen Park",
+    ],
     commonServices: [
       "Emergency boiler repair & diagnostic callouts",
       "Full bathroom design, stone tiling, and walk-in showers",
@@ -267,8 +302,14 @@ export const LOCATIONS: LocationDetail[] = [
     county: "Neath Port Talbot",
     postcodes: ["SA12", "SA13"],
     headline: "Dedicated Plumbing & Heating in Port Talbot",
-    intro: "Providing Port Talbot, Aberavon, Margam, and Taibach with first-rate Gas Safe engineering and domestic plumbing. We install top-efficiency heating systems and build long-lasting bathrooms designed for everyday family life.",
-    localLandmarks: ["Aberavon Beachfront", "Margam Country Park", "Taibach & Goytre", "Port Talbot Town"],
+    intro:
+      "Providing Port Talbot, Aberavon, Margam, and Taibach with first-rate Gas Safe engineering and domestic plumbing. We install top-efficiency heating systems and build long-lasting bathrooms designed for everyday family life.",
+    localLandmarks: [
+      "Aberavon Beachfront",
+      "Margam Country Park",
+      "Taibach & Goytre",
+      "Port Talbot Town",
+    ],
     commonServices: [
       "Replacement combi boilers from £1,600",
       "Under-stairs cloakroom and toilet installations",
@@ -282,8 +323,14 @@ export const LOCATIONS: LocationDetail[] = [
     county: "Carmarthenshire",
     postcodes: ["SA18"],
     headline: "Trusted Local Plumber for Ammanford & Carmarthenshire",
-    intro: "Conveniently situated just minutes from Ammanford, Gwaun-Cae-Gurwen, Brynamman, and Betws. We offer prompt visits and expert workmanship for both older stone properties and new-build homes.",
-    localLandmarks: ["Ammanford Town Centre", "Gwaun-Cae-Gurwen", "Black Mountain foothills", "Betws Park"],
+    intro:
+      "Conveniently situated just minutes from Ammanford, Gwaun-Cae-Gurwen, Brynamman, and Betws. We offer prompt visits and expert workmanship for both older stone properties and new-build homes.",
+    localLandmarks: [
+      "Ammanford Town Centre",
+      "Gwaun-Cae-Gurwen",
+      "Black Mountain foothills",
+      "Betws Park",
+    ],
     commonServices: [
       "Gas Safe boiler servicing and breakdown repair",
       "Bespoke bathroom tiling with natural stone finishes",

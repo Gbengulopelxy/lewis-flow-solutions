@@ -16,7 +16,10 @@ export const Route = createFileRoute("/services/$serviceSlug")({
       return {
         meta: [
           { title: "Service Not Found | L H Plumbing & Heating" },
-          { name: "description", content: "The requested plumbing or heating service could not be found." },
+          {
+            name: "description",
+            content: "The requested plumbing or heating service could not be found.",
+          },
         ],
       };
     }
@@ -153,7 +156,8 @@ function ServiceDetailPage() {
                   Genuine Finished Installation Standards
                 </h3>
                 <p className="text-xs sm:text-sm text-muted-foreground">
-                  We take immense pride in straight grout lines, precision plumbing joints, and respectful work in your home.
+                  We take immense pride in straight grout lines, precision plumbing joints, and
+                  respectful work in your home.
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
                   <div className="border border-border bg-card p-2">
@@ -231,7 +235,8 @@ function ServiceDetailPage() {
                   Speak Directly With Huw Lewis
                 </h4>
                 <p className="text-xs text-slate-300 leading-relaxed">
-                  Call our local workshop line for fast quotes, emergency repairs, and scheduled boiler or bathroom estimates.
+                  Call our local workshop line for fast quotes, emergency repairs, and scheduled
+                  boiler or bathroom estimates.
                 </p>
                 <a
                   href={`tel:${BUSINESS.phone}`}
@@ -277,12 +282,24 @@ function ServiceDetailPage() {
                   We provide {service.name.toLowerCase()} across:
                 </p>
                 <div className="flex flex-wrap gap-1.5 text-[11px]">
-                  <span className="px-2 py-1 bg-secondary text-foreground font-medium border border-border">Cwmllynfell (SA9)</span>
-                  <span className="px-2 py-1 bg-secondary text-foreground font-medium border border-border">Ystradgynlais</span>
-                  <span className="px-2 py-1 bg-secondary text-foreground font-medium border border-border">Swansea (SA1-SA7)</span>
-                  <span className="px-2 py-1 bg-secondary text-foreground font-medium border border-border">Neath (SA10-SA11)</span>
-                  <span className="px-2 py-1 bg-secondary text-foreground font-medium border border-border">Port Talbot</span>
-                  <span className="px-2 py-1 bg-secondary text-foreground font-medium border border-border">Ammanford (SA18)</span>
+                  <span className="px-2 py-1 bg-secondary text-foreground font-medium border border-border">
+                    Cwmllynfell (SA9)
+                  </span>
+                  <span className="px-2 py-1 bg-secondary text-foreground font-medium border border-border">
+                    Ystradgynlais
+                  </span>
+                  <span className="px-2 py-1 bg-secondary text-foreground font-medium border border-border">
+                    Swansea (SA1-SA7)
+                  </span>
+                  <span className="px-2 py-1 bg-secondary text-foreground font-medium border border-border">
+                    Neath (SA10-SA11)
+                  </span>
+                  <span className="px-2 py-1 bg-secondary text-foreground font-medium border border-border">
+                    Port Talbot
+                  </span>
+                  <span className="px-2 py-1 bg-secondary text-foreground font-medium border border-border">
+                    Ammanford (SA18)
+                  </span>
                 </div>
               </div>
             </div>

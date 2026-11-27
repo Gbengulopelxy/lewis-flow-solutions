@@ -257,20 +257,23 @@ export function SiteFooter() {
                 <div className="font-display font-bold text-lg text-white">
                   L H Plumbing & Heating
                 </div>
-                <div className="text-xs text-amber-300 font-medium">
-                  {BUSINESS.gasSafeNumber}
-                </div>
+                <div className="text-xs text-amber-300 font-medium">{BUSINESS.gasSafeNumber}</div>
               </div>
             </div>
 
             <p className="text-xs text-slate-300 leading-relaxed">
-              Family-run Gas Safe plumbing and heating specialist based in Cwmllynfell. Fully insured, transparent pricing, and quality craftsmanship with real customer pride.
+              Family-run Gas Safe plumbing and heating specialist based in Cwmllynfell. Fully
+              insured, transparent pricing, and quality craftsmanship with real customer pride.
             </p>
 
             <div className="pt-1 text-xs text-slate-400">
               <div className="font-semibold text-slate-200">Registered Trading Address:</div>
-              <div>{BUSINESS.address.street}, {BUSINESS.address.village}</div>
-              <div>{BUSINESS.address.city}, {BUSINESS.address.postcode}</div>
+              <div>
+                {BUSINESS.address.street}, {BUSINESS.address.village}
+              </div>
+              <div>
+                {BUSINESS.address.city}, {BUSINESS.address.postcode}
+              </div>
             </div>
           </div>
 
@@ -373,7 +376,8 @@ export function SiteFooter() {
         {/* Bottom bar */}
         <div className="mt-12 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-4">
           <div>
-            © {new Date().getFullYear()} {BUSINESS.name} (Trading as {BUSINESS.tradingName}). All rights reserved.
+            © {new Date().getFullYear()} {BUSINESS.name} (Trading as {BUSINESS.tradingName}). All
+            rights reserved.
           </div>
           <div className="flex items-center gap-4">
             <span className="text-amber-300/80">Gas Safe Registered</span>

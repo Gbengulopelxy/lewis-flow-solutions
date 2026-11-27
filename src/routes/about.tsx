@@ -43,7 +43,9 @@ function AboutPage() {
               </h1>
 
               <p className="text-lg text-slate-300 leading-relaxed font-normal">
-                Known locally across the Swansea Valley as Huw Lewis (H Lewis Plumbing & Heating), L H Plumbing & Heating has built an enduring reputation on straightforward honesty, Gas Safe engineering excellence, and immaculate bathroom tiling.
+                Known locally across the Swansea Valley as Huw Lewis (H Lewis Plumbing & Heating), L
+                H Plumbing & Heating has built an enduring reputation on straightforward honesty,
+                Gas Safe engineering excellence, and immaculate bathroom tiling.
               </p>
 
               <div className="pt-2 flex flex-wrap gap-4 items-center">
@@ -92,10 +94,16 @@ function AboutPage() {
                   Traditional Pride Meets Modern Energy Standards
                 </h2>
                 <p className="text-base text-muted-foreground leading-relaxed">
-                  Too often in the trades, homeowners experience unreturned calls, vague quotes, and rushed jobs. At L H Plumbing & Heating, we operate with a different standard: turn up on time, treat every customer’s home with total respect, and deliver pipework and tilework that will stand for decades.
+                  Too often in the trades, homeowners experience unreturned calls, vague quotes, and
+                  rushed jobs. At L H Plumbing & Heating, we operate with a different standard: turn
+                  up on time, treat every customer’s home with total respect, and deliver pipework
+                  and tilework that will stand for decades.
                 </p>
                 <p className="text-base text-muted-foreground leading-relaxed">
-                  Headquartered at 17 Samuels Road in Cwmllynfell, we proudly cover Swansea, Neath, Port Talbot, Ammanford, and the Swansea Valley. Our services range from new Baxi and Worcester combi boiler replacements (starting at £1,600) to full turnkey natural stone bathrooms with concealed plumbing and walk-in wetrooms.
+                  Headquartered at 17 Samuels Road in Cwmllynfell, we proudly cover Swansea, Neath,
+                  Port Talbot, Ammanford, and the Swansea Valley. Our services range from new Baxi
+                  and Worcester combi boiler replacements (starting at £1,600) to full turnkey
+                  natural stone bathrooms with concealed plumbing and walk-in wetrooms.
                 </p>
               </div>
 
@@ -111,7 +119,8 @@ function AboutPage() {
                       <span>100% Gas Safe Certified</span>
                     </div>
                     <p className="text-xs text-muted-foreground">
-                      All gas work is conducted strictly to UK statutory codes and registered with building control.
+                      All gas work is conducted strictly to UK statutory codes and registered with
+                      building control.
                     </p>
                   </div>
 
@@ -121,7 +130,8 @@ function AboutPage() {
                       <span>Transparent Pricing</span>
                     </div>
                     <p className="text-xs text-muted-foreground">
-                      No surprise charges. Free surveys and written fixed quotes before work commences.
+                      No surprise charges. Free surveys and written fixed quotes before work
+                      commences.
                     </p>
                   </div>
 
@@ -131,7 +141,8 @@ function AboutPage() {
                       <span>End-to-End Craftsmanship</span>
                     </div>
                     <p className="text-xs text-muted-foreground">
-                      We handle plumbing, tiling, carpentry, and electrics in-house. No subbing out to random contractors.
+                      We handle plumbing, tiling, carpentry, and electrics in-house. No subbing out
+                      to random contractors.
                     </p>
                   </div>
 
@@ -141,7 +152,8 @@ function AboutPage() {
                       <span>Punctual &amp; Reliable</span>
                     </div>
                     <p className="text-xs text-muted-foreground">
-                      When we say we will be there, we turn up. Communication is kept clear at every stage.
+                      When we say we will be there, we turn up. Communication is kept clear at every
+                      stage.
                     </p>
                   </div>
                 </div>
@@ -199,7 +211,9 @@ function AboutPage() {
                     <div>
                       <span className="font-semibold text-white">Workshop &amp; Base:</span>
                       <div>{BUSINESS.address.street}</div>
-                      <div>{BUSINESS.address.village}, {BUSINESS.address.city}</div>
+                      <div>
+                        {BUSINESS.address.village}, {BUSINESS.address.city}
+                      </div>
                       <div>{BUSINESS.address.postcode}</div>
                     </div>
                   </div>

@@ -63,7 +63,9 @@ function LocationDetailPage() {
             <div className="lg:col-span-8 space-y-5">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-navy text-xs font-bold text-amber-300 border border-slate-700">
                 <MapPin className="w-4 h-4 text-copper" />
-                <span>Coverage: {location.postcodes.join(", ")} • {location.county}</span>
+                <span>
+                  Coverage: {location.postcodes.join(", ")} • {location.county}
+                </span>
               </div>
 
               <h1 className="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-white leading-tight">
@@ -108,9 +110,7 @@ function LocationDetailPage() {
                     <div className="font-display font-bold text-base text-white">
                       Fast Local Dispatch
                     </div>
-                    <div className="text-xs text-amber-300">
-                      Cwmllynfell Base (SA9 2GT)
-                    </div>
+                    <div className="text-xs text-amber-300">Cwmllynfell Base (SA9 2GT)</div>
                   </div>
                 </div>
 
@@ -121,11 +121,15 @@ function LocationDetailPage() {
                   </div>
                   <div className="flex justify-between">
                     <span className="text-slate-400">Postcodes:</span>
-                    <span className="font-semibold text-white">{location.postcodes.join(", ")}</span>
+                    <span className="font-semibold text-white">
+                      {location.postcodes.join(", ")}
+                    </span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-slate-400">Boilers From:</span>
-                    <span className="font-semibold text-amber-300">{BUSINESS.startingPriceBoilers}</span>
+                    <span className="font-semibold text-amber-300">
+                      {BUSINESS.startingPriceBoilers}
+                    </span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-slate-400">Accreditation:</span>
@@ -148,7 +152,10 @@ function LocationDetailPage() {
                   Regular Plumbing & Heating Work in {location.name}
                 </h2>
                 <p className="text-base text-muted-foreground leading-relaxed">
-                  Whether you are a homeowner experiencing low shower pressure, a landlord requiring an annual Gas Safe certificate (CP12), or planning a luxury bathroom overhaul, L H Plumbing & Heating provides honest, punctual, and skilled service without inflated travel fees.
+                  Whether you are a homeowner experiencing low shower pressure, a landlord requiring
+                  an annual Gas Safe certificate (CP12), or planning a luxury bathroom overhaul, L H
+                  Plumbing & Heating provides honest, punctual, and skilled service without inflated
+                  travel fees.
                 </p>
               </div>
 
@@ -177,7 +184,8 @@ function LocationDetailPage() {
                   <span>Key Landmarks & Neighbourhoods We Frequent Around {location.name}</span>
                 </h3>
                 <p className="text-xs sm:text-sm text-muted-foreground">
-                  Our vans are regularly spotted carrying out boiler replacements and bathroom tiling across:
+                  Our vans are regularly spotted carrying out boiler replacements and bathroom
+                  tiling across:
                 </p>
                 <div className="flex flex-wrap gap-2 pt-1">
                   {location.localLandmarks.map((landmark, idx) => (
@@ -198,7 +206,10 @@ function LocationDetailPage() {
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   {SERVICES.map((s) => (
-                    <div key={s.slug} className="bg-card border border-border p-5 space-y-3 flex flex-col justify-between">
+                    <div
+                      key={s.slug}
+                      className="bg-card border border-border p-5 space-y-3 flex flex-col justify-between"
+                    >
                       <div>
                         <div className="flex items-center gap-1.5 text-copper text-xs font-bold uppercase mb-1">
                           <Flame className="w-3.5 h-3.5" />
@@ -235,7 +246,8 @@ function LocationDetailPage() {
                   Need a Plumber in {location.name}?
                 </h4>
                 <p className="text-xs text-slate-300 leading-relaxed">
-                  Call Huw Lewis now on 01639 830810 for prompt answers, booking dates, and emergency assistance.
+                  Call Huw Lewis now on 01639 830810 for prompt answers, booking dates, and
+                  emergency assistance.
                 </p>
                 <a
                   href={`tel:${BUSINESS.phone}`}
