@@ -1,0 +1,294 @@
+import { createFileRoute, notFound } from "@tanstack/react-router";
+import { SERVICES, BUSINESS, REAL_IMAGES } from "@/lib/business-data";
+import { Link } from "@tanstack/react-router";
+import { ShieldCheck, CheckCircle2, Phone, HelpCircle, ArrowRight, MapPin } from "lucide-react";
+
+export const Route = createFileRoute("/services/$serviceSlug")({
+  loader: ({ params }) => {
+    const service = SERVICES.find((s) => s.slug === params.serviceSlug);
+    if (!service) {
+      throw notFound();
+    }
+    return { service };
+  },
+  head: ({ loaderData }) => {
+    if (!loaderData?.service) {
+      return {
+        meta: [
+          { title: "Service Not Found | L H Plumbing & Heating" },
+          { name: "description", content: "The requested plumbing or heating service could not be found." },
+        ],
+      };
+    }
+    const { service } = loaderData;
+    return {
+      meta: [
+        { title: `${service.name} | L H Plumbing & Heating Swansea & Neath` },
+        {
+          name: "description",
+          content: `${service.shortDesc} Reliable, certified Gas Safe local service covering Swansea, Neath, Port Talbot & Ammanford. Call 01639 830810.`,
+        },
+        { property: "og:title", content: `${service.name} | L H Plumbing & Heating` },
+        {
+          property: "og:description",
+          content: `${service.shortDesc} Qualified local engineers, transparent rates, prompt South Wales callouts.`,
+        },
+        { property: "og:image", content: service.primaryImage },
+        { name: "twitter:image", content: service.primaryImage },
+      ],
+    };
+  },
+  component: ServiceDetailPage,
+});
+
+function ServiceDetailPage() {
+  const { service } = Route.useLoaderData();
+
+  return (
+    <div className="bg-background">
+      {/* Service Header / Hero */}
+      <section className="bg-navy-dark text-white py-14 sm:py-20 border-b border-navy">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center gap-2 text-xs font-semibold text-amber-300 uppercase tracking-wider mb-3">
+            <Link to="/" className="hover:underline text-slate-300">
+              Home
+            </Link>
+            <span>/</span>
+            <span>Services</span>
+            <span>/</span>
+            <span className="text-amber-300">{service.name}</span>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div className="lg:col-span-7 space-y-5">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-navy text-xs font-bold text-amber-300 border border-slate-700">
+                <ShieldCheck className="w-4 h-4 text-copper" />
+                <span>{BUSINESS.gasSafeNumber} • Local South Wales Engineers</span>
+              </div>
+
+              <h1 className="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-white leading-tight">
+                {service.name}
+              </h1>
+
+              <p className="text-base sm:text-lg text-slate-300 leading-relaxed font-normal">
+                {service.shortDesc}
+              </p>
+
+              {service.pricingNote && (
+                <div className="p-4 bg-navy border-l-4 border-copper text-xs sm:text-sm text-slate-200 font-medium">
+                  <strong>Pricing Guidance:</strong> {service.pricingNote}
+                </div>
+              )}
+
+              <div className="pt-2 flex flex-wrap gap-4 items-center">
+                <a
+                  href={`tel:${BUSINESS.phone}`}
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded bg-primary text-primary-foreground font-bold text-xs uppercase tracking-wider hover:bg-primary/90 transition-all shadow-md"
+                >
+                  <Phone className="w-4 h-4" />
+                  <span>Call {BUSINESS.phoneDisplay}</span>
+                </a>
+                <Link
+                  to="/contact"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded bg-card text-foreground font-bold text-xs uppercase tracking-wider hover:bg-secondary transition-all"
+                >
+                  <span>Request Written Quote</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5">
+              <div className="relative border-4 border-slate-800 bg-black/40 overflow-hidden shadow-2xl">
+                <img
+                  src={service.primaryImage}
+                  alt={`${service.name} showcase work`}
+                  className="w-full h-80 sm:h-96 object-cover object-center"
+                />
+                <div className="absolute bottom-0 inset-x-0 bg-navy-dark/95 border-t border-slate-800 p-3 text-center text-xs font-semibold text-slate-300">
+                  Real project photograph from L H Plumbing & Heating
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Main Content & Scope */}
+      <section className="py-16 sm:py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+            {/* Left Content */}
+            <div className="lg:col-span-8 space-y-10">
+              <div className="space-y-4">
+                <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-foreground tracking-tight">
+                  Comprehensive Workmanship & What We Provide
+                </h2>
+                <p className="text-base text-muted-foreground leading-relaxed whitespace-pre-line">
+                  {service.fullDesc}
+                </p>
+              </div>
+
+              {/* Scope Checklist */}
+              <div className="bg-card border border-border p-6 sm:p-8 space-y-6">
+                <h3 className="font-display font-bold text-lg text-foreground uppercase tracking-wide">
+                  What This Service Includes:
+                </h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {service.features.map((feature, idx) => (
+                    <div
+                      key={idx}
+                      className="flex items-start gap-3 p-3 bg-secondary/50 border border-border text-xs sm:text-sm font-semibold text-foreground"
+                    >
+                      <CheckCircle2 className="w-4 h-4 text-copper shrink-0 mt-0.5" />
+                      <span>{feature}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Real Project Gallery / Proof */}
+              <div className="space-y-4">
+                <h3 className="font-display font-bold text-xl text-foreground">
+                  Genuine Finished Installation Standards
+                </h3>
+                <p className="text-xs sm:text-sm text-muted-foreground">
+                  We take immense pride in straight grout lines, precision plumbing joints, and respectful work in your home.
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+                  <div className="border border-border bg-card p-2">
+                    <img
+                      src={REAL_IMAGES.bathroomTiled1}
+                      alt="Full bathroom tiling installation"
+                      className="w-full h-52 object-cover"
+                    />
+                    <div className="text-[11px] font-bold text-foreground mt-2">
+                      Full Height Stone Wall Tiling & Bath Fitting
+                    </div>
+                  </div>
+                  <div className="border border-border bg-card p-2">
+                    <img
+                      src={REAL_IMAGES.bathroomTiled2}
+                      alt="Bathroom suite and WC installation"
+                      className="w-full h-52 object-cover"
+                    />
+                    <div className="text-[11px] font-bold text-foreground mt-2">
+                      Precision Sanitaryware & Natural Stone Finish
+                    </div>
+                  </div>
+                  <div className="border border-border bg-card p-2">
+                    <img
+                      src={REAL_IMAGES.bathroomProgress}
+                      alt="Plumbing pipework prep under bath"
+                      className="w-full h-52 object-cover"
+                    />
+                    <div className="text-[11px] font-bold text-foreground mt-2">
+                      Robust First-Fix Copper & Drainage Prep
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Dedicated FAQs for this service */}
+              <div className="pt-6 space-y-6">
+                <div className="border-b border-border pb-4">
+                  <div className="inline-flex items-center gap-1.5 text-xs font-bold text-copper uppercase tracking-wider mb-1">
+                    <HelpCircle className="w-4 h-4" />
+                    <span>Frequently Asked Questions</span>
+                  </div>
+                  <h3 className="font-display font-extrabold text-2xl text-foreground tracking-tight">
+                    Questions About {service.name}
+                  </h3>
+                </div>
+
+                <div className="space-y-4">
+                  {service.faqs.map((faq, index) => (
+                    <div
+                      key={index}
+                      className="p-5 sm:p-6 bg-card border border-border shadow-xs space-y-2"
+                    >
+                      <h4 className="font-display font-bold text-base text-foreground flex items-start gap-2">
+                        <span className="text-copper font-mono font-bold">Q{index + 1}.</span>
+                        <span>{faq.q}</span>
+                      </h4>
+                      <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed pl-6">
+                        {faq.a}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Right Sticky Sidebar */}
+            <div className="lg:col-span-4 space-y-6">
+              {/* Callout Box */}
+              <div className="bg-navy text-white p-6 sm:p-7 border border-navy-dark space-y-4">
+                <div className="text-xs font-bold uppercase tracking-wider text-amber-300">
+                  Ready to book or need urgent advice?
+                </div>
+                <h4 className="font-display font-bold text-xl text-white">
+                  Speak Directly With Huw Lewis
+                </h4>
+                <p className="text-xs text-slate-300 leading-relaxed">
+                  Call our local workshop line for fast quotes, emergency repairs, and scheduled boiler or bathroom estimates.
+                </p>
+                <a
+                  href={`tel:${BUSINESS.phone}`}
+                  className="w-full py-3.5 px-4 rounded bg-primary text-primary-foreground font-bold text-xs uppercase tracking-wider text-center flex items-center justify-center gap-2 hover:bg-primary/90 transition-colors shadow-sm"
+                >
+                  <Phone className="w-4 h-4" />
+                  <span>Call {BUSINESS.phoneDisplay}</span>
+                </a>
+                <div className="text-[11px] text-slate-400 text-center">
+                  Based in Cwmllynfell • Covering South Wales
+                </div>
+              </div>
+
+              {/* Other Services Navigation */}
+              <div className="bg-card border border-border p-6 space-y-3">
+                <h4 className="font-display font-bold text-sm uppercase tracking-wider text-foreground">
+                  Our Other Core Services
+                </h4>
+                <div className="space-y-2">
+                  {SERVICES.filter((s) => s.slug !== service.slug).map((other) => (
+                    <Link
+                      key={other.slug}
+                      to="/services/$serviceSlug"
+                      params={{ serviceSlug: other.slug }}
+                      className="block p-3 rounded border border-border hover:bg-secondary hover:border-primary transition-all text-xs font-semibold text-foreground group"
+                    >
+                      <div className="flex items-center justify-between">
+                        <span>{other.name}</span>
+                        <ArrowRight className="w-3.5 h-3.5 text-muted-foreground group-hover:text-primary transition-colors" />
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+
+              {/* Local Area Service List */}
+              <div className="bg-card border border-border p-6 space-y-3">
+                <h4 className="font-display font-bold text-sm uppercase tracking-wider text-foreground flex items-center gap-1.5">
+                  <MapPin className="w-4 h-4 text-copper" />
+                  <span>Areas We Cover</span>
+                </h4>
+                <p className="text-xs text-muted-foreground">
+                  We provide {service.name.toLowerCase()} across:
+                </p>
+                <div className="flex flex-wrap gap-1.5 text-[11px]">
+                  <span className="px-2 py-1 bg-secondary text-foreground font-medium border border-border">Cwmllynfell (SA9)</span>
+                  <span className="px-2 py-1 bg-secondary text-foreground font-medium border border-border">Ystradgynlais</span>
+                  <span className="px-2 py-1 bg-secondary text-foreground font-medium border border-border">Swansea (SA1-SA7)</span>
+                  <span className="px-2 py-1 bg-secondary text-foreground font-medium border border-border">Neath (SA10-SA11)</span>
+                  <span className="px-2 py-1 bg-secondary text-foreground font-medium border border-border">Port Talbot</span>
+                  <span className="px-2 py-1 bg-secondary text-foreground font-medium border border-border">Ammanford (SA18)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
