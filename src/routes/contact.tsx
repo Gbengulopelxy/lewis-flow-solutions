@@ -2,6 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { ShieldCheck, Phone, Mail, MapPin, Clock, Send, CheckCircle2, Flame } from "lucide-react";
 import { BUSINESS, SERVICES, LOCATIONS } from "@/lib/business-data";
+import { sendEnquiryEmail } from "@/lib/enquiry.functions";
+import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/contact")({
@@ -25,8 +27,10 @@ export const Route = createFileRoute("/contact")({
 });
 
 function ContactPage() {
+  const sendEmail = useServerFn(sendEnquiryEmail);
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
@@ -37,15 +41,28 @@ function ContactPage() {
     message: "",
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setSubmitError(null);
 
-    setTimeout(() => {
+    try {
+      const result = await sendEmail({ data: formData });
+      if (result.ok) {
+        setSubmitted(true);
+        toast.success("Thank you! Your quote enquiry has been sent to Huw Lewis.");
+      } else {
+        setSubmitError(
+          result.error || "Sorry, we couldn't send your enquiry. Please call us instead.",
+        );
+        toast.error("Could not send enquiry. Please call us on 01639 830810.");
+      }
+    } catch {
+      setSubmitError("Sorry, something went wrong. Please call us on 01639 830810.");
+      toast.error("Could not send enquiry. Please call us on 01639 830810.");
+    } finally {
       setIsSubmitting(false);
-      setSubmitted(true);
-      toast.success("Thank you! Your quote enquiry has been sent to Huw Lewis.");
-    }, 600);
+    }
   };
 
   return (
@@ -369,6 +386,12 @@ function ContactPage() {
                         )}
                       </button>
                     </div>
+
+                    {submitError && (
+                      <div className="p-4 bg-red-50 border border-red-200 text-red-700 text-sm font-medium rounded">
+                        {submitError}
+                      </div>
+                    )}
 
                     <div className="text-center text-sm text-muted-foreground pt-1">
                       No spam guarantee. We only use your contact information to reply to your
