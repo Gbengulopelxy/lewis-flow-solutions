@@ -68,7 +68,7 @@ function ServicesIndexPage() {
       </section>
 
       {/* Services grouped by category */}
-      <section className="py-16 sm:py-24">
+      <section className="py-16 sm:py-24 bg-section-copper-warm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
           {SERVICE_CATEGORIES.map((category) => {
             const catServices = SERVICES.filter((s) => s.category === category);

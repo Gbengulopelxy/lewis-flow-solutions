@@ -83,6 +83,27 @@
   --copper-dark: oklch(0.42 0.14 42);
   --navy: oklch(0.22 0.04 255);
   --navy-dark: oklch(0.14 0.03 255);
+
+  /* On-brand section background tones — copper-warmed & navy-cooled, never plain white */
+  --section-copper-warm: oklch(0.96 0.028 70);
+  --section-copper-tint: oklch(0.93 0.035 60);
+  --section-navy-soft: oklch(0.94 0.018 250);
+  --section-navy-mid: oklch(0.9 0.025 255);
+  --section-amber-wash: oklch(0.95 0.04 85);
+  --section-sand: oklch(0.95 0.022 75);
+  --section-steel: oklch(0.92 0.015 245);
+  --section-deep-navy: oklch(0.2 0.035 255);
+}
+
+@theme inline {
+  --color-section-copper-warm: var(--section-copper-warm);
+  --color-section-copper-tint: var(--section-copper-tint);
+  --color-section-navy-soft: var(--section-navy-soft);
+  --color-section-navy-mid: var(--section-navy-mid);
+  --color-section-amber-wash: var(--section-amber-wash);
+  --color-section-sand: var(--section-sand);
+  --color-section-steel: var(--section-steel);
+  --color-section-deep-navy: var(--section-deep-navy);
 }
 
 .dark {

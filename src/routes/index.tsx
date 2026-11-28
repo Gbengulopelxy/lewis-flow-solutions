@@ -206,7 +206,7 @@ function HomePage() {
         Clean, confident editorial layout grouped by category.
         NO rows of 3 icon cards!
       */}
-      <section className="py-16 sm:py-24 border-b border-border">
+      <section className="py-16 sm:py-24 bg-section-copper-warm border-b border-copper/20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div className="max-w-2xl space-y-3">
@@ -294,7 +294,7 @@ function HomePage() {
         WORK GALLERY / PROOF SECTION:
         Bold real photography showcasing authentic customer installations
       */}
-      <section className="py-16 sm:py-24 bg-secondary/50 border-b border-border">
+      <section className="py-16 sm:py-24 bg-section-navy-soft border-b border-navy/15">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mb-12 space-y-4">
             <div className="text-sm font-bold uppercase tracking-wider text-copper">
@@ -402,7 +402,7 @@ function HomePage() {
         AREAS COVERED SECTION:
         Dedicated page for each location
       */}
-      <section className="py-16 sm:py-24 border-b border-border">
+      <section className="py-16 sm:py-24 bg-section-amber-wash border-b border-copper/20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mb-12 space-y-4">
             <div className="text-sm font-bold uppercase tracking-wider text-copper">

@@ -132,7 +132,7 @@ function ServiceDetailPage() {
       </section>
 
       {/* Main Content & Scope — lighter background for readability */}
-      <section className="py-16 sm:py-24 bg-background">
+      <section className="py-16 sm:py-24 bg-section-copper-warm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
             {/* Left Content */}
@@ -147,7 +147,7 @@ function ServiceDetailPage() {
               </div>
 
               {/* Scope Checklist */}
-              <div className="bg-card border border-border p-6 sm:p-8 space-y-6">
+              <div className="bg-section-navy-soft border border-navy/15 p-6 sm:p-8 space-y-6">
                 <h3 className="font-display font-bold text-xl text-foreground uppercase tracking-wide">
                   What This Service Includes:
                 </h3>
@@ -165,7 +165,7 @@ function ServiceDetailPage() {
               </div>
 
               {/* Real Project Gallery / Proof */}
-              <div className="space-y-5">
+              <div className="bg-section-amber-wash border border-copper/20 p-6 sm:p-8 space-y-5">
                 <h3 className="font-display font-bold text-2xl text-foreground">
                   Genuine Finished Installation Standards
                 </h3>
