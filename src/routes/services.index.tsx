@@ -147,8 +147,8 @@ function ServicesIndexPage() {
             Not sure which service you need?
           </h2>
           <p className="text-lg text-slate-300 max-w-2xl mx-auto">
-            Call Huw Lewis directly. He will talk you through the right solution for your home and
-            give you honest, transparent advice.
+            Call L H Plumbing & Heating directly. We will talk you through the right solution for
+            your home and give you honest, transparent advice.
           </p>
           <a
             href={`tel:${BUSINESS.phone}`}

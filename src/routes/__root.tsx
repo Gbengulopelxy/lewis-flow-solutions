@@ -35,7 +35,7 @@ function NotFoundComponent() {
             to="/contact"
             className="inline-flex items-center justify-center rounded border border-input bg-card px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-foreground hover:bg-secondary transition-colors"
           >
-            Contact Huw Lewis
+            Contact L H Plumbing & Heating
           </Link>
         </div>
       </div>

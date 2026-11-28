@@ -92,7 +92,7 @@ export function FinishedWorkmanshipSection({
                 </div>
                 <div className="pt-3 border-t border-border flex items-center gap-2 text-xs font-bold text-copper uppercase tracking-wider">
                   <CheckCircle2 className="w-4 h-4" />
-                  <span>Installed & Signed Off by Huw Lewis</span>
+                  <span>Installed & Signed Off by L H Plumbing & Heating</span>
                 </div>
               </div>
             </div>
@@ -173,7 +173,7 @@ export function DedicatedCoverageSection({
               <div className="text-sm font-bold uppercase tracking-wider text-amber-300">
                 Not sure if we cover you?
               </div>
-              <h3 className="font-display font-bold text-2xl text-white">Give Huw a Quick Call</h3>
+              <h3 className="font-display font-bold text-2xl text-white">Give Us a Quick Call</h3>
               <p className="text-sm text-slate-300 leading-relaxed">
                 We regularly accommodate jobs across the valleys and surrounding communities. Call
                 01639 830810 for quick availability.

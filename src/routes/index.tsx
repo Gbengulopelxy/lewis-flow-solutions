@@ -150,7 +150,7 @@ function HomePage() {
                 className="inline-flex items-center gap-2 px-8 py-4 bg-primary text-primary-foreground font-display font-bold text-base uppercase tracking-wider hover:bg-copper-dark transition-all shadow-xl"
               >
                 <Phone className="w-5 h-5" />
-                <span>Call Huw: {BUSINESS.phoneDisplay}</span>
+                <span>Call Us: {BUSINESS.phoneDisplay}</span>
               </a>
               <Link
                 to="/contact"
@@ -305,8 +305,9 @@ function HomePage() {
               Real Work Completed Across South Wales
             </h2>
             <p className="text-base sm:text-lg text-muted-foreground">
-              Take a look at actual projects completed by Huw Lewis, from high-specification natural
-              stone bathroom tiling to first-fix copper plumbing preparations.
+              Take a look at actual projects completed by L H Plumbing & Heating, from
+              high-specification natural stone bathroom tiling to first-fix copper plumbing
+              preparations.
             </p>
           </div>
 
@@ -484,9 +485,7 @@ function HomePage() {
                 <div className="text-sm font-bold uppercase tracking-wider text-amber-300">
                   Not sure if we cover you?
                 </div>
-                <h3 className="font-display font-bold text-2xl text-white">
-                  Give Huw a Quick Call
-                </h3>
+                <h3 className="font-display font-bold text-2xl text-white">Give Us a Quick Call</h3>
                 <p className="text-sm text-slate-300 leading-relaxed">
                   We regularly accommodate jobs across the valleys and surrounding communities. Call
                   01639 830810 for quick availability.
@@ -528,8 +527,8 @@ function HomePage() {
           </h2>
 
           <p className="text-lg sm:text-xl text-slate-300 max-w-2xl mx-auto">
-            Contact Huw Lewis at L H Plumbing & Heating today. Prompt local service, transparent
-            pricing, and guaranteed work.
+            Contact L H Plumbing & Heating today. Prompt local service, transparent pricing, and
+            guaranteed work.
           </p>
 
           <div className="pt-2 flex flex-wrap justify-center gap-4">
@@ -538,7 +537,7 @@ function HomePage() {
               className="inline-flex items-center gap-2 px-8 py-4 bg-primary text-primary-foreground font-display font-bold text-base uppercase tracking-wider hover:bg-copper-dark transition-all shadow-lg"
             >
               <Phone className="w-5 h-5" />
-              <span>Call Huw on {BUSINESS.phoneDisplay}</span>
+              <span>Call {BUSINESS.phoneDisplay}</span>
             </a>
             <Link
               to="/contact"

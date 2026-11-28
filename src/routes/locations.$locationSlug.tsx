@@ -297,8 +297,8 @@ function LocationDetailPage() {
                   Need a Plumber in {location.name}?
                 </h4>
                 <p className="text-base text-slate-300 leading-relaxed">
-                  Call Huw Lewis now on 01639 830810 for prompt answers, booking dates, and
-                  emergency assistance.
+                  Call L H Plumbing & Heating now on 01639 830810 for prompt answers, booking dates,
+                  and emergency assistance.
                 </p>
                 <a
                   href={`tel:${BUSINESS.phone}`}
@@ -338,7 +338,7 @@ function LocationDetailPage() {
       {/* Finished Workmanship Standards Section */}
       <FinishedWorkmanshipSection
         title={`Finished Workmanship Standards in ${location.name}`}
-        subtitle={`Take a look at actual customer projects completed by Huw Lewis for properties across ${location.name} and the South Wales valleys.`}
+        subtitle={`Take a look at actual customer projects completed by L H Plumbing & Heating for properties across ${location.name} and the South Wales valleys.`}
       />
 
       {/* Core Services Section */}
@@ -354,7 +354,7 @@ function LocationDetailPage() {
         faqs={[
           {
             q: `How quickly can you attend an emergency in ${location.name}?`,
-            a: `Because we are based locally in Cwmllynfell, we can reach customers across ${location.name} quickly. Call Huw directly on 01639 830810 for emergency priority assistance.`,
+            a: `Because we are based locally in Cwmllynfell, we can reach customers across ${location.name} quickly. Call us directly on 01639 830810 for emergency priority assistance.`,
           },
           {
             q: `Do you charge travel fees to ${location.name}?`,
@@ -383,7 +383,7 @@ function LocationDetailPage() {
           </div>
 
           <h2 className="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-white max-w-3xl mx-auto leading-tight">
-            Book Huw Lewis for work in {location.name}
+            Book L H Plumbing & Heating for work in {location.name}
           </h2>
 
           <p className="text-lg text-slate-300 max-w-2xl mx-auto">
@@ -397,7 +397,7 @@ function LocationDetailPage() {
               className="inline-flex items-center gap-2 px-8 py-4 bg-primary text-primary-foreground font-display font-bold text-base uppercase tracking-wider hover:bg-copper-dark transition-all shadow-lg"
             >
               <Phone className="w-5 h-5" />
-              <span>Call Huw on {BUSINESS.phoneDisplay}</span>
+              <span>Call {BUSINESS.phoneDisplay}</span>
             </a>
             <Link
               to="/contact"

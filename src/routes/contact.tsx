@@ -13,13 +13,13 @@ export const Route = createFileRoute("/contact")({
       {
         name: "description",
         content:
-          "Contact Huw Lewis at L H Plumbing & Heating for free quotes on boiler installations, bathroom fitting, and emergency plumbing in Swansea, Neath, Ammanford. Call 01639 830810.",
+          "Contact L H Plumbing & Heating for free quotes on boiler installations, bathroom fitting, and emergency plumbing in Swansea, Neath, Ammanford. Call 01639 830810.",
       },
       { property: "og:title", content: "Contact & Free Quote | L H Plumbing & Heating" },
       {
         property: "og:description",
         content:
-          "Request a free quote or call Huw Lewis directly for Gas Safe heating and bathroom renovations across South Wales.",
+          "Request a free quote or call L H Plumbing & Heating directly for Gas Safe heating and bathroom renovations across South Wales.",
       },
     ],
   }),
@@ -50,7 +50,7 @@ function ContactPage() {
       const result = await sendEmail({ data: formData });
       if (result.ok) {
         setSubmitted(true);
-        toast.success("Thank you! Your quote enquiry has been sent to Huw Lewis.");
+        toast.success("Thank you! Your quote enquiry has been sent to L H Plumbing & Heating.");
       } else {
         setSubmitError(
           result.error || "Sorry, we couldn't send your enquiry. Please call us instead.",
@@ -82,7 +82,8 @@ function ContactPage() {
 
             <p className="text-lg sm:text-xl text-slate-300 leading-relaxed">
               Whether you need an urgent boiler repair, are planning a complete stone bathroom
-              refurbishment, or require an annual Gas Safety inspection, contact Huw Lewis today.
+              refurbishment, or require an annual Gas Safety inspection, contact L H Plumbing &
+              Heating today.
             </p>
           </div>
         </div>
@@ -110,7 +111,7 @@ function ContactPage() {
                     <span>{BUSINESS.phoneDisplay}</span>
                   </a>
                   <p className="text-sm text-slate-300 pt-1">
-                    Call Huw directly for prompt answers and emergency callouts.
+                    Call us directly for prompt answers and emergency callouts.
                   </p>
                 </div>
 
@@ -194,8 +195,8 @@ function ContactPage() {
                     Request a Free, No-Obligation Quote
                   </h2>
                   <p className="text-base text-muted-foreground mt-2">
-                    Fill in your details below and Huw Lewis will review your request and get back
-                    to you promptly with pricing advice.
+                    Fill in your details below and our team will review your request and get back to
+                    you promptly with pricing advice.
                   </p>
                 </div>
 
@@ -208,7 +209,7 @@ function ContactPage() {
                       Quote Request Received!
                     </h3>
                     <p className="text-sm text-muted-foreground max-w-md mx-auto">
-                      Thank you for contacting L H Plumbing & Heating. Huw Lewis has received your
+                      Thank you for contacting L H Plumbing & Heating. Our team has received your
                       enquiry and will be in touch shortly.
                     </p>
                     <div className="pt-4">

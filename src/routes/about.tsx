@@ -6,13 +6,13 @@ import { BUSINESS, REAL_IMAGES, SERVICES } from "@/lib/business-data";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About Huw Lewis | L H Plumbing & Heating South Wales" },
+      { title: "About Us | L H Plumbing & Heating South Wales" },
       {
         name: "description",
         content:
-          "Meet Huw Lewis, founder of L H Plumbing & Heating in Cwmllynfell. Fully certified Gas Safe engineer with decades of trusted plumbing, heating, and bathroom fitting experience across Swansea and Neath.",
+          "Meet L H Plumbing & Heating in Cwmllynfell. Fully certified Gas Safe engineers with decades of trusted plumbing, heating, and bathroom fitting experience across Swansea and Neath.",
       },
-      { property: "og:title", content: "About Huw Lewis | L H Plumbing & Heating" },
+      { property: "og:title", content: "About Us | L H Plumbing & Heating" },
       {
         property: "og:description",
         content:
@@ -39,13 +39,13 @@ function AboutPage() {
               </div>
 
               <h1 className="font-display font-extrabold text-4xl sm:text-6xl tracking-tight text-white leading-tight">
-                About Huw Lewis &amp; L H Plumbing &amp; Heating
+                About L H Plumbing &amp; Heating
               </h1>
 
               <p className="text-xl text-slate-300 leading-relaxed font-normal">
-                Known locally across the Swansea Valley as Huw Lewis (H Lewis Plumbing & Heating), L
-                H Plumbing & Heating has built an enduring reputation on straightforward honesty,
-                Gas Safe engineering excellence, and immaculate bathroom tiling.
+                Known locally across the Swansea Valley as Lewis (H Lewis Plumbing & Heating), L H
+                Plumbing & Heating has built an enduring reputation on straightforward honesty, Gas
+                Safe engineering excellence, and immaculate bathroom tiling.
               </p>
 
               <div className="pt-2 flex flex-wrap gap-4 items-center">
@@ -54,7 +54,7 @@ function AboutPage() {
                   className="inline-flex items-center gap-2 px-7 py-4 rounded bg-primary text-primary-foreground font-bold text-base uppercase tracking-wider hover:bg-primary/90 transition-all shadow-md"
                 >
                   <Phone className="w-5 h-5" />
-                  <span>Call Huw Directly: {BUSINESS.phoneDisplay}</span>
+                  <span>Call Us Directly: {BUSINESS.phoneDisplay}</span>
                 </a>
                 <Link
                   to="/contact"
@@ -175,7 +175,7 @@ function AboutPage() {
                       Bespoke Bathroom with Feature Vertical Mosaic &amp; Concealed Mixer
                     </div>
                     <div className="text-[11px] text-muted-foreground">
-                      Installed by Huw Lewis in South Wales
+                      Installed by L H Plumbing & Heating in South Wales
                     </div>
                   </div>
 

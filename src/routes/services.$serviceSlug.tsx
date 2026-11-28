@@ -286,7 +286,7 @@ function ServiceDetailPage() {
                   Ready to book or need urgent advice?
                 </div>
                 <h4 className="font-display font-bold text-2xl text-white">
-                  Speak Directly With Huw Lewis
+                  Speak Directly With L H Plumbing & Heating
                 </h4>
                 <p className="text-base text-slate-300 leading-relaxed">
                   Call our local workshop line for fast quotes, emergency repairs, and scheduled
@@ -352,8 +352,7 @@ function ServiceDetailPage() {
             Ready to book {service.name.toLowerCase()}?
           </h2>
           <p className="text-lg text-slate-300 max-w-2xl mx-auto">
-            Contact Huw Lewis at L H Plumbing & Heating today for prompt local service and
-            transparent pricing.
+            Contact L H Plumbing & Heating today for prompt local service and transparent pricing.
           </p>
           <div className="pt-2 flex flex-wrap justify-center gap-4">
             <a
@@ -361,7 +360,7 @@ function ServiceDetailPage() {
               className="inline-flex items-center gap-2 px-8 py-4 bg-primary text-primary-foreground font-display font-bold text-base uppercase tracking-wider hover:bg-copper-dark transition-all shadow-lg"
             >
               <Phone className="w-5 h-5" />
-              <span>Call Huw on {BUSINESS.phoneDisplay}</span>
+              <span>Call {BUSINESS.phoneDisplay}</span>
             </a>
             <Link
               to="/contact"

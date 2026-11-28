@@ -128,7 +128,7 @@ export function SiteHeader() {
             activeProps={{ className: "text-primary font-bold" }}
             className="hover:text-primary transition-colors py-1"
           >
-            About Huw
+            About Us
           </Link>
 
           <Link
@@ -177,7 +177,7 @@ export function SiteHeader() {
               onClick={() => setMobileMenuOpen(false)}
               className="block px-3 py-2 text-sm font-semibold text-foreground rounded hover:bg-secondary"
             >
-              About Huw Lewis
+              About Us
             </Link>
             <Link
               to="/services"
@@ -296,7 +296,7 @@ export function SiteHeader() {
               className="w-full text-center py-2.5 px-4 text-xs font-bold rounded bg-navy text-white flex items-center justify-center gap-2"
             >
               <Phone className="w-4 h-4 text-copper" />
-              <span>Call Huw: {BUSINESS.phoneDisplay}</span>
+              <span>Call Us: {BUSINESS.phoneDisplay}</span>
             </a>
             <Link
               to="/contact"
@@ -408,7 +408,7 @@ export function SiteFooter() {
             </h3>
             <div className="space-y-3 text-sm text-slate-300">
               <div>
-                <span className="block text-slate-400 text-sm">Call Huw Direct:</span>
+                <span className="block text-slate-400 text-sm">Call Us Direct:</span>
                 <a
                   href={`tel:${BUSINESS.phone}`}
                   className="text-lg font-bold text-white hover:text-amber-300 transition-colors inline-flex items-center gap-1.5 mt-1"
