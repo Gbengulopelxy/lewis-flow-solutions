@@ -328,8 +328,8 @@ function HomePage() {
                     Master Bath Stone Tiling & Concealed Valve
                   </h3>
                   <p className="text-sm text-muted-foreground leading-relaxed mt-2">
-                    Complete strip-out, tanking system, floor-to-ceiling tiling with integrated mosaic
-                    focal feature and chrome shower mixer.
+                    Complete strip-out, tanking system, floor-to-ceiling tiling with integrated
+                    mosaic focal feature and chrome shower mixer.
                   </p>
                 </div>
                 <div className="pt-3 border-t border-border flex items-center gap-2 text-xs font-bold text-copper uppercase tracking-wider">
@@ -384,8 +384,8 @@ function HomePage() {
                     Behind the Walls: Solid Pipework & Waste
                   </h3>
                   <p className="text-sm text-muted-foreground leading-relaxed mt-2">
-                    We don’t cut corners where you can’t see. High-spec copper lines, pressure-tested
-                    joints, and secure waste routing prevent future leaks.
+                    We don’t cut corners where you can’t see. High-spec copper lines,
+                    pressure-tested joints, and secure waste routing prevent future leaks.
                   </p>
                 </div>
                 <div className="pt-3 border-t border-border flex items-center gap-2 text-xs font-bold text-copper uppercase tracking-wider">

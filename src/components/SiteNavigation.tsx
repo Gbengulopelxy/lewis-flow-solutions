@@ -1,10 +1,12 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { Phone, ShieldCheck, Clock, MapPin, Menu, X, Flame } from "lucide-react";
+import { Phone, ShieldCheck, Clock, MapPin, Menu, X, Flame, ChevronDown } from "lucide-react";
 import { BUSINESS, SERVICES, LOCATIONS, REAL_IMAGES } from "@/lib/business-data";
 
 export function SiteHeader() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+  const [mobileLocationsOpen, setMobileLocationsOpen] = useState(false);
 
   return (
     <header className="sticky top-0 z-50 bg-card/95 border-b border-border backdrop-blur-md">
@@ -193,42 +195,99 @@ export function SiteHeader() {
             </Link>
           </div>
 
-          <div>
-            <div className="px-3 text-xs font-bold uppercase tracking-wider text-muted-foreground mb-1">
-              Our Services
-            </div>
-            <div className="space-y-1">
-              {SERVICES.map((s) => (
+          {/* Services Dropdown Button Accordion */}
+          <div className="border border-border/80 rounded-lg overflow-hidden bg-background/60">
+            <button
+              type="button"
+              onClick={() => setMobileServicesOpen((prev) => !prev)}
+              aria-expanded={mobileServicesOpen}
+              className="w-full px-3.5 py-3 flex items-center justify-between text-left hover:bg-secondary/60 transition-colors"
+            >
+              <div className="flex items-center gap-2">
+                <Flame className="w-4 h-4 text-copper" />
+                <span className="text-sm font-bold uppercase tracking-wider text-foreground">
+                  Our Services
+                </span>
+                <span className="text-[11px] font-semibold text-muted-foreground bg-secondary px-2 py-0.5 rounded-full">
+                  {SERVICES.length}
+                </span>
+              </div>
+              <ChevronDown
+                className={`w-4 h-4 text-muted-foreground transition-transform duration-200 ${
+                  mobileServicesOpen ? "rotate-180 text-primary" : ""
+                }`}
+              />
+            </button>
+
+            {mobileServicesOpen && (
+              <div className="border-t border-border/80 bg-card/80 p-2 space-y-1">
                 <Link
-                  key={s.slug}
-                  to="/services/$serviceSlug"
-                  params={{ serviceSlug: s.slug }}
+                  to="/services"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="block px-3 py-1.5 text-xs text-foreground font-medium rounded hover:bg-secondary"
+                  className="block px-3 py-2 text-xs font-bold text-primary uppercase tracking-wider rounded hover:bg-secondary border-b border-border/50 mb-1"
                 >
-                  {s.name}
+                  View All Services Overview →
                 </Link>
-              ))}
-            </div>
+                {SERVICES.map((s) => (
+                  <Link
+                    key={s.slug}
+                    to="/services/$serviceSlug"
+                    params={{ serviceSlug: s.slug }}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="block px-3 py-2 text-xs text-foreground font-medium rounded hover:bg-secondary hover:text-primary transition-colors"
+                  >
+                    <div className="font-semibold">{s.name}</div>
+                    <div className="text-[11px] text-muted-foreground truncate font-normal">
+                      {s.shortDesc}
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            )}
           </div>
 
-          <div>
-            <div className="px-3 text-xs font-bold uppercase tracking-wider text-muted-foreground mb-1">
-              Areas Covered
-            </div>
-            <div className="grid grid-cols-2 gap-1">
-              {LOCATIONS.map((loc) => (
-                <Link
-                  key={loc.slug}
-                  to="/locations/$locationSlug"
-                  params={{ locationSlug: loc.slug }}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block px-3 py-1.5 text-xs text-foreground font-medium rounded hover:bg-secondary"
-                >
-                  {loc.name}
-                </Link>
-              ))}
-            </div>
+          {/* Areas Covered Dropdown Button Accordion */}
+          <div className="border border-border/80 rounded-lg overflow-hidden bg-background/60">
+            <button
+              type="button"
+              onClick={() => setMobileLocationsOpen((prev) => !prev)}
+              aria-expanded={mobileLocationsOpen}
+              className="w-full px-3.5 py-3 flex items-center justify-between text-left hover:bg-secondary/60 transition-colors"
+            >
+              <div className="flex items-center gap-2">
+                <MapPin className="w-4 h-4 text-copper" />
+                <span className="text-sm font-bold uppercase tracking-wider text-foreground">
+                  Areas Covered
+                </span>
+                <span className="text-[11px] font-semibold text-muted-foreground bg-secondary px-2 py-0.5 rounded-full">
+                  {LOCATIONS.length}
+                </span>
+              </div>
+              <ChevronDown
+                className={`w-4 h-4 text-muted-foreground transition-transform duration-200 ${
+                  mobileLocationsOpen ? "rotate-180 text-primary" : ""
+                }`}
+              />
+            </button>
+
+            {mobileLocationsOpen && (
+              <div className="border-t border-border/80 bg-card/80 p-2 space-y-1">
+                {LOCATIONS.map((loc) => (
+                  <Link
+                    key={loc.slug}
+                    to="/locations/$locationSlug"
+                    params={{ locationSlug: loc.slug }}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="block px-3 py-2 text-xs text-foreground font-semibold rounded hover:bg-secondary hover:text-primary transition-colors flex items-center justify-between"
+                  >
+                    <span>{loc.name}</span>
+                    <span className="text-[10px] font-mono text-muted-foreground bg-secondary px-1.5 py-0.5 rounded">
+                      {loc.postcodes[0]}
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            )}
           </div>
 
           <div className="pt-2 border-t border-border flex flex-col gap-2">

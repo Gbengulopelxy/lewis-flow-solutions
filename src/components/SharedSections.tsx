@@ -62,9 +62,7 @@ export function FinishedWorkmanshipSection({
           <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-foreground tracking-tight">
             {title}
           </h2>
-          <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
-            {subtitle}
-          </p>
+          <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">{subtitle}</p>
         </div>
 
         {/* 3 Large, clear image showcase cards — large images, confident typography */}
@@ -90,9 +88,7 @@ export function FinishedWorkmanshipSection({
                   <h3 className="font-display font-extrabold text-xl text-foreground tracking-tight">
                     {work.title}
                   </h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed mt-2">
-                    {work.desc}
-                  </p>
+                  <p className="text-sm text-muted-foreground leading-relaxed mt-2">{work.desc}</p>
                 </div>
                 <div className="pt-3 border-t border-border flex items-center gap-2 text-xs font-bold text-copper uppercase tracking-wider">
                   <CheckCircle2 className="w-4 h-4" />
@@ -128,8 +124,9 @@ export function DedicatedCoverageSection({
             Areas We Cover
           </h2>
           <p className="text-base sm:text-lg text-muted-foreground">
-            Based at 17 Samuels Road in Cwmllynfell (SA9 2GT), we offer fast local dispatch with zero
-            travel surcharges across Swansea, Neath, Port Talbot, Ammanford, and the Upper Swansea Valley.
+            Based at 17 Samuels Road in Cwmllynfell (SA9 2GT), we offer fast local dispatch with
+            zero travel surcharges across Swansea, Neath, Port Talbot, Ammanford, and the Upper
+            Swansea Valley.
           </p>
         </div>
 
@@ -150,9 +147,7 @@ export function DedicatedCoverageSection({
                   </span>
                 </div>
 
-                <h3 className="font-display font-extrabold text-2xl text-foreground">
-                  {loc.name}
-                </h3>
+                <h3 className="font-display font-extrabold text-2xl text-foreground">{loc.name}</h3>
 
                 <p className="text-sm text-muted-foreground line-clamp-3 leading-relaxed">
                   {loc.intro}
@@ -178,9 +173,7 @@ export function DedicatedCoverageSection({
               <div className="text-sm font-bold uppercase tracking-wider text-amber-300">
                 Not sure if we cover you?
               </div>
-              <h3 className="font-display font-bold text-2xl text-white">
-                Give Huw a Quick Call
-              </h3>
+              <h3 className="font-display font-bold text-2xl text-white">Give Huw a Quick Call</h3>
               <p className="text-sm text-slate-300 leading-relaxed">
                 We regularly accommodate jobs across the valleys and surrounding communities. Call
                 01639 830810 for quick availability.
@@ -228,9 +221,7 @@ export function CoreServicesGridSection({
             <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-foreground tracking-tight">
               {title}
             </h2>
-            <p className="text-base sm:text-lg text-muted-foreground">
-              {subtitle}
-            </p>
+            <p className="text-base sm:text-lg text-muted-foreground">{subtitle}</p>
           </div>
           <Link
             to="/services"
@@ -327,9 +318,7 @@ export function GeneralFaqSection({
           <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-foreground tracking-tight">
             {title}
           </h2>
-          <p className="text-base sm:text-lg text-muted-foreground">
-            {subtitle}
-          </p>
+          <p className="text-base sm:text-lg text-muted-foreground">{subtitle}</p>
         </div>
 
         <Accordion type="single" collapsible className="space-y-4">
@@ -341,9 +330,7 @@ export function GeneralFaqSection({
             >
               <AccordionTrigger className="font-display font-bold text-lg sm:text-xl text-foreground hover:no-underline hover:text-primary py-5 text-left">
                 <span className="flex items-start gap-3">
-                  <span className="text-copper font-mono font-bold shrink-0">
-                    Q{index + 1}.
-                  </span>
+                  <span className="text-copper font-mono font-bold shrink-0">Q{index + 1}.</span>
                   <span>{faq.q}</span>
                 </span>
               </AccordionTrigger>

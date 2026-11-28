@@ -310,19 +310,21 @@ function ServiceDetailPage() {
                   Other Popular Services
                 </h4>
                 <div className="space-y-2">
-                  {SERVICES.filter((s) => s.slug !== service.slug).slice(0, 5).map((other) => (
-                    <Link
-                      key={other.slug}
-                      to="/services/$serviceSlug"
-                      params={{ serviceSlug: other.slug }}
-                      className="block p-3 rounded border border-border hover:bg-secondary hover:border-copper transition-all text-sm font-semibold text-foreground group"
-                    >
-                      <div className="flex items-center justify-between">
-                        <span className="truncate">{other.name}</span>
-                        <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors shrink-0 ml-2" />
-                      </div>
-                    </Link>
-                  ))}
+                  {SERVICES.filter((s) => s.slug !== service.slug)
+                    .slice(0, 5)
+                    .map((other) => (
+                      <Link
+                        key={other.slug}
+                        to="/services/$serviceSlug"
+                        params={{ serviceSlug: other.slug }}
+                        className="block p-3 rounded border border-border hover:bg-secondary hover:border-copper transition-all text-sm font-semibold text-foreground group"
+                      >
+                        <div className="flex items-center justify-between">
+                          <span className="truncate">{other.name}</span>
+                          <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors shrink-0 ml-2" />
+                        </div>
+                      </Link>
+                    ))}
                 </div>
               </div>
             </div>
