@@ -77,9 +77,9 @@ function ServiceDetailPage() {
           <div className="absolute inset-0 bg-gradient-to-r from-navy-dark/70 via-navy-dark/40 to-navy-dark/15" />
         </div>
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 w-full">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 w-full flex flex-col items-center text-center">
           {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-sm font-semibold text-amber-300 uppercase tracking-wider mb-6">
+          <div className="flex items-center justify-center gap-2 text-sm font-semibold text-amber-300 uppercase tracking-wider mb-8">
             <Link to="/" className="hover:underline text-slate-300">
               Home
             </Link>
@@ -91,7 +91,7 @@ function ServiceDetailPage() {
             <span className="text-amber-300">{service.name}</span>
           </div>
 
-          <div className="max-w-3xl space-y-6">
+          <div className="max-w-3xl space-y-7 w-full flex flex-col items-center text-center">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded bg-navy text-sm font-bold text-amber-300 border border-slate-700">
               <ShieldCheck className="w-5 h-5 text-copper" />
               <span>{BUSINESS.gasSafeNumber} • Local South Wales Engineers</span>
@@ -106,12 +106,12 @@ function ServiceDetailPage() {
             </p>
 
             {service.pricingNote && (
-              <div className="p-5 bg-navy/90 border-l-4 border-copper text-base text-slate-100 font-medium max-w-xl">
+              <div className="p-5 bg-navy/90 border-l-4 border-copper text-base text-slate-100 font-medium max-w-xl text-left">
                 <strong>Pricing Guidance:</strong> {service.pricingNote}
               </div>
             )}
 
-            <div className="pt-2 flex flex-wrap gap-4 items-center">
+            <div className="pt-2 flex flex-wrap gap-4 items-center justify-center">
               <a
                 href={`tel:${BUSINESS.phone}`}
                 className="inline-flex items-center gap-2 px-7 py-4 rounded bg-primary text-primary-foreground font-bold text-base uppercase tracking-wider hover:bg-copper-dark transition-all shadow-xl"

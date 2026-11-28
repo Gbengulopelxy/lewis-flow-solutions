@@ -124,8 +124,8 @@ function LocationDetailPage() {
         </button>
 
         {/* Hero content */}
-        <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 w-full">
-          <div className="flex items-center gap-2 text-sm font-semibold text-amber-300 uppercase tracking-wider mb-6">
+        <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 w-full flex flex-col items-center text-center">
+          <div className="flex items-center justify-center gap-2 text-sm font-semibold text-amber-300 uppercase tracking-wider mb-8">
             <Link to="/" className="hover:underline text-slate-300">
               Home
             </Link>
@@ -135,7 +135,7 @@ function LocationDetailPage() {
             <span className="text-amber-300">{location.name}</span>
           </div>
 
-          <div className="max-w-3xl space-y-6">
+          <div className="max-w-3xl space-y-7 w-full flex flex-col items-center text-center">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded bg-navy text-sm font-bold text-amber-300 border border-slate-700">
               <MapPin className="w-5 h-5 text-copper" />
               <span>
@@ -155,7 +155,7 @@ function LocationDetailPage() {
               {location.intro}
             </p>
 
-            <div className="pt-2 flex flex-wrap gap-4 items-center">
+            <div className="pt-2 flex flex-wrap gap-4 items-center justify-center">
               <a
                 href={`tel:${BUSINESS.phone}`}
                 className="inline-flex items-center gap-2 px-7 py-4 rounded bg-primary text-primary-foreground font-bold text-base uppercase tracking-wider hover:bg-copper-dark transition-all shadow-xl"

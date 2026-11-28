@@ -126,8 +126,8 @@ function HomePage() {
         </button>
 
         {/* Hero content */}
-        <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full">
-          <div className="max-w-3xl space-y-7">
+        <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full flex flex-col items-center text-center">
+          <div className="max-w-3xl space-y-8 w-full flex flex-col items-center text-center">
             <div className="inline-flex items-center gap-2 px-4 py-2 bg-navy-dark/90 border border-slate-600 text-sm font-bold text-amber-300">
               <ShieldCheck className="w-5 h-5 text-copper" />
               <span>{BUSINESS.gasSafeNumber} • South Wales Specialist</span>
@@ -143,7 +143,7 @@ function HomePage() {
             </p>
 
             {/* Direct Actions */}
-            <div className="pt-2 flex flex-wrap gap-4 items-center">
+            <div className="pt-2 flex flex-wrap gap-4 items-center justify-center">
               <a
                 href={`tel:${BUSINESS.phone}`}
                 className="inline-flex items-center gap-2 px-8 py-4 bg-primary text-primary-foreground font-display font-bold text-base uppercase tracking-wider hover:bg-copper-dark transition-all shadow-xl"
@@ -161,16 +161,16 @@ function HomePage() {
             </div>
 
             {/* Verified Trust Strip */}
-            <div className="pt-8 grid grid-cols-1 sm:grid-cols-3 gap-5 max-w-2xl border-t border-white/20">
-              <div className="space-y-1 pt-4">
+            <div className="pt-10 grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-3xl border-t border-white/20">
+              <div className="space-y-1 pt-5 text-center">
                 <div className="font-bold text-amber-300 text-base">Gas Safe Registered</div>
                 <div className="text-slate-300 text-sm">Domestic Gas Certified</div>
               </div>
-              <div className="space-y-1 pt-4">
+              <div className="space-y-1 pt-5 text-center">
                 <div className="font-bold text-amber-300 text-base">Boilers From £1,600</div>
                 <div className="text-slate-300 text-sm">Baxi & Worcester Bosch</div>
               </div>
-              <div className="space-y-1 pt-4">
+              <div className="space-y-1 pt-5 text-center">
                 <div className="font-bold text-amber-300 text-base">Cwmllynfell Base</div>
                 <div className="text-slate-300 text-sm">Serving South Wales</div>
               </div>
