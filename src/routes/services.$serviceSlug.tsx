@@ -1,5 +1,7 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { SERVICES, BUSINESS, REAL_IMAGES } from "@/lib/business-data";
+import { useState, useEffect } from "react";
+import { SERVICES, BUSINESS } from "@/lib/business-data";
+import { getServiceCarouselImages } from "@/lib/service-carousels";
 import { Link } from "@tanstack/react-router";
 import {
   ShieldCheck,
@@ -7,8 +9,9 @@ import {
   Phone,
   HelpCircle,
   ArrowRight,
-  MapPin,
   Flame,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 import {
   Accordion,
@@ -16,6 +19,11 @@ import {
   AccordionTrigger,
   AccordionContent,
 } from "@/components/ui/accordion";
+import {
+  FinishedWorkmanshipSection,
+  DedicatedCoverageSection,
+  CoreServicesGridSection,
+} from "@/components/SharedSections";
 
 export const Route = createFileRoute("/services/$serviceSlug")({
   loader: ({ params }) => {
@@ -60,26 +68,88 @@ export const Route = createFileRoute("/services/$serviceSlug")({
 
 function ServiceDetailPage() {
   const { service } = Route.useLoaderData();
+  const carouselImages = getServiceCarouselImages(service.slug, service.primaryImage);
+  const [currentSlide, setCurrentSlide] = useState(0);
+
+  // 4-second automatic carousel cycling for 5 images matching the service
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % carouselImages.length);
+    }, 4000);
+    return () => clearInterval(timer);
+  }, [carouselImages.length]);
+
+  const nextSlide = () => {
+    setCurrentSlide((prev) => (prev + 1) % carouselImages.length);
+  };
+
+  const prevSlide = () => {
+    setCurrentSlide((prev) => (prev - 1 + carouselImages.length) % carouselImages.length);
+  };
 
   return (
     <div className="bg-navy-dark">
-      {/* Service Header / Hero — full-bleed background image */}
-      <section className="relative min-h-[68vh] flex items-center overflow-hidden bg-navy-dark">
-        {/* Full-bleed background image */}
+      {/*
+        SERVICE HERO:
+        5-image auto-sliding carousel (every 4s) matching this specific service.
+        Big bold centered typography with bright clear photography.
+      */}
+      <section className="relative min-h-[72vh] flex items-center overflow-hidden bg-navy-dark">
+        {/* Full-bleed background carousel images */}
         <div className="absolute inset-0">
-          <img
-            src={service.primaryImage}
-            alt={`${service.name} showcase work by L H Plumbing & Heating`}
-            className="w-full h-full object-cover object-center"
-          />
-          {/* Lighter overlays for brightness while keeping text legible — no glass */}
-          <div className="absolute inset-0 bg-navy-dark/45" />
-          <div className="absolute inset-0 bg-gradient-to-r from-navy-dark/70 via-navy-dark/40 to-navy-dark/15" />
+          {carouselImages.map((imgUrl, index) => (
+            <div
+              key={index}
+              className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
+                index === currentSlide ? "opacity-100" : "opacity-0"
+              }`}
+            >
+              <img
+                src={imgUrl}
+                alt={`${service.name} project ${index + 1}`}
+                className="w-full h-full object-cover object-center"
+              />
+              {/* Lighter overlays for brightness while keeping text legible — no glass */}
+              <div className="absolute inset-0 bg-navy-dark/45" />
+              <div className="absolute inset-0 bg-gradient-to-r from-navy-dark/70 via-navy-dark/40 to-navy-dark/20" />
+            </div>
+          ))}
         </div>
+
+        {/* Slide progress ticks at top */}
+        <div className="absolute top-0 inset-x-0 z-30 flex h-1.5">
+          {carouselImages.map((_, idx) => (
+            <button
+              key={idx}
+              type="button"
+              onClick={() => setCurrentSlide(idx)}
+              aria-label={`Go to slide ${idx + 1}`}
+              className={`flex-1 transition-all duration-300 ${
+                idx === currentSlide ? "bg-copper" : "bg-white/20 hover:bg-white/40"
+              }`}
+            />
+          ))}
+        </div>
+
+        {/* Carousel arrows */}
+        <button
+          onClick={prevSlide}
+          aria-label="Previous slide"
+          className="hidden sm:flex absolute left-4 top-1/2 -translate-y-1/2 z-30 w-11 h-11 items-center justify-center bg-navy-dark/70 border border-slate-600 text-white hover:bg-copper hover:border-copper transition-colors"
+        >
+          <ChevronLeft className="w-6 h-6" />
+        </button>
+        <button
+          onClick={nextSlide}
+          aria-label="Next slide"
+          className="hidden sm:flex absolute right-4 top-1/2 -translate-y-1/2 z-30 w-11 h-11 items-center justify-center bg-navy-dark/70 border border-slate-600 text-white hover:bg-copper hover:border-copper transition-colors"
+        >
+          <ChevronRight className="w-6 h-6" />
+        </button>
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 w-full flex flex-col items-center text-center">
           {/* Breadcrumb */}
-          <div className="flex items-center justify-center gap-2 text-sm font-semibold text-amber-300 uppercase tracking-wider mb-8">
+          <div className="flex items-center justify-center gap-2 text-sm font-semibold text-amber-300 uppercase tracking-wider mb-6">
             <Link to="/" className="hover:underline text-slate-300">
               Home
             </Link>
@@ -114,14 +184,14 @@ function ServiceDetailPage() {
             <div className="pt-2 flex flex-wrap gap-4 items-center justify-center">
               <a
                 href={`tel:${BUSINESS.phone}`}
-                className="inline-flex items-center gap-2 px-7 py-4 rounded bg-primary text-primary-foreground font-bold text-base uppercase tracking-wider hover:bg-copper-dark transition-all shadow-xl"
+                className="inline-flex items-center gap-2 px-8 py-4 rounded bg-primary text-primary-foreground font-bold text-base uppercase tracking-wider hover:bg-copper-dark transition-all shadow-xl"
               >
                 <Phone className="w-5 h-5" />
                 <span>Call {BUSINESS.phoneDisplay}</span>
               </a>
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 px-7 py-4 rounded bg-card text-foreground font-bold text-base uppercase tracking-wider hover:bg-secondary transition-all shadow-xl"
+                className="inline-flex items-center gap-2 px-8 py-4 rounded bg-card text-foreground font-bold text-base uppercase tracking-wider hover:bg-secondary transition-all shadow-xl"
               >
                 <span>Request Written Quote</span>
                 <ArrowRight className="w-5 h-5" />
@@ -129,9 +199,14 @@ function ServiceDetailPage() {
             </div>
           </div>
         </div>
+
+        {/* Active slide counter */}
+        <div className="absolute bottom-2 right-4 z-20 px-3 py-1 bg-navy-dark/80 text-xs font-mono font-bold text-slate-300 border border-slate-700">
+          Photo {currentSlide + 1} of {carouselImages.length}
+        </div>
       </section>
 
-      {/* Main Content & Scope — lighter background for readability */}
+      {/* Main Content & Scope */}
       <section className="py-16 sm:py-24 bg-section-copper-warm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
@@ -161,49 +236,6 @@ function ServiceDetailPage() {
                       <span>{feature}</span>
                     </div>
                   ))}
-                </div>
-              </div>
-
-              {/* Real Project Gallery / Proof */}
-              <div className="bg-section-amber-wash border border-copper/20 p-6 sm:p-8 space-y-5">
-                <h3 className="font-display font-bold text-2xl text-foreground">
-                  Genuine Finished Installation Standards
-                </h3>
-                <p className="text-base text-muted-foreground">
-                  We take immense pride in straight grout lines, precision plumbing joints, and
-                  respectful work in your home.
-                </p>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-                  <div className="border border-border bg-card p-2">
-                    <img
-                      src={REAL_IMAGES.bathroomTiled1}
-                      alt="Full bathroom tiling installation"
-                      className="w-full h-52 object-cover"
-                    />
-                    <div className="text-sm font-bold text-foreground mt-2">
-                      Full Height Stone Wall Tiling & Bath Fitting
-                    </div>
-                  </div>
-                  <div className="border border-border bg-card p-2">
-                    <img
-                      src={REAL_IMAGES.bathroomTiled2}
-                      alt="Bathroom suite and WC installation"
-                      className="w-full h-52 object-cover"
-                    />
-                    <div className="text-sm font-bold text-foreground mt-2">
-                      Precision Sanitaryware & Natural Stone Finish
-                    </div>
-                  </div>
-                  <div className="border border-border bg-card p-2">
-                    <img
-                      src={REAL_IMAGES.bathroomProgress}
-                      alt="Plumbing pipework prep under bath"
-                      className="w-full h-52 object-cover"
-                    />
-                    <div className="text-sm font-bold text-foreground mt-2">
-                      Robust First-Fix Copper & Drainage Prep
-                    </div>
-                  </div>
                 </div>
               </div>
 
@@ -262,7 +294,7 @@ function ServiceDetailPage() {
                 </p>
                 <a
                   href={`tel:${BUSINESS.phone}`}
-                  className="w-full py-3.5 px-4 rounded bg-primary text-primary-foreground font-bold text-base uppercase tracking-wider text-center flex items-center justify-center gap-2 hover:bg-primary/90 transition-colors shadow-sm"
+                  className="w-full py-3.5 px-4 rounded bg-primary text-primary-foreground font-bold text-base uppercase tracking-wider text-center flex items-center justify-center gap-2 hover:bg-copper-dark transition-colors shadow-sm"
                 >
                   <Phone className="w-5 h-5" />
                   <span>Call {BUSINESS.phoneDisplay}</span>
@@ -272,62 +304,40 @@ function ServiceDetailPage() {
                 </div>
               </div>
 
-              {/* Other Services Navigation */}
+              {/* Quick links to top other services */}
               <div className="bg-card border border-border p-6 space-y-4">
                 <h4 className="font-display font-bold text-base uppercase tracking-wider text-foreground">
-                  Our Other Core Services
+                  Other Popular Services
                 </h4>
                 <div className="space-y-2">
-                  {SERVICES.filter((s) => s.slug !== service.slug).map((other) => (
+                  {SERVICES.filter((s) => s.slug !== service.slug).slice(0, 5).map((other) => (
                     <Link
                       key={other.slug}
                       to="/services/$serviceSlug"
                       params={{ serviceSlug: other.slug }}
-                      className="block p-3.5 rounded border border-border hover:bg-secondary hover:border-primary transition-all text-base font-semibold text-foreground group"
+                      className="block p-3 rounded border border-border hover:bg-secondary hover:border-copper transition-all text-sm font-semibold text-foreground group"
                     >
                       <div className="flex items-center justify-between">
-                        <span>{other.name}</span>
-                        <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
+                        <span className="truncate">{other.name}</span>
+                        <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors shrink-0 ml-2" />
                       </div>
                     </Link>
                   ))}
-                </div>
-              </div>
-
-              {/* Local Area Service List */}
-              <div className="bg-card border border-border p-6 space-y-4">
-                <h4 className="font-display font-bold text-base uppercase tracking-wider text-foreground flex items-center gap-2">
-                  <MapPin className="w-5 h-5 text-copper" />
-                  <span>Areas We Cover</span>
-                </h4>
-                <p className="text-base text-muted-foreground">
-                  We provide {service.name.toLowerCase()} across:
-                </p>
-                <div className="flex flex-wrap gap-2 text-sm">
-                  <span className="px-3 py-1.5 bg-secondary text-foreground font-medium border border-border">
-                    Cwmllynfell (SA9)
-                  </span>
-                  <span className="px-3 py-1.5 bg-secondary text-foreground font-medium border border-border">
-                    Ystradgynlais
-                  </span>
-                  <span className="px-3 py-1.5 bg-secondary text-foreground font-medium border border-border">
-                    Swansea (SA1-SA7)
-                  </span>
-                  <span className="px-3 py-1.5 bg-secondary text-foreground font-medium border border-border">
-                    Neath (SA10-SA11)
-                  </span>
-                  <span className="px-3 py-1.5 bg-secondary text-foreground font-medium border border-border">
-                    Port Talbot
-                  </span>
-                  <span className="px-3 py-1.5 bg-secondary text-foreground font-medium border border-border">
-                    Ammanford (SA18)
-                  </span>
                 </div>
               </div>
             </div>
           </div>
         </div>
       </section>
+
+      {/* Finished Workmanship Standards Section (large photos) */}
+      <FinishedWorkmanshipSection />
+
+      {/* Other Core Services Section */}
+      <CoreServicesGridSection currentServiceSlug={service.slug} />
+
+      {/* Dedicated Areas Covered Section */}
+      <DedicatedCoverageSection />
 
       {/* Final CTA band */}
       <section className="bg-navy-dark text-white py-16 sm:py-20 border-t border-navy">

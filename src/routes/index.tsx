@@ -10,6 +10,7 @@ import {
   MapPin,
   Flame,
 } from "lucide-react";
+import { GeneralFaqSection } from "@/components/SharedSections";
 import {
   BUSINESS,
   SERVICES,
@@ -309,68 +310,88 @@ function HomePage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-card border-2 border-border p-4 space-y-4">
-              <div className="overflow-hidden border border-border h-72">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="bg-card border-2 border-border overflow-hidden flex flex-col hover:border-copper transition-colors shadow-sm">
+              <div className="relative h-80 sm:h-96 w-full overflow-hidden bg-slate-100">
                 <img
                   src={REAL_IMAGES.bathroomTiled1}
                   alt="Full stone bathroom with vertical mosaic band"
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
                 />
-              </div>
-              <div className="space-y-2">
-                <div className="text-sm font-bold uppercase text-copper">
+                <div className="absolute top-3 left-3 px-3 py-1 bg-navy text-white text-xs font-bold uppercase tracking-wider">
                   Cwmllynfell Installation
                 </div>
-                <h4 className="font-display font-bold text-lg text-foreground">
-                  Master Bath Stone Tiling & Concealed Valve
-                </h4>
-                <p className="text-sm text-muted-foreground">
-                  Complete strip-out, tanking system, floor-to-ceiling tiling with integrated mosaic
-                  focal feature and chrome shower mixer.
-                </p>
+              </div>
+              <div className="p-6 space-y-3 flex-1 flex flex-col justify-between">
+                <div>
+                  <h3 className="font-display font-extrabold text-xl text-foreground tracking-tight">
+                    Master Bath Stone Tiling & Concealed Valve
+                  </h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed mt-2">
+                    Complete strip-out, tanking system, floor-to-ceiling tiling with integrated mosaic
+                    focal feature and chrome shower mixer.
+                  </p>
+                </div>
+                <div className="pt-3 border-t border-border flex items-center gap-2 text-xs font-bold text-copper uppercase tracking-wider">
+                  <CheckCircle2 className="w-4 h-4" />
+                  <span>Finished & Signed Off</span>
+                </div>
               </div>
             </div>
 
-            <div className="bg-card border-2 border-border p-4 space-y-4">
-              <div className="overflow-hidden border border-border h-72">
+            <div className="bg-card border-2 border-border overflow-hidden flex flex-col hover:border-copper transition-colors shadow-sm">
+              <div className="relative h-80 sm:h-96 w-full overflow-hidden bg-slate-100">
                 <img
                   src={REAL_IMAGES.bathroomTiled2}
                   alt="Modern WC and sink suite with tiled finish"
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
                 />
-              </div>
-              <div className="space-y-2">
-                <div className="text-sm font-bold uppercase text-copper">
+                <div className="absolute top-3 left-3 px-3 py-1 bg-navy text-white text-xs font-bold uppercase tracking-wider">
                   Swansea Valley Project
                 </div>
-                <h4 className="font-display font-bold text-lg text-foreground">
-                  Complete Bathroom Suite & Neutral Stone Tiling
-                </h4>
-                <p className="text-sm text-muted-foreground">
-                  Close-coupled dual-flush toilet, fitted bath surround, and precision cut stone
-                  tiles around all window reveals and architraves.
-                </p>
+              </div>
+              <div className="p-6 space-y-3 flex-1 flex flex-col justify-between">
+                <div>
+                  <h3 className="font-display font-extrabold text-xl text-foreground tracking-tight">
+                    Complete Bathroom Suite & Neutral Stone Tiling
+                  </h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed mt-2">
+                    Close-coupled dual-flush toilet, fitted bath surround, and precision cut stone
+                    tiles around all window reveals and architraves.
+                  </p>
+                </div>
+                <div className="pt-3 border-t border-border flex items-center gap-2 text-xs font-bold text-copper uppercase tracking-wider">
+                  <CheckCircle2 className="w-4 h-4" />
+                  <span>Finished & Signed Off</span>
+                </div>
               </div>
             </div>
 
-            <div className="bg-card border-2 border-border p-4 space-y-4">
-              <div className="overflow-hidden border border-border h-72">
+            <div className="bg-card border-2 border-border overflow-hidden flex flex-col hover:border-copper transition-colors shadow-sm">
+              <div className="relative h-80 sm:h-96 w-full overflow-hidden bg-slate-100">
                 <img
                   src={REAL_IMAGES.bathroomProgress}
                   alt="Pipework and plumbing layout under bath"
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
                 />
+                <div className="absolute top-3 left-3 px-3 py-1 bg-navy text-white text-xs font-bold uppercase tracking-wider">
+                  First-Fix Engineering
+                </div>
               </div>
-              <div className="space-y-2">
-                <div className="text-sm font-bold uppercase text-copper">First-Fix Engineering</div>
-                <h4 className="font-display font-bold text-lg text-foreground">
-                  Behind the Walls: Solid Pipework & Waste
-                </h4>
-                <p className="text-sm text-muted-foreground">
-                  We don’t cut corners where you can’t see. High-spec copper lines, pressure-tested
-                  joints, and secure waste routing prevent future leaks.
-                </p>
+              <div className="p-6 space-y-3 flex-1 flex flex-col justify-between">
+                <div>
+                  <h3 className="font-display font-extrabold text-xl text-foreground tracking-tight">
+                    Behind the Walls: Solid Pipework & Waste
+                  </h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed mt-2">
+                    We don’t cut corners where you can’t see. High-spec copper lines, pressure-tested
+                    joints, and secure waste routing prevent future leaks.
+                  </p>
+                </div>
+                <div className="pt-3 border-t border-border flex items-center gap-2 text-xs font-bold text-copper uppercase tracking-wider">
+                  <CheckCircle2 className="w-4 h-4" />
+                  <span>Pressure Tested 100%</span>
+                </div>
               </div>
             </div>
           </div>
@@ -485,6 +506,12 @@ function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Dedicated FAQ Section on Homepage */}
+      <GeneralFaqSection
+        title="Frequently Asked Questions"
+        subtitle="Clear answers about our boiler installations from £1,600, bathroom renovations, and emergency response across South Wales."
+      />
 
       {/*
         FINAL CTA BANNER

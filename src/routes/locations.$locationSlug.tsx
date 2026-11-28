@@ -12,6 +12,12 @@ import {
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
+import {
+  FinishedWorkmanshipSection,
+  DedicatedCoverageSection,
+  CoreServicesGridSection,
+  GeneralFaqSection,
+} from "@/components/SharedSections";
 
 export const Route = createFileRoute("/locations/$locationSlug")({
   loader: ({ params }) => {
@@ -325,6 +331,81 @@ function LocationDetailPage() {
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Finished Workmanship Standards Section */}
+      <FinishedWorkmanshipSection
+        title={`Finished Workmanship Standards in ${location.name}`}
+        subtitle={`Take a look at actual customer projects completed by Huw Lewis for properties across ${location.name} and the South Wales valleys.`}
+      />
+
+      {/* Core Services Section */}
+      <CoreServicesGridSection
+        title={`Plumbing & Heating Services Available in ${location.name}`}
+        subtitle={`Every service is backed by accredited Gas Safe training, guaranteed workmanship, and local dispatch to ${location.name}.`}
+      />
+
+      {/* Frequently Asked Questions Section */}
+      <GeneralFaqSection
+        title={`Frequently Asked Questions for ${location.name}`}
+        subtitle={`Common questions from homeowners and landlords in ${location.name} (${location.postcodes.join(", ")})`}
+        faqs={[
+          {
+            q: `How quickly can you attend an emergency in ${location.name}?`,
+            a: `Because we are based locally in Cwmllynfell, we can reach customers across ${location.name} quickly. Call Huw directly on 01639 830810 for emergency priority assistance.`,
+          },
+          {
+            q: `Do you charge travel fees to ${location.name}?`,
+            a: `No. ${location.name} is in our core South Wales coverage area. We do not charge travel surcharges or inflated valley callout rates.`,
+          },
+          {
+            q: `Can you supply and install a new boiler in ${location.name}?`,
+            a: `Yes, we install energy-efficient combi boilers from £1,600 across ${location.name}, complete with manufacturer warranties of up to 10 years and full Gas Safe benchmark registration.`,
+          },
+          {
+            q: `Do you fit complete bathrooms and wetrooms in ${location.name}?`,
+            a: `Yes, from full rip-out to high-specification stone tiling and precision sanitaryware fitting, we manage the entire bathroom installation from start to finish.`,
+          },
+        ]}
+      />
+
+      {/* Other Areas Covered Section */}
+      <DedicatedCoverageSection currentLocationSlug={location.slug} />
+
+      {/* Final Local CTA */}
+      <section className="bg-navy-dark text-white py-16 sm:py-20 border-t border-navy">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-navy text-sm font-bold text-amber-300 border border-slate-700">
+            <Flame className="w-4 h-4 text-copper" />
+            <span>Gas Safe Registered • Free Estimates for {location.name}</span>
+          </div>
+
+          <h2 className="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-white max-w-3xl mx-auto leading-tight">
+            Book Huw Lewis for work in {location.name}
+          </h2>
+
+          <p className="text-lg text-slate-300 max-w-2xl mx-auto">
+            Get an honest, written quotation for your boiler replacement, bathroom renovation, or
+            plumbing repair with no obligation.
+          </p>
+
+          <div className="pt-2 flex flex-wrap justify-center gap-4">
+            <a
+              href={`tel:${BUSINESS.phone}`}
+              className="inline-flex items-center gap-2 px-8 py-4 bg-primary text-primary-foreground font-display font-bold text-base uppercase tracking-wider hover:bg-copper-dark transition-all shadow-lg"
+            >
+              <Phone className="w-5 h-5" />
+              <span>Call Huw on {BUSINESS.phoneDisplay}</span>
+            </a>
+            <Link
+              to="/contact"
+              className="inline-flex items-center gap-2 px-8 py-4 bg-card text-foreground font-display font-bold text-base uppercase tracking-wider hover:bg-secondary transition-all"
+            >
+              <span>Request Free Estimate</span>
+              <ArrowRight className="w-5 h-5" />
+            </Link>
           </div>
         </div>
       </section>

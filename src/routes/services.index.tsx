@@ -1,6 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Phone, ArrowRight, Flame, ShieldCheck, CheckCircle2 } from "lucide-react";
 import { BUSINESS, SERVICES, SERVICE_CATEGORIES } from "@/lib/business-data";
+import {
+  FinishedWorkmanshipSection,
+  DedicatedCoverageSection,
+  GeneralFaqSection,
+} from "@/components/SharedSections";
 
 export const Route = createFileRoute("/services/")({
   head: () => ({
@@ -122,6 +127,18 @@ function ServicesIndexPage() {
           })}
         </div>
       </section>
+
+      {/* Finished Workmanship Standards Section */}
+      <FinishedWorkmanshipSection />
+
+      {/* Dedicated FAQs Section */}
+      <GeneralFaqSection
+        title="Plumbing, Heating & Bathroom FAQs"
+        subtitle="Common questions answered by our certified Gas Safe registered engineers."
+      />
+
+      {/* Dedicated Areas Covered Section */}
+      <DedicatedCoverageSection />
 
       {/* CTA */}
       <section className="bg-navy-dark text-white py-16 sm:py-20">
