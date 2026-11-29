@@ -135,7 +135,7 @@ function HomePage() {
             </div>
 
             <h1 className="font-display font-extrabold text-5xl sm:text-7xl lg:text-8xl tracking-tight text-white leading-[0.95]">
-              PLUMBING & HEATING DONE RIGHT.
+              LH PLUMBING &amp; HEATING
             </h1>
 
             <p className="text-xl sm:text-3xl text-slate-100 leading-relaxed font-normal max-w-2xl">
