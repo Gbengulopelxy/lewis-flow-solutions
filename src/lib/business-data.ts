@@ -30,7 +30,7 @@ export const BUSINESS: BusinessInfo = {
   tradingName: "H Lewis Plumbing & Heating",
   phone: "01639830810",
   phoneDisplay: "01639 830810",
-  email: "info@lhplumbingandheating.co.uk",
+  email: "jerry5166@gmail.com",
   address: {
     street: "17 Samuels Road",
     village: "Cwmllynfell",
