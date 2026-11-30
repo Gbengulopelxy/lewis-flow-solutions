@@ -1,262 +1,206 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Link } from "@tanstack/react-router";
-import { ShieldCheck, Phone, CheckCircle2, Award, Wrench, Clock, MapPin } from "lucide-react";
-import { BUSINESS, REAL_IMAGES, SERVICES } from "@/lib/business-data";
+import { ShieldCheck, Award, Wrench, Clock, MapPin } from "lucide-react";
+import { BUSINESS, REAL_IMAGES } from "@/lib/business-data";
+import {
+  altFor,
+  pageHead,
+  graph,
+  localBusinessSchema,
+  webPageSchema,
+  breadcrumbSchema,
+  absoluteUrl,
+} from "@/lib/seo";
+import { ParallaxImage, Reveal } from "@/components/motion";
+import {
+  PageHero,
+  CallButton,
+  QuoteButton,
+  Eyebrow,
+  ProcessSection,
+  ParallaxStatementBand,
+  DedicatedCoverageSection,
+  CoreServicesGridSection,
+  CtaBand,
+} from "@/components/SharedSections";
+
+const PATH = "/about";
+const TITLE = "About Us | Local Gas Safe Engineers in Cwmllynfell | L H Plumbing & Heating";
+const DESCRIPTION =
+  "Meet L H Plumbing & Heating (H Lewis Plumbing & Heating), a family-run Gas Safe registered plumbing, heating and bathroom firm based in Cwmllynfell, serving Swansea, Neath, Port Talbot and Ammanford.";
 
 export const Route = createFileRoute("/about")({
-  head: () => ({
-    meta: [
-      { title: "About Us | L H Plumbing & Heating South Wales" },
-      {
-        name: "description",
-        content:
-          "Meet L H Plumbing & Heating in Cwmllynfell. Fully certified Gas Safe engineers with decades of trusted plumbing, heating, and bathroom fitting experience across Swansea and Neath.",
-      },
-      { property: "og:title", content: "About Us | L H Plumbing & Heating" },
-      {
-        property: "og:description",
-        content:
-          "Dedicated local craftsmanship, Gas Safe compliance, transparent pricing, and genuine pride in every job.",
-      },
-      { property: "og:image", content: REAL_IMAGES.logo },
-      { name: "twitter:image", content: REAL_IMAGES.logo },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: TITLE,
+      description: DESCRIPTION,
+      path: PATH,
+      image: REAL_IMAGES.bathroomTiled2,
+      jsonLd: graph(
+        localBusinessSchema(),
+        webPageSchema("AboutPage", PATH, TITLE, DESCRIPTION, {
+          breadcrumb: { "@id": `${absoluteUrl(PATH)}#breadcrumb` },
+          mainEntity: { "@id": `${absoluteUrl("/")}#business` },
+        }),
+        breadcrumbSchema(PATH, [
+          { name: "Home", path: "/" },
+          { name: "About us", path: PATH },
+        ]),
+      ),
+    }),
   component: AboutPage,
 });
 
+const VALUES = [
+  {
+    icon: ShieldCheck,
+    title: "Gas Safe certified",
+    text: "All gas work is carried out to UK regulations and registered with building control.",
+  },
+  {
+    icon: Award,
+    title: "Transparent pricing",
+    text: "Free surveys and fixed written quotes before any work starts. No surprise charges.",
+  },
+  {
+    icon: Wrench,
+    title: "One team, start to finish",
+    text: "Plumbing, tiling and finishing handled by us, not passed around random subcontractors.",
+  },
+  {
+    icon: Clock,
+    title: "Punctual & reliable",
+    text: "When we say we'll be there, we turn up, and we keep you updated at every stage.",
+  },
+];
+
 function AboutPage() {
   return (
-    <div className="bg-background">
-      {/* Hero Section */}
-      <section className="bg-navy-dark text-white py-16 sm:py-20 border-b border-navy">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-8 space-y-5">
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded bg-navy text-sm font-bold text-amber-300 border border-slate-700">
-                <ShieldCheck className="w-5 h-5 text-copper" />
-                <span>Established Welsh Craftsmanship • Based in Cwmllynfell (SA9 2GT)</span>
-              </div>
+    <>
+      <PageHero
+        breadcrumbs={[{ name: "Home", to: "/" }, { name: "About us" }]}
+        eyebrow={`Based in ${BUSINESS.address.village} (${BUSINESS.address.postcode})`}
+        title={
+          <>
+            Honest, local, <span className="italic text-copper-light">properly qualified</span>
+          </>
+        }
+        lead="Known across the Swansea Valley as H Lewis Plumbing & Heating, we've built our reputation on straightforward honesty, Gas Safe engineering and immaculate bathroom tiling."
+        images={[REAL_IMAGES.bathroomTiled2, REAL_IMAGES.boilerService].map((src) => ({
+          src,
+          alt: altFor(src, "Work by L H Plumbing & Heating"),
+        }))}
+      >
+        <div className="flex flex-wrap gap-3">
+          <CallButton />
+          <QuoteButton />
+        </div>
+      </PageHero>
 
-              <h1 className="font-display font-extrabold text-4xl sm:text-6xl tracking-tight text-white leading-tight">
-                About L H Plumbing &amp; Heating
-              </h1>
-
-              <p className="text-xl text-slate-300 leading-relaxed font-normal">
-                Known locally across the Swansea Valley as Lewis (H Lewis Plumbing & Heating), L H
-                Plumbing & Heating has built an enduring reputation on straightforward honesty, Gas
-                Safe engineering excellence, and immaculate bathroom tiling.
-              </p>
-
-              <div className="pt-2 flex flex-wrap gap-4 items-center">
-                <a
-                  href={`tel:${BUSINESS.phone}`}
-                  className="inline-flex items-center gap-2 px-7 py-4 rounded bg-primary text-primary-foreground font-bold text-base uppercase tracking-wider hover:bg-primary/90 transition-all shadow-md"
-                >
-                  <Phone className="w-5 h-5" />
-                  <span>Call Us Directly: {BUSINESS.phoneDisplay}</span>
-                </a>
-                <Link
-                  to="/contact"
-                  className="inline-flex items-center gap-2 px-7 py-4 rounded bg-card text-foreground font-bold text-base uppercase tracking-wider hover:bg-secondary transition-all"
-                >
-                  <span>Request a Free Quote</span>
-                </Link>
-              </div>
-            </div>
-
-            <div className="lg:col-span-5 flex justify-center">
-              <div className="p-6 bg-black border-2 border-copper/60 shadow-2xl text-center space-y-4 rounded-lg">
+      {/* Story */}
+      <section className="py-24 sm:py-32">
+        <div className="mx-auto grid max-w-7xl items-center gap-16 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+          <div className="relative lg:col-span-5">
+            <Reveal variant="unveil">
+              <ParallaxImage
+                src={REAL_IMAGES.bathroomTiled1}
+                alt={altFor(REAL_IMAGES.bathroomTiled1, "Stone-tiled bathroom")}
+                strength={0.22}
+                className="aspect-[3/4] rounded-[1.75rem] bg-secondary"
+              />
+            </Reveal>
+            <Reveal
+              variant="scale"
+              delay={300}
+              className="absolute -bottom-8 -right-4 w-40 sm:w-48"
+            >
+              <div className="rounded-2xl bg-black p-3 shadow-2xl ring-1 ring-copper/40">
                 <img
                   src={REAL_IMAGES.logo}
-                  alt="LH Plumbing & Heating Emblem"
-                  className="w-64 h-64 sm:w-72 sm:h-72 object-contain mx-auto"
+                  alt={altFor(REAL_IMAGES.logo, "L H Plumbing & Heating logo")}
+                  loading="lazy"
+                  className="aspect-square w-full object-contain"
                 />
-                <div className="font-display font-extrabold text-xl text-white">
-                  L H Plumbing &amp; Heating
-                </div>
-                <div className="text-xs text-amber-300 font-bold uppercase tracking-wider">
-                  Gas Safe Registered Engineer • South Wales
-                </div>
               </div>
-            </div>
+            </Reveal>
+          </div>
+
+          <div className="space-y-6 lg:col-span-7">
+            <Reveal className="space-y-5">
+              <Eyebrow>Our story</Eyebrow>
+              <h2 className="font-display text-4xl font-semibold leading-[1.05] text-foreground sm:text-5xl">
+                Traditional pride, modern energy standards
+              </h2>
+            </Reveal>
+            <Reveal delay={100} className="space-y-5 text-lg leading-relaxed text-muted-foreground">
+              <p>
+                Too often in the trades, homeowners get unreturned calls, vague quotes and rushed
+                jobs. We work to a different standard: turn up on time, treat every home with
+                respect, and leave pipework and tilework that will last for decades.
+              </p>
+              <p>
+                From our base at {BUSINESS.address.street} in {BUSINESS.address.village}, we cover
+                Swansea, Neath, Port Talbot, Ammanford and the Swansea Valley. Our work ranges from
+                new Baxi and Worcester Bosch combi boilers (from {BUSINESS.startingPriceBoilers}) to
+                full turnkey stone bathrooms, concealed plumbing and walk-in wetrooms.
+              </p>
+            </Reveal>
+            <Reveal
+              delay={200}
+              className="flex items-start gap-3 rounded-2xl border border-border bg-card p-5 text-sm text-muted-foreground"
+            >
+              <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-copper" aria-hidden />
+              <span>
+                <strong className="text-foreground">{BUSINESS.name}</strong> (trading as{" "}
+                {BUSINESS.tradingName}), {BUSINESS.address.street}, {BUSINESS.address.village},{" "}
+                {BUSINESS.address.city} {BUSINESS.address.postcode} · {BUSINESS.phoneDisplay}
+              </span>
+            </Reveal>
           </div>
         </div>
       </section>
 
-      {/* Story & Principles */}
-      <section className="py-16 sm:py-24 bg-section-copper-warm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-            <div className="lg:col-span-8 space-y-8">
-              <div className="space-y-4">
-                <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-foreground tracking-tight">
-                  Traditional Pride Meets Modern Energy Standards
-                </h2>
-                <p className="text-lg text-muted-foreground leading-relaxed">
-                  Too often in the trades, homeowners experience unreturned calls, vague quotes, and
-                  rushed jobs. At L H Plumbing & Heating, we operate with a different standard: turn
-                  up on time, treat every customer’s home with total respect, and deliver pipework
-                  and tilework that will stand for decades.
-                </p>
-                <p className="text-lg text-muted-foreground leading-relaxed">
-                  Headquartered at 17 Samuels Road in Cwmllynfell, we proudly cover Swansea, Neath,
-                  Port Talbot, Ammanford, and the Swansea Valley. Our services range from new Baxi
-                  and Worcester combi boiler replacements (starting at £1,600) to full turnkey
-                  natural stone bathrooms with concealed plumbing and walk-in wetrooms.
-                </p>
-              </div>
-
-              {/* Guarantees */}
-              <div className="bg-card border border-border p-6 sm:p-8 space-y-6">
-                <h3 className="font-display font-bold text-xl text-foreground uppercase tracking-wide">
-                  Our Service Commitments:
+      {/* Values */}
+      <section className="bg-section-sand py-24 sm:py-32" aria-labelledby="values-heading">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Reveal className="max-w-2xl space-y-4">
+            <Eyebrow>Our commitments</Eyebrow>
+            <h2
+              id="values-heading"
+              className="font-display text-4xl font-semibold leading-[1.05] text-foreground sm:text-5xl"
+            >
+              What you can expect from us, every time
+            </h2>
+          </Reveal>
+          <ul className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {VALUES.map((v, i) => (
+              <Reveal
+                as="li"
+                key={v.title}
+                delay={i * 100}
+                className="rounded-2xl border border-border bg-card p-7"
+              >
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-accent text-copper">
+                  <v.icon className="h-6 w-6" aria-hidden />
+                </span>
+                <h3 className="mt-6 font-display text-2xl font-semibold text-foreground">
+                  {v.title}
                 </h3>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="p-5 bg-secondary/50 border border-border space-y-2">
-                    <div className="flex items-center gap-2 font-display font-bold text-lg text-foreground">
-                      <ShieldCheck className="w-5 h-5 text-copper" />
-                      <span>100% Gas Safe Certified</span>
-                    </div>
-                    <p className="text-sm text-muted-foreground">
-                      All gas work is conducted strictly to UK statutory codes and registered with
-                      building control.
-                    </p>
-                  </div>
-
-                  <div className="p-5 bg-secondary/50 border border-border space-y-2">
-                    <div className="flex items-center gap-2 font-display font-bold text-lg text-foreground">
-                      <Award className="w-5 h-5 text-copper" />
-                      <span>Transparent Pricing</span>
-                    </div>
-                    <p className="text-sm text-muted-foreground">
-                      No surprise charges. Free surveys and written fixed quotes before work
-                      commences.
-                    </p>
-                  </div>
-
-                  <div className="p-5 bg-secondary/50 border border-border space-y-2">
-                    <div className="flex items-center gap-2 font-display font-bold text-lg text-foreground">
-                      <Wrench className="w-5 h-5 text-copper" />
-                      <span>End-to-End Craftsmanship</span>
-                    </div>
-                    <p className="text-sm text-muted-foreground">
-                      We handle plumbing, tiling, carpentry, and electrics in-house. No subbing out
-                      to random contractors.
-                    </p>
-                  </div>
-
-                  <div className="p-5 bg-secondary/50 border border-border space-y-2">
-                    <div className="flex items-center gap-2 font-display font-bold text-lg text-foreground">
-                      <Clock className="w-5 h-5 text-copper" />
-                      <span>Punctual &amp; Reliable</span>
-                    </div>
-                    <p className="text-sm text-muted-foreground">
-                      When we say we will be there, we turn up. Communication is kept clear at every
-                      stage.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Real Project Showcase */}
-              <div className="space-y-4">
-                <h3 className="font-display font-bold text-xl text-foreground">
-                  Our Real Installations Speak For Themselves
-                </h3>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="border border-border bg-card p-3 space-y-2">
-                    <img
-                      src={REAL_IMAGES.bathroomTiled1}
-                      alt="Stone tiled bath with feature band"
-                      className="w-full h-64 object-cover"
-                    />
-                    <div className="text-xs font-bold text-foreground">
-                      Bespoke Bathroom with Feature Vertical Mosaic &amp; Concealed Mixer
-                    </div>
-                    <div className="text-[11px] text-muted-foreground">
-                      Installed by L H Plumbing & Heating in South Wales
-                    </div>
-                  </div>
-
-                  <div className="border border-border bg-card p-3 space-y-2">
-                    <img
-                      src={REAL_IMAGES.bathroomTiled2}
-                      alt="Full bathroom with slate wall tiling"
-                      className="w-full h-64 object-cover"
-                    />
-                    <div className="text-xs font-bold text-foreground">
-                      Floor-to-Ceiling Tile Alignment &amp; Flush Bath Positioning
-                    </div>
-                    <div className="text-[11px] text-muted-foreground">
-                      Seamless waste alignment and watertight tanking
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Sidebar */}
-            <div className="lg:col-span-4 space-y-6">
-              <div className="bg-navy text-white p-6 sm:p-7 border border-navy-dark space-y-4">
-                <div className="text-xs font-bold uppercase tracking-wider text-amber-300">
-                  Trading Information
-                </div>
-                <h4 className="font-display font-bold text-xl text-white">
-                  L H Plumbing &amp; Heating
-                </h4>
-                <div className="space-y-2 text-xs text-slate-300">
-                  <div className="flex items-start gap-2">
-                    <MapPin className="w-4 h-4 text-copper shrink-0 mt-0.5" />
-                    <div>
-                      <span className="font-semibold text-white">Workshop &amp; Base:</span>
-                      <div>{BUSINESS.address.street}</div>
-                      <div>
-                        {BUSINESS.address.village}, {BUSINESS.address.city}
-                      </div>
-                      <div>{BUSINESS.address.postcode}</div>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-2 pt-2 border-t border-slate-800">
-                    <Phone className="w-4 h-4 text-copper shrink-0" />
-                    <div>
-                      <span className="font-semibold text-white">Telephone:</span>
-                      <div>{BUSINESS.phoneDisplay}</div>
-                    </div>
-                  </div>
-                </div>
-
-                <a
-                  href={`tel:${BUSINESS.phone}`}
-                  className="w-full py-3 px-4 rounded bg-primary text-primary-foreground font-bold text-xs uppercase tracking-wider text-center flex items-center justify-center gap-2 hover:bg-primary/90 transition-colors"
-                >
-                  <Phone className="w-4 h-4" />
-                  <span>Call {BUSINESS.phoneDisplay}</span>
-                </a>
-              </div>
-
-              {/* Service Quick Links */}
-              <div className="bg-card border border-border p-6 space-y-3">
-                <h4 className="font-display font-bold text-sm uppercase tracking-wider text-foreground">
-                  Our Core Services
-                </h4>
-                <div className="space-y-2">
-                  {SERVICES.map((s) => (
-                    <Link
-                      key={s.slug}
-                      to="/services/$serviceSlug"
-                      params={{ serviceSlug: s.slug }}
-                      className="block p-2.5 rounded border border-border hover:bg-secondary text-xs font-semibold text-foreground transition-colors"
-                    >
-                      {s.name}
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
+                <p className="mt-2 leading-relaxed text-muted-foreground">{v.text}</p>
+              </Reveal>
+            ))}
+          </ul>
         </div>
       </section>
-    </div>
+
+      <ParallaxStatementBand
+        image="https://vibe.filesafe.space/1795802515574152404/assets/0d0e94fb-9a3b-4e82-9b0b-cd7cf94a4303.png"
+        quote="We don't cut corners where you can't see."
+        caption="High-spec copper · Pressure-tested joints · Secure waste routing"
+      />
+      <ProcessSection />
+      <CoreServicesGridSection title="What we can do for you" />
+      <DedicatedCoverageSection />
+      <CtaBand />
+    </>
   );
 }

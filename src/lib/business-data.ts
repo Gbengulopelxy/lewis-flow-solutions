@@ -52,6 +52,9 @@ export const BUSINESS: BusinessInfo = {
     "https://www.google.com/maps/place/H+Lewis+Plumbing+%26+Heating/@51.8003972,-3.8233426,599m/data=!3m2!1e3!4b1!4m6!3m5!1s0x486e50a4b307cf3d:0xafece27456df0496!8m2!3d51.8003972!4d-3.8233426!16s%2Fg%2F1hc180krm",
 };
 
+/** International-format dial link — works from any phone, including UK mobiles abroad. */
+export const BUSINESS_TEL = "tel:+441639830810";
+
 export const REAL_IMAGES = {
   logo: "https://vibe.filesafe.space/1795802515574152404/attachments/8038c3e6-99bb-48b7-af3a-bac1c2703678.png",
   bathroomTiled1:

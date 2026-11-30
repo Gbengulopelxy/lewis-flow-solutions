@@ -1,164 +1,169 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { Phone, ArrowRight, Flame, ShieldCheck, CheckCircle2 } from "lucide-react";
-import { BUSINESS, SERVICES, SERVICE_CATEGORIES } from "@/lib/business-data";
+import { createFileRoute } from "@tanstack/react-router";
+import { BUSINESS, SERVICES, SERVICE_CATEGORIES, REAL_IMAGES } from "@/lib/business-data";
 import {
+  altFor,
+  pageHead,
+  graph,
+  localBusinessSchema,
+  webPageSchema,
+  breadcrumbSchema,
+  absoluteUrl,
+} from "@/lib/seo";
+import { Reveal } from "@/components/motion";
+import {
+  PageHero,
+  CallButton,
+  QuoteButton,
+  Eyebrow,
+  ServiceCard,
+  ProcessSection,
   FinishedWorkmanshipSection,
   DedicatedCoverageSection,
   GeneralFaqSection,
+  CtaBand,
 } from "@/components/SharedSections";
 
+const PATH = "/services";
+const TITLE = "Plumbing, Heating & Bathroom Services in South Wales | L H Plumbing & Heating";
+const DESCRIPTION =
+  "Gas Safe boiler installations from £1,600, boiler servicing, central heating, CP12 certificates, bathrooms, wetrooms, leak detection and emergency plumbing across Swansea, Neath, Port Talbot & Ammanford.";
+
+const CATEGORY_INTRO: Record<string, string> = {
+  "Gas & Heating":
+    "Boiler installations, servicing, central heating and landlord gas safety certificates, all carried out by Gas Safe registered engineers.",
+  Bathrooms:
+    "Turnkey bathrooms and wetrooms: strip-out, tanking, first-fix plumbing and precision stone and porcelain tiling.",
+  "General Plumbing":
+    "Leaks, bursts, taps, toilets, radiators, showers and hot water. No job too small, and emergencies answered fast.",
+};
+
 export const Route = createFileRoute("/services/")({
-  head: () => ({
-    meta: [
-      {
-        title: "Our Services | Gas Safe Heating, Bathrooms & Plumbing | L H Plumbing & Heating",
-      },
-      {
-        name: "description",
-        content:
-          "Full range of Gas Safe heating, luxury bathroom, and general plumbing services across Swansea, Neath, Port Talbot & Ammanford. Boilers from £1,600. Each service has its own page with FAQs.",
-      },
-      { property: "og:title", content: "Our Services | L H Plumbing & Heating" },
-      {
-        property: "og:description",
-        content:
-          "Gas Safe boiler installations, central heating, bathrooms, wetrooms, emergency plumbing and more across South Wales.",
-      },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: TITLE,
+      description: DESCRIPTION,
+      path: PATH,
+      image: REAL_IMAGES.boilerInstall,
+      jsonLd: graph(
+        localBusinessSchema(),
+        webPageSchema("CollectionPage", PATH, TITLE, DESCRIPTION, {
+          breadcrumb: { "@id": `${absoluteUrl(PATH)}#breadcrumb` },
+          mainEntity: {
+            "@type": "ItemList",
+            itemListElement: SERVICES.map((s, i) => ({
+              "@type": "ListItem",
+              position: i + 1,
+              name: s.name,
+              url: absoluteUrl(`/services/${s.slug}`),
+            })),
+          },
+        }),
+        breadcrumbSchema(PATH, [
+          { name: "Home", path: "/" },
+          { name: "Services", path: PATH },
+        ]),
+      ),
+    }),
   component: ServicesIndexPage,
 });
 
 function ServicesIndexPage() {
   return (
-    <div className="bg-background">
-      {/* Hero */}
-      <section className="bg-navy-dark text-white py-16 sm:py-24 border-b border-navy">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl space-y-6">
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-navy text-sm font-bold text-amber-300 border border-slate-700">
-              <ShieldCheck className="w-5 h-5 text-copper" />
-              <span>{BUSINESS.gasSafeNumber} • Local South Wales Engineers</span>
-            </div>
-
-            <h1 className="font-display font-extrabold text-5xl sm:text-7xl tracking-tight text-white leading-[0.95]">
-              Our Services
-            </h1>
-
-            <p className="text-xl text-slate-300 leading-relaxed">
-              From Gas Safe boiler installations and central heating to luxury stone bathrooms and
-              everyday plumbing repairs, L H Plumbing & Heating covers every aspect of domestic
-              plumbing and heating across Swansea, Neath, Port Talbot, and Ammanford. Explore each
-              service below for full details and frequently asked questions.
-            </p>
-
-            <div className="pt-2 flex flex-wrap gap-4 items-center">
-              <a
-                href={`tel:${BUSINESS.phone}`}
-                className="inline-flex items-center gap-2 px-7 py-4 bg-primary text-primary-foreground font-bold text-base uppercase tracking-wider hover:bg-copper-dark transition-all shadow-md"
-              >
-                <Phone className="w-5 h-5" />
-                <span>Call {BUSINESS.phoneDisplay}</span>
-              </a>
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 px-7 py-4 bg-card text-foreground font-bold text-base uppercase tracking-wider hover:bg-secondary transition-all"
-              >
-                <span>Request a Quote</span>
-                <ArrowRight className="w-5 h-5" />
-              </Link>
-            </div>
-          </div>
+    <>
+      <PageHero
+        breadcrumbs={[{ name: "Home", to: "/" }, { name: "Services" }]}
+        eyebrow={`${BUSINESS.gasSafeNumber} · Local South Wales engineers`}
+        title={
+          <>
+            Our plumbing, heating <span className="italic text-copper-light">&amp; bathroom</span>{" "}
+            services
+          </>
+        }
+        lead="From Gas Safe boiler installations and central heating to luxury stone bathrooms and everyday repairs, every service below has its own page with what's included, pricing guidance and FAQs."
+        images={[
+          REAL_IMAGES.boilerInstall,
+          REAL_IMAGES.centralHeating,
+          REAL_IMAGES.bathroomTiled2,
+        ].map((src) => ({ src, alt: altFor(src, "Plumbing and heating service") }))}
+      >
+        <div className="flex flex-wrap gap-3">
+          <CallButton />
+          <QuoteButton />
         </div>
-      </section>
+      </PageHero>
 
-      {/* Services grouped by category */}
-      <section className="py-16 sm:py-24 bg-section-copper-warm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+      {/* Category jump links */}
+      <nav
+        aria-label="Service categories"
+        className="z-30 border-b border-border bg-background/90 backdrop-blur-xl md:sticky md:top-[var(--header-h,73px)]"
+      >
+        <ul className="mx-auto flex max-w-7xl gap-2 overflow-x-auto px-4 py-3 sm:px-6 lg:px-8">
+          {SERVICE_CATEGORIES.map((c) => (
+            <li key={c}>
+              <a
+                href={`#${c.toLowerCase().replace(/[^a-z]+/g, "-")}`}
+                onClick={(e) => {
+                  // Scroll explicitly so the router doesn't swallow the in-page jump
+                  const id = c.toLowerCase().replace(/[^a-z]+/g, "-");
+                  const target = document.getElementById(id);
+                  if (!target) return;
+                  e.preventDefault();
+                  const offset = window.innerWidth >= 768 ? 150 : 90; // compact header (+ chip bar on desktop)
+                  window.scrollTo({
+                    top: target.getBoundingClientRect().top + window.scrollY - offset,
+                    behavior: "smooth",
+                  });
+                  history.replaceState(null, "", `#${id}`);
+                }}
+                className="block whitespace-nowrap rounded-full border border-border bg-card px-4 py-2.5 text-sm font-semibold text-foreground transition-colors hover:border-copper hover:text-copper"
+              >
+                {c}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <section className="py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl space-y-24 px-4 sm:px-6 lg:px-8">
           {SERVICE_CATEGORIES.map((category) => {
-            const catServices = SERVICES.filter((s) => s.category === category);
-            if (catServices.length === 0) return null;
+            const list = SERVICES.filter((s) => s.category === category);
+            const id = category.toLowerCase().replace(/[^a-z]+/g, "-");
             return (
-              <div key={category} className="space-y-8">
-                <div className="flex items-center gap-3">
-                  <Flame className="w-6 h-6 text-copper" />
-                  <h2 className="font-display font-extrabold text-2xl sm:text-4xl text-foreground tracking-tight">
-                    {category}
-                  </h2>
-                  <div className="flex-1 h-px bg-border" />
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {catServices.map((service) => (
-                    <Link
-                      key={service.slug}
-                      to="/services/$serviceSlug"
-                      params={{ serviceSlug: service.slug }}
-                      className="group bg-card border-2 border-border overflow-hidden flex flex-col hover:border-copper transition-colors"
-                    >
-                      <div className="relative h-52 overflow-hidden bg-slate-100">
-                        <img
-                          src={service.primaryImage}
-                          alt={service.name}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                        />
-                      </div>
-                      <div className="p-6 space-y-3 flex-1 flex flex-col">
-                        <h3 className="font-display font-extrabold text-xl text-foreground tracking-tight">
-                          {service.name}
-                        </h3>
-                        <p className="text-sm text-muted-foreground leading-relaxed line-clamp-3 flex-1">
-                          {service.shortDesc}
-                        </p>
-                        <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                          <CheckCircle2 className="w-4 h-4 text-copper" />
-                          <span>{service.faqs.length} common questions answered</span>
-                        </div>
-                        <div className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-primary pt-1">
-                          <span>View service & FAQs</span>
-                          <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                        </div>
-                      </div>
-                    </Link>
+              <div key={category} id={id} className="scroll-mt-24 md:scroll-mt-40">
+                <Reveal className="mb-10 grid gap-4 md:grid-cols-12 md:items-end">
+                  <div className="md:col-span-7">
+                    <Eyebrow>{String(list.length).padStart(2, "0")} services</Eyebrow>
+                    <h2 className="mt-3 font-display text-4xl font-semibold leading-[1.05] text-foreground sm:text-5xl">
+                      {category}
+                    </h2>
+                  </div>
+                  <p className="text-lg leading-relaxed text-muted-foreground md:col-span-5">
+                    {CATEGORY_INTRO[category]}
+                  </p>
+                </Reveal>
+                <ul className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                  {list.map((s, i) => (
+                    <li key={s.slug}>
+                      <ServiceCard service={s} index={i} />
+                    </li>
                   ))}
-                </div>
+                </ul>
               </div>
             );
           })}
         </div>
       </section>
 
-      {/* Finished Workmanship Standards Section */}
+      <ProcessSection />
       <FinishedWorkmanshipSection />
-
-      {/* Dedicated FAQs Section */}
-      <GeneralFaqSection
-        title="Plumbing, Heating & Bathroom FAQs"
-        subtitle="Common questions answered by our certified Gas Safe registered engineers."
-      />
-
-      {/* Dedicated Areas Covered Section */}
+      <GeneralFaqSection title="Plumbing, heating & bathroom FAQs" />
       <DedicatedCoverageSection />
-
-      {/* CTA */}
-      <section className="bg-navy-dark text-white py-16 sm:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
-          <h2 className="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-white">
-            Not sure which service you need?
-          </h2>
-          <p className="text-lg text-slate-300 max-w-2xl mx-auto">
-            Call L H Plumbing & Heating directly. We will talk you through the right solution for
-            your home and give you honest, transparent advice.
-          </p>
-          <a
-            href={`tel:${BUSINESS.phone}`}
-            className="inline-flex items-center gap-2 px-8 py-4 bg-primary text-primary-foreground font-display font-bold text-base uppercase tracking-wider hover:bg-copper-dark transition-all shadow-lg"
-          >
-            <Phone className="w-5 h-5" />
-            <span>Call {BUSINESS.phoneDisplay}</span>
-          </a>
-        </div>
-      </section>
-    </div>
+      <CtaBand
+        title="Not sure which service you need?"
+        lead="Call L H Plumbing & Heating and talk it through with an engineer. Honest advice, even if the answer is a simple fix."
+        image={REAL_IMAGES.boilerService}
+      />
+    </>
   );
 }

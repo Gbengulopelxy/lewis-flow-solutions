@@ -1,59 +1,105 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { ShieldCheck, Phone, Mail, MapPin, Clock, Send, CheckCircle2, Flame } from "lucide-react";
-import { BUSINESS, SERVICES, LOCATIONS } from "@/lib/business-data";
-import { sendEnquiryEmail } from "@/lib/enquiry.functions";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
+import {
+  Phone,
+  Mail,
+  MapPin,
+  Clock,
+  Send,
+  CheckCircle2,
+  Facebook,
+  ShieldCheck,
+} from "lucide-react";
+import { BUSINESS, BUSINESS_TEL, SERVICES, LOCATIONS, REAL_IMAGES } from "@/lib/business-data";
+import { sendEnquiryEmail } from "@/lib/enquiry.functions";
+import {
+  altFor,
+  pageHead,
+  graph,
+  localBusinessSchema,
+  webPageSchema,
+  breadcrumbSchema,
+  absoluteUrl,
+} from "@/lib/seo";
+import { Reveal } from "@/components/motion";
+import { PageHero, Eyebrow, GeneralFaqSection } from "@/components/SharedSections";
+
+const PATH = "/contact";
+const TITLE = "Contact Us & Free Quote | L H Plumbing & Heating, Cwmllynfell";
+const DESCRIPTION =
+  "Request a free, no-obligation quote for boiler installations, bathrooms and plumbing repairs in Swansea, Neath, Port Talbot and Ammanford. Call 01639 830810, Mon–Sat 7:30am–7pm.";
 
 export const Route = createFileRoute("/contact")({
-  head: () => ({
-    meta: [
-      { title: "Contact & Free Quote | L H Plumbing & Heating South Wales" },
-      {
-        name: "description",
-        content:
-          "Contact L H Plumbing & Heating for free quotes on boiler installations, bathroom fitting, and emergency plumbing in Swansea, Neath, Ammanford. Call 01639 830810.",
-      },
-      { property: "og:title", content: "Contact & Free Quote | L H Plumbing & Heating" },
-      {
-        property: "og:description",
-        content:
-          "Request a free quote or call L H Plumbing & Heating directly for Gas Safe heating and bathroom renovations across South Wales.",
-      },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: TITLE,
+      description: DESCRIPTION,
+      path: PATH,
+      image: REAL_IMAGES.boilerService,
+      jsonLd: graph(
+        localBusinessSchema({
+          contactPoint: {
+            "@type": "ContactPoint",
+            telephone: "+44 1639 830810",
+            email: BUSINESS.email,
+            contactType: "customer service",
+            areaServed: "GB",
+            availableLanguage: ["English"],
+          },
+        }),
+        webPageSchema("ContactPage", PATH, TITLE, DESCRIPTION, {
+          breadcrumb: { "@id": `${absoluteUrl(PATH)}#breadcrumb` },
+        }),
+        breadcrumbSchema(PATH, [
+          { name: "Home", path: "/" },
+          { name: "Contact", path: PATH },
+        ]),
+      ),
+    }),
   component: ContactPage,
 });
+
+const EMPTY_FORM = {
+  name: "",
+  phone: "",
+  email: "",
+  postcode: "",
+  service: SERVICES[0]?.name ?? "",
+  urgency: "Normal enquiry / Quote needed",
+  message: "",
+};
+
+const fieldClass =
+  "w-full rounded-xl border border-input bg-background px-4 py-3.5 text-base text-foreground shadow-xs transition-colors placeholder:text-muted-foreground/70 focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/15";
+const labelClass = "mb-2 block text-sm font-bold text-foreground";
 
 function ContactPage() {
   const sendEmail = useServerFn(sendEnquiryEmail);
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
-  const [formData, setFormData] = useState({
-    name: "",
-    phone: "",
-    email: "",
-    postcode: "",
-    service: "Gas Safe Boiler Installation",
-    urgency: "Normal enquiry / Quote needed",
-    message: "",
-  });
+  const [formData, setFormData] = useState(EMPTY_FORM);
+
+  const update =
+    (key: keyof typeof EMPTY_FORM) =>
+    (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
+      setFormData((d) => ({ ...d, [key]: e.target.value }));
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
     setSubmitError(null);
-
     try {
       const result = await sendEmail({ data: formData });
       if (result.ok) {
         setSubmitted(true);
         toast.success("Thank you! Your quote enquiry has been sent to L H Plumbing & Heating.");
       } else {
+        // Server error details are logged server-side; customers get a clear next step.
         setSubmitError(
-          result.error || "Sorry, we couldn't send your enquiry. Please call us instead.",
+          "Sorry, we couldn't send your enquiry just now. Please call us on 01639 830810 and we'll help straight away.",
         );
         toast.error("Could not send enquiry. Please call us on 01639 830810.");
       }
@@ -66,345 +112,307 @@ function ContactPage() {
   };
 
   return (
-    <div className="bg-background">
-      {/* Hero */}
-      <section className="bg-navy-dark text-white py-14 sm:py-20 border-b border-navy">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl space-y-5">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded bg-navy text-sm font-bold text-amber-300 border border-slate-700">
-              <ShieldCheck className="w-5 h-5 text-copper" />
-              <span>Fast Response • Free Written Quotes • No Obligation</span>
-            </div>
+    <>
+      <PageHero
+        breadcrumbs={[{ name: "Home", to: "/" }, { name: "Contact" }]}
+        eyebrow="Fast response · Free written quotes · No obligation"
+        title={
+          <>
+            Let's get your home <span className="italic text-copper-light">sorted</span>
+          </>
+        }
+        lead="Whether it's an urgent boiler repair, a full stone bathroom or an annual gas safety check, tell us what you need and we'll come back to you promptly."
+        images={[REAL_IMAGES.boilerService, REAL_IMAGES.centralHeating].map((src) => ({
+          src,
+          alt: altFor(src, "Gas Safe engineer at work"),
+        }))}
+      />
 
-            <h1 className="font-display font-extrabold text-4xl sm:text-6xl tracking-tight text-white leading-tight">
-              Get in Touch or Request a Free Estimate
-            </h1>
-
-            <p className="text-lg sm:text-xl text-slate-300 leading-relaxed">
-              Whether you need an urgent boiler repair, are planning a complete stone bathroom
-              refurbishment, or require an annual Gas Safety inspection, contact L H Plumbing &
-              Heating today.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Main Form & Contact Info */}
-      <section className="py-16 sm:py-20 bg-section-copper-warm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-            {/* Left: Direct Contact Information */}
-            <div className="lg:col-span-5 space-y-8">
-              <div className="bg-navy text-white p-7 sm:p-8 space-y-6 border border-navy-dark">
-                <div className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-amber-300">
-                  <Flame className="w-5 h-5 text-copper" />
-                  <span>Immediate Assistance</span>
-                </div>
-
-                <div className="space-y-1">
-                  <div className="text-sm text-slate-400">Direct Telephone Line</div>
+      <section className="relative py-20 sm:py-28">
+        <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+          {/* Contact details */}
+          <div className="min-w-0 space-y-6 lg:col-span-5">
+            <Reveal className="overflow-hidden rounded-[1.75rem] bg-navy-dark text-white">
+              <div className="bg-blueprint space-y-8 p-8 sm:p-10">
+                <div>
+                  <p className="eyebrow text-copper-light">
+                    <span className="rule-copper" aria-hidden /> Call us direct
+                  </p>
                   <a
-                    href={`tel:${BUSINESS.phone}`}
-                    className="text-3xl sm:text-4xl font-extrabold text-white hover:text-amber-300 transition-colors inline-flex items-center gap-2"
+                    href={BUSINESS_TEL}
+                    className="mt-4 inline-flex items-center gap-3 font-display text-4xl font-semibold transition-colors hover:text-copper-light sm:text-5xl"
                   >
-                    <Phone className="w-7 h-7 text-copper" />
-                    <span>{BUSINESS.phoneDisplay}</span>
+                    <Phone className="h-8 w-8 text-copper-light" aria-hidden />
+                    {BUSINESS.phoneDisplay}
                   </a>
-                  <p className="text-sm text-slate-300 pt-1">
-                    Call us directly for prompt answers and emergency callouts.
+                  <p className="mt-2 text-slate-300">
+                    The fastest route for emergencies and quick questions.
                   </p>
                 </div>
-
-                <div className="space-y-4 pt-4 border-t border-slate-800 text-sm sm:text-base">
-                  <div className="flex items-start gap-3">
-                    <MapPin className="w-5 h-5 text-copper shrink-0 mt-0.5" />
-                    <div>
-                      <div className="font-bold text-white">Registered Address:</div>
-                      <div className="text-slate-300">
-                        {BUSINESS.address.street}, {BUSINESS.address.village}
-                      </div>
-                      <div className="text-slate-300">
-                        {BUSINESS.address.city}, {BUSINESS.address.postcode}
-                      </div>
-                      <div className="text-slate-400 text-sm mt-1">
-                        (Cwmllynfell base serving Swansea Valley, Neath, Port Talbot, Ammanford)
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-3">
-                    <Clock className="w-5 h-5 text-copper shrink-0 mt-0.5" />
-                    <div>
-                      <div className="font-bold text-white">Opening Hours:</div>
-                      <div className="text-slate-300">{BUSINESS.hours}</div>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-3">
-                    <ShieldCheck className="w-5 h-5 text-copper shrink-0 mt-0.5" />
-                    <div>
-                      <div className="font-bold text-white">Gas Safe Registration:</div>
-                      <div className="text-slate-300">
-                        Fully qualified &amp; compliant domestic gas engineers.
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="pt-2 flex flex-col gap-2">
+                <ul className="space-y-5 border-t border-white/10 pt-8">
+                  <li className="flex gap-4">
+                    <MapPin className="mt-1 h-5 w-5 shrink-0 text-copper-light" aria-hidden />
+                    <address className="not-italic text-slate-300">
+                      <span className="block font-bold text-white">Workshop &amp; base</span>
+                      {BUSINESS.address.street}, {BUSINESS.address.village}
+                      <br />
+                      {BUSINESS.address.city} {BUSINESS.address.postcode}
+                    </address>
+                  </li>
+                  <li className="flex gap-4">
+                    <Clock className="mt-1 h-5 w-5 shrink-0 text-copper-light" aria-hidden />
+                    <span className="text-slate-300">
+                      <span className="block font-bold text-white">Opening hours</span>
+                      {BUSINESS.hours}
+                    </span>
+                  </li>
+                  <li className="flex gap-4">
+                    <Mail className="mt-1 h-5 w-5 shrink-0 text-copper-light" aria-hidden />
+                    <span className="text-slate-300">
+                      <span className="block font-bold text-white">Email</span>
+                      <a href={`mailto:${BUSINESS.email}`} className="break-all hover:text-white">
+                        {BUSINESS.email}
+                      </a>
+                    </span>
+                  </li>
+                  <li className="flex gap-4">
+                    <ShieldCheck className="mt-1 h-5 w-5 shrink-0 text-copper-light" aria-hidden />
+                    <span className="text-slate-300">
+                      <span className="block font-bold text-white">Gas Safe registered</span>
+                      Fully qualified, insured domestic gas engineers.
+                    </span>
+                  </li>
+                </ul>
+                <div className="flex flex-wrap gap-2">
                   <a
                     href={BUSINESS.facebookUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full text-center py-3 px-4 rounded bg-slate-800 text-sm font-semibold text-white hover:bg-slate-700 transition-colors"
+                    className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2.5 text-sm font-semibold hover:border-copper-light"
                   >
-                    Message Us on Facebook (@LHPlumbingandHeating1980)
+                    <Facebook className="h-4 w-4" aria-hidden /> Message on Facebook
                   </a>
                   <a
                     href={BUSINESS.googleMapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full text-center py-3 px-4 rounded bg-slate-800/60 text-sm font-semibold text-slate-300 hover:text-white transition-colors"
+                    className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2.5 text-sm font-semibold hover:border-copper-light"
                   >
-                    Open Google Maps Location (SA9 2GT)
+                    <MapPin className="h-4 w-4" aria-hidden /> Open in Google Maps
                   </a>
                 </div>
               </div>
+            </Reveal>
 
-              {/* Coverage summary */}
-              <div className="bg-card border border-border p-6 space-y-4">
-                <h3 className="font-display font-bold text-lg text-foreground uppercase tracking-wide">
-                  Locations We Service Promptly:
-                </h3>
-                <div className="grid grid-cols-2 gap-2 text-sm font-medium text-foreground">
-                  {LOCATIONS.map((loc) => (
-                    <div key={loc.slug} className="flex items-center gap-2 p-2.5 bg-secondary/60">
-                      <CheckCircle2 className="w-4 h-4 text-copper shrink-0" />
-                      <span>{loc.name}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
+            <Reveal delay={120} className="rounded-2xl border border-border bg-card p-7">
+              <h2 className="font-display text-2xl font-semibold text-foreground">
+                Areas we cover
+              </h2>
+              <ul className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                {LOCATIONS.map((loc) => (
+                  <li
+                    key={loc.slug}
+                    className="flex items-center gap-2 text-sm font-semibold text-foreground"
+                  >
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-copper" aria-hidden />
+                    {loc.name}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          </div>
 
-            {/* Right: The Free Quote Form */}
-            <div className="lg:col-span-7">
-              <div className="bg-card border border-border p-7 sm:p-10 shadow-sm">
-                <div className="border-b border-border pb-5 mb-6">
-                  <h2 className="font-display font-extrabold text-3xl text-foreground tracking-tight">
-                    Request a Free, No-Obligation Quote
+          {/* Form */}
+          <Reveal delay={150} className="min-w-0 lg:col-span-7">
+            <div className="rounded-[1.75rem] border border-border bg-card p-7 shadow-2xl shadow-navy/5 sm:p-10">
+              {submitted ? (
+                <div className="py-16 text-center" role="status">
+                  <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
+                    <CheckCircle2 className="h-9 w-9" aria-hidden />
+                  </span>
+                  <h2 className="mt-6 font-display text-3xl font-semibold text-foreground">
+                    Quote request received
                   </h2>
-                  <p className="text-base text-muted-foreground mt-2">
-                    Fill in your details below and our team will review your request and get back to
-                    you promptly with pricing advice.
+                  <p className="mx-auto mt-3 max-w-md text-muted-foreground">
+                    Thanks for contacting L H Plumbing &amp; Heating. We've got your enquiry and
+                    will be in touch shortly.
                   </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setFormData(EMPTY_FORM);
+                      setSubmitted(false);
+                    }}
+                    className="mt-8 rounded-full border border-border px-6 py-3 text-sm font-bold text-foreground hover:bg-secondary"
+                  >
+                    Send another enquiry
+                  </button>
                 </div>
+              ) : (
+                <>
+                  <Eyebrow>Free quote</Eyebrow>
+                  <h2 className="mt-3 font-display text-3xl font-semibold text-foreground sm:text-4xl">
+                    Request a free, no-obligation quote
+                  </h2>
+                  <p className="mt-2 text-muted-foreground">
+                    A few details and we'll get back to you with pricing advice. Fields marked * are
+                    required.
+                  </p>
 
-                {submitted ? (
-                  <div className="py-12 text-center space-y-4">
-                    <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
-                      <CheckCircle2 className="w-10 h-10" />
-                    </div>
-                    <h3 className="font-display font-bold text-2xl text-foreground">
-                      Quote Request Received!
-                    </h3>
-                    <p className="text-sm text-muted-foreground max-w-md mx-auto">
-                      Thank you for contacting L H Plumbing & Heating. Our team has received your
-                      enquiry and will be in touch shortly.
-                    </p>
-                    <div className="pt-4">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setFormData({
-                            name: "",
-                            phone: "",
-                            email: "",
-                            postcode: "",
-                            service: "Gas Safe Boiler Installation",
-                            urgency: "Normal enquiry / Quote needed",
-                            message: "",
-                          });
-                        }}
-                        className="px-5 py-2.5 rounded border border-border bg-secondary text-xs font-bold uppercase tracking-wider text-foreground hover:bg-muted"
-                      >
-                        Send Another Enquiry
-                      </button>
-                    </div>
-                  </div>
-                ) : (
-                  <form onSubmit={handleSubmit} className="space-y-6">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                      <div className="space-y-2">
-                        <label className="text-sm font-bold uppercase tracking-wider text-foreground">
-                          Full Name *
+                  <form onSubmit={handleSubmit} className="mt-8 space-y-5">
+                    <div className="grid gap-5 sm:grid-cols-2">
+                      <div>
+                        <label htmlFor="f-name" className={labelClass}>
+                          Full name *
                         </label>
                         <input
+                          id="f-name"
                           type="text"
                           required
+                          autoComplete="name"
                           value={formData.name}
-                          onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                          onChange={update("name")}
                           placeholder="e.g. David Thomas"
-                          className="w-full px-4 py-3 bg-background border border-input rounded text-base text-foreground focus:outline-hidden focus:ring-2 focus:ring-primary"
+                          className={fieldClass}
                         />
                       </div>
-
-                      <div className="space-y-2">
-                        <label className="text-sm font-bold uppercase tracking-wider text-foreground">
-                          Phone Number *
+                      <div>
+                        <label htmlFor="f-phone" className={labelClass}>
+                          Phone number *
                         </label>
                         <input
+                          id="f-phone"
                           type="tel"
                           required
+                          autoComplete="tel"
                           value={formData.phone}
-                          onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                          placeholder="e.g. 07..."
-                          className="w-full px-4 py-3 bg-background border border-input rounded text-base text-foreground focus:outline-hidden focus:ring-2 focus:ring-primary"
+                          onChange={update("phone")}
+                          placeholder="e.g. 07…"
+                          className={fieldClass}
                         />
                       </div>
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                      <div className="space-y-2">
-                        <label className="text-sm font-bold uppercase tracking-wider text-foreground">
-                          Email Address
+                      <div>
+                        <label htmlFor="f-email" className={labelClass}>
+                          Email address
                         </label>
                         <input
+                          id="f-email"
                           type="email"
+                          autoComplete="email"
                           value={formData.email}
-                          onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                          placeholder="e.g. name@example.com"
-                          className="w-full px-4 py-3 bg-background border border-input rounded text-base text-foreground focus:outline-hidden focus:ring-2 focus:ring-primary"
+                          onChange={update("email")}
+                          placeholder="name@example.com"
+                          className={fieldClass}
                         />
                       </div>
-
-                      <div className="space-y-2">
-                        <label className="text-sm font-bold uppercase tracking-wider text-foreground">
-                          Postcode / Area *
+                      <div>
+                        <label htmlFor="f-postcode" className={labelClass}>
+                          Postcode / area *
                         </label>
                         <input
+                          id="f-postcode"
                           type="text"
                           required
+                          autoComplete="postal-code"
                           value={formData.postcode}
-                          onChange={(e) => setFormData({ ...formData, postcode: e.target.value })}
-                          placeholder="e.g. SA9 2GT or Swansea SA1"
-                          className="w-full px-4 py-3 bg-background border border-input rounded text-base text-foreground focus:outline-hidden focus:ring-2 focus:ring-primary"
+                          onChange={update("postcode")}
+                          placeholder="e.g. SA9 2GT"
+                          className={fieldClass}
                         />
                       </div>
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                      <div className="space-y-2">
-                        <label className="text-sm font-bold uppercase tracking-wider text-foreground">
-                          Service Required
+                      <div>
+                        <label htmlFor="f-service" className={labelClass}>
+                          Service required
                         </label>
                         <select
+                          id="f-service"
                           value={formData.service}
-                          onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-                          className="w-full px-4 py-3 bg-background border border-input rounded text-base text-foreground focus:outline-hidden focus:ring-2 focus:ring-primary"
+                          onChange={update("service")}
+                          className={fieldClass}
                         >
-                          <option value="Gas Safe Boiler Installation">
-                            Gas Safe Boiler Installation
-                          </option>
-                          <option value="Boiler Servicing & Repairs">
-                            Boiler Servicing & Repairs
-                          </option>
-                          <option value="Central Heating Installation">
-                            Central Heating Installation
-                          </option>
-                          <option value="Landlord Gas Safety Certificate (CP12)">
-                            Landlord Gas Safety Certificate (CP12)
-                          </option>
-                          <option value="Bathroom Installation">Bathroom Installation</option>
-                          <option value="Wetroom / Walk-in Shower">Wetroom / Walk-in Shower</option>
-                          <option value="Leak Detection / Burst Pipe">
-                            Leak Detection / Burst Pipe Repair
-                          </option>
-                          <option value="Emergency Plumbing Callout">
-                            Emergency Plumbing Callout
-                          </option>
-                          <option value="Taps / Toilets / Sinks">
-                            Taps, Toilets & Sinks Repairs
-                          </option>
-                          <option value="Radiators / Powerflushing">
-                            Radiators & Powerflushing
-                          </option>
-                          <option value="Showers / Hot Water Cylinder">
-                            Showers & Hot Water Cylinders
-                          </option>
+                          {SERVICES.map((s) => (
+                            <option key={s.slug} value={s.name}>
+                              {s.name}
+                            </option>
+                          ))}
+                          <option value="Something else">Something else</option>
                         </select>
                       </div>
-
-                      <div className="space-y-2">
-                        <label className="text-sm font-bold uppercase tracking-wider text-foreground">
-                          Timeframe / Urgency
+                      <div>
+                        <label htmlFor="f-urgency" className={labelClass}>
+                          How urgent is it?
                         </label>
                         <select
+                          id="f-urgency"
                           value={formData.urgency}
-                          onChange={(e) => setFormData({ ...formData, urgency: e.target.value })}
-                          className="w-full px-4 py-3 bg-background border border-input rounded text-base text-foreground focus:outline-hidden focus:ring-2 focus:ring-primary"
+                          onChange={update("urgency")}
+                          className={fieldClass}
                         >
                           <option value="Urgent / Emergency">
-                            Urgent / Emergency (Call if immediate)
+                            Urgent / emergency (please also call)
                           </option>
                           <option value="Normal enquiry / Quote needed">
-                            Normal enquiry / Quote needed
+                            Normal enquiry / quote needed
                           </option>
                           <option value="Planning for next month">
-                            Planning for next few weeks/month
+                            Planning for the next few weeks
                           </option>
                         </select>
                       </div>
                     </div>
-
-                    <div className="space-y-2">
-                      <label className="text-sm font-bold uppercase tracking-wider text-foreground">
-                        Project Details / Fault Description
+                    <div>
+                      <label htmlFor="f-message" className={labelClass}>
+                        Project details or fault description *
                       </label>
                       <textarea
-                        rows={4}
+                        id="f-message"
+                        rows={5}
                         required
                         value={formData.message}
-                        onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                        placeholder="Tell us about the issue or what you have in mind (e.g., current boiler brand, bathroom dimensions, or leaking radiator)..."
-                        className="w-full px-4 py-3 bg-background border border-input rounded text-base text-foreground focus:outline-hidden focus:ring-2 focus:ring-primary"
+                        onChange={update("message")}
+                        placeholder="e.g. current boiler brand, bathroom size, or which radiator is leaking…"
+                        className={fieldClass}
                       />
                     </div>
 
-                    <div className="pt-2">
-                      <button
-                        type="submit"
-                        disabled={isSubmitting}
-                        className="w-full py-4 px-6 rounded bg-primary text-primary-foreground font-display font-bold text-base uppercase tracking-wider flex items-center justify-center gap-2 hover:bg-primary/90 transition-all shadow-md disabled:opacity-50"
-                      >
-                        {isSubmitting ? (
-                          <span>Sending Enquiry...</span>
-                        ) : (
-                          <>
-                            <Send className="w-5 h-5" />
-                            <span>Submit Free Quote Request</span>
-                          </>
-                        )}
-                      </button>
-                    </div>
+                    <button
+                      type="submit"
+                      disabled={isSubmitting}
+                      className="group flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-4 font-bold text-primary-foreground shadow-lg shadow-primary/30 transition-all hover:-translate-y-0.5 hover:bg-copper-dark disabled:translate-y-0 disabled:opacity-60"
+                    >
+                      {isSubmitting ? (
+                        "Sending enquiry…"
+                      ) : (
+                        <>
+                          Send my quote request
+                          <Send
+                            className="h-4 w-4 transition-transform group-hover:translate-x-1"
+                            aria-hidden
+                          />
+                        </>
+                      )}
+                    </button>
 
                     {submitError && (
-                      <div className="p-4 bg-red-50 border border-red-200 text-red-700 text-sm font-medium rounded">
+                      <p
+                        role="alert"
+                        className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm font-medium text-red-700"
+                      >
                         {submitError}
-                      </div>
+                      </p>
                     )}
-
-                    <div className="text-center text-sm text-muted-foreground pt-1">
-                      No spam guarantee. We only use your contact information to reply to your
-                      plumbing or heating request.
-                    </div>
+                    <p className="text-center text-sm text-muted-foreground">
+                      No spam. We only use your details to reply to your enquiry.
+                    </p>
                   </form>
-                )}
-              </div>
+                </>
+              )}
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
-    </div>
+
+      <GeneralFaqSection title="Before you get in touch" />
+    </>
   );
 }

@@ -12,15 +12,16 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportVibeError } from "../lib/vibe-error-reporting";
-import { SiteHeader, SiteFooter } from "../components/SiteNavigation";
+import { SiteHeader, SiteFooter, MobileActionBar } from "../components/SiteNavigation";
+import { REAL_IMAGES } from "@/lib/business-data";
 import { Toaster } from "@/components/ui/sonner";
 
 function NotFoundComponent() {
   return (
     <div className="flex min-h-[60vh] items-center justify-center bg-background px-4 py-16">
       <div className="max-w-md text-center">
-        <h1 className="text-7xl font-extrabold text-foreground font-display">404</h1>
-        <h2 className="mt-4 text-2xl font-bold text-foreground">Page not found</h2>
+        <p className="font-display text-8xl font-semibold text-copper">404</p>
+        <h1 className="mt-4 font-display text-3xl font-semibold text-foreground">Page not found</h1>
         <p className="mt-2 text-sm text-muted-foreground">
           The plumbing or heating service page you are looking for has moved or does not exist.
         </p>
@@ -85,30 +86,36 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   head: () => ({
     meta: [
       { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "L H Plumbing & Heating | Gas Safe Engineer Swansea & Neath" },
+      { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
+      { title: "L H Plumbing & Heating | Gas Safe Plumber Swansea, Neath & Ammanford" },
       {
         name: "description",
         content:
-          "Gas Safe heating engineer and bespoke bathroom specialist based in Cwmllynfell. Serving Swansea, Neath, Port Talbot, Ammanford and South Wales. Boiler installations from £1,600.",
+          "Gas Safe heating engineers and bathroom specialists based in Cwmllynfell. Boiler installations from £1,600 across Swansea, Neath, Port Talbot and Ammanford.",
       },
       { name: "author", content: "L H Plumbing & Heating" },
-      { property: "og:title", content: "L H Plumbing & Heating | South Wales" },
-      {
-        property: "og:description",
-        content:
-          "Gas Safe heating services, boilers from £1,600, and luxury bathroom tiling in Swansea, Neath, and Amman Valley.",
-      },
+      { name: "theme-color", content: "#1b2333" },
+      { name: "robots", content: "index, follow, max-image-preview:large" },
+      { name: "geo.region", content: "GB-WLS" },
+      { name: "geo.placename", content: "Cwmllynfell, Swansea" },
+      { name: "geo.position", content: "51.8003972;-3.8233426" },
+      { name: "ICBM", content: "51.8003972, -3.8233426" },
+      { property: "og:site_name", content: "L H Plumbing & Heating" },
+      { property: "og:locale", content: "en_GB" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
+      { rel: "icon", href: REAL_IMAGES.logo, type: "image/png" },
+      { rel: "apple-touch-icon", href: REAL_IMAGES.logo },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      { rel: "preconnect", href: "https://vibe.filesafe.space" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..800;1,9..144,500..700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap",
       },
+      { rel: "alternate", type: "text/plain", href: "/llms.txt", title: "LLM summary" },
       {
         rel: "stylesheet",
         href: appCss,
@@ -123,11 +130,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en-GB" suppressHydrationWarning>
       <head>
+        {/* Flags that JS is available so scroll-reveal styles only apply when they can animate in */}
+        <script
+          dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }}
+        />
         <HeadContent />
       </head>
-      <body className="min-h-screen flex flex-col font-sans bg-background text-foreground antialiased selection:bg-primary/20 selection:text-foreground">
+      <body className="min-h-screen overflow-x-clip flex flex-col font-sans bg-background text-foreground antialiased selection:bg-primary/20 selection:text-foreground">
         {children}
         <Scripts />
       </body>
@@ -146,11 +157,18 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-primary-foreground"
+      >
+        Skip to content
+      </a>
       <SiteHeader />
-      <main className="flex-1">
+      <main id="main" className="flex-1">
         <Outlet />
       </main>
       <SiteFooter />
+      <MobileActionBar />
       <Toaster />
     </QueryClientProvider>
   );
